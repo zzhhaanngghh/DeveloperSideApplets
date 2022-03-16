@@ -43,7 +43,7 @@
 		methods: {
 			goto() {
 				uni.navigateTo({
-					url: '/homepkg/house_detail/house_detail'
+					url: '/mainpkg/house_zone_detail/house_zone_detail'
 				})
 			}
 		}

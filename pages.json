@@ -71,6 +71,15 @@
                 }
                 
                 }
+                ,{
+                    "path" : "house_zone_detail/house_zone_detail",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
             ]
 	}, {
 		"root": "minepkg",

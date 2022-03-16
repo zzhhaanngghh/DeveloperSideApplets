@@ -33,7 +33,7 @@
 				</view>
 			</view>
 		</view>
-		
+
 		<view class="sticky">
 			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
@@ -122,7 +122,8 @@
 					}
 				],
 			};
-		},methods:{
+		},
+		methods: {
 			tapFab() {
 				this.show = true
 			},
@@ -205,12 +206,13 @@
 			}
 		}
 	}
+
 	.sticky {
 		position: fixed;
 		bottom: 60rpx;
 		right: 50rpx;
 		z-index: 100;
-	
+
 		.add-btn {
 			width: 80rpx;
 			height: 80rpx;
@@ -219,6 +221,7 @@
 			// text-align: center;
 		}
 	}
+
 	.popup-content {
 		width: 460rpx;
 		display: flex;
@@ -228,17 +231,17 @@
 		padding: 30rpx;
 		background-color: #fff;
 		border: 2rpx solid #efefef;
-	
+
 		.base-content {
 			margin-top: 28rpx;
 			padding: 20rpx;
-	
+
 			.taglist {
 				display: flex;
 				flex-flow: wrap;
 				align-items: center;
 				flex-direction: row;
-	
+
 				.tag {
 					margin: 20rpx 20rpx 10rpx 0;
 					// width: 120rpx;
@@ -247,7 +250,7 @@
 				}
 			}
 		}
-	
+
 		.btns {
 			position: fixed;
 			display: flex;
@@ -256,22 +259,21 @@
 			align-items: center;
 			border-radius: 20rpx;
 			// border: 1rpx solid #EC4C42;
-	
+
 			.btn {
 				width: 220rpx;
 				border: 1px solid #EC4C42;
 			}
-	
+
 			.agree {
 				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
 				border-radius: 0rpx 33rpx 33rpx 0rpx;
 			}
-	
+
 			.reset {
 				border-radius: 33rpx 0rpx 0rpx 33rpx;
 				color: #EC4C42;
 			}
 		}
 	}
-	
 </style>

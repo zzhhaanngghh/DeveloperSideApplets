@@ -62,7 +62,16 @@
 				"enablePullDownRefresh": false
 			}
 
-		}]
+		}    ,{
+                    "path" : "house_building/house_building",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "房屋芯造",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+            ]
 	}, {
 		"root": "minepkg",
 		"pages": [{

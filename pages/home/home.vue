@@ -18,7 +18,7 @@
 
 					<image src="/static/red.png" class="pix"></image>
 				</view>
-				<view class="pix-container" @click="">
+				<view class="pix-container" @click="goto('/mainpkg/house_building/house_building')">
 					<view class="tip">
 						<text class="title">房屋芯造</text>
 						<text class="area">建筑面积：{{}} m^2</text>

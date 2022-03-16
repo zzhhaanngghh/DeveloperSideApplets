@@ -3,6 +3,10 @@ import store from '@/store/store.js'
 // #ifndef VUE3
 import Vue from 'vue'
 import uView from '@/uni_modules/uview-ui'
+// 按需导入 $http 对象
+import {
+	$http
+} from '@escook/request-miniprogram'
 Vue.use(uView)
 // 调用setConfig方法，方法内部会进行对象属性深度合并，可以放心嵌套配置
 // 需要在Vue.use(uView)之后执行
@@ -13,6 +17,31 @@ uni.$u.setConfig({
 		unit: 'rpx'
 	},
 })
+uni.$http = $http
+//请求的根路径
+$http.baseURL = 'https://note.zjut.club'
+// 请求开始之前做一些事情
+uni.$http.beforeRequest = function(options) {
+	uni.showLoading({
+		title: "数据加载中..."
+	})
+	console.log('请求开始之前做的事:authCode')
+	console.log(uni.getStorageSync('authCode'))
+	options.header = {
+		'authCode': uni.getStorageSync('authCode')
+	};
+}
+// 请求完成之后做一些事情
+uni.$http.afterRequest = function() {
+	uni.hideLoading()
+}
+//封装弹窗
+uni.$showMsg = function(title = '数据请求失败', icon = 'none') {
+	uni.showToast({
+		title,
+		icon
+	})
+}
 Vue.config.productionTip = false
 App.mpType = 'app'
 const app = new Vue({

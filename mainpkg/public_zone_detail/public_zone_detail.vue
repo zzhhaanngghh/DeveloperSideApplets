@@ -12,7 +12,7 @@
 		<!-- 项目安全 -->
 		<project-safe v-show="currentSubsection === 2"></project-safe>
 		<!-- 项目大事件 -->
-		<project_news v-show="currentSubsection === 3"></project_news>
+		<project-news v-show="currentSubsection === 3"></project-news>
 	</view>
 </template>
 

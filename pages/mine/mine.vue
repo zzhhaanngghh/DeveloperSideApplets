@@ -1,21 +1,18 @@
 <template>
 	<view class="container">
 		<!-- 我的 -->
-		<!-- <image src="/static/mine_icons/back.png" class="back"></image> -->
 		<u-navbar title="我的" leftIconSize='0' bgColor="transparent" titleStyle="color:'#000000'">
 		</u-navbar>
 		<view class="user-info">
 			<u-avatar :src="avatorSrc" :size="'124rpx'" @click="goto('/minepkg/user_info/user_info')"></u-avatar>
-			<!-- <image :src="avatorSrc" class="user-avator"></image> -->
 			<view class="info-box">
 				<text class="user-name">{{userInfo.userName}}</text>
-				<!-- <text class="user-id">{{userInfo.userId}}</text> -->
 				<text class="user-id">{{userInfo.userId}}</text>
 			</view>
 		</view>
 
 		<view class="user-feature-list">
-			<view class="user-feature-list-item" @click="goto('/minepkg/public_building/public_building')">
+			<view class="user-feature-list-item" @click="goto('/minepkg/PM/PM')">
 				<image src="/static/mine_icons/pro.png" class="icon"></image>
 				<text class="user-service-name">项目管理</text>
 				<image src="/static/mine_icons/left.png" class="left-icon"></image>

@@ -68,6 +68,15 @@
                 }
                 
                 }
+                ,{
+                    "path" : "PM/PM",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "项目管理",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
             ]
 	}],
 	"globalStyle": {

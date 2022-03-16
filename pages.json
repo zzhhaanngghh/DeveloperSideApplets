@@ -59,7 +59,16 @@
 				"enablePullDownRefresh": false
 			}
 
-		}]
+		}    ,{
+                    "path" : "change_username/change_username",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "修改昵称",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+            ]
 	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

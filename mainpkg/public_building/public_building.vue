@@ -1,7 +1,7 @@
 <template>
 	<view class="container">
 		<view class="box">
-			<view class="pix-container" @click="goto('/mainpkg/public_building/public_building')">
+			<view class="pix-container" @click="goto('/mainpkg/public_zone_detail/public_zone_detail')">
 				<view class="tip">
 					<text class="title">一期</text>
 					<text class="area">建筑面积：{{}} m^2</text>
@@ -9,7 +9,7 @@
 			
 				<image src="/static/one.png" class="pix"></image>
 			</view>
-			<view class="pix-container" @click="">
+			<view class="pix-container" @click="goto('/mainpkg/public_zone_detail/public_zone_detail')">
 				<view class="tip">
 					<text class="title">二期</text>
 					<text class="area">建筑面积：{{}} m^2</text>
@@ -26,6 +26,13 @@
 			return {
 				
 			};
+		},
+		methods:{
+			goto(url){
+				uni.navigateTo({
+					url:url
+				})
+			}
 		}
 	}
 </script>

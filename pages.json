@@ -26,8 +26,8 @@
 		}, {
 			"path": "pages/mine/mine",
 			"style": {
-				"navigationBarTitleText": "",
-				"enablePullDownRefresh": false
+				"navigationStyle": "custom", // 隐藏系统导航栏
+				"navigationBarTextStyle": "white" // 状态栏字体为白色，只能为 white-白色，black-黑色 二选一
 			}
 
 		}
@@ -38,6 +38,24 @@
 			"path": "public_building/public_building",
 			"style": {
 				"navigationBarTitleText": "公建芯造",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "public_zone_detail/public_zone_detail",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}]
+	}],
+	"subPackages": [{
+		"root": "minepkg",
+		"pages": [{
+			"path": "user_info/user_info",
+			"style": {
+				"navigationBarTitleText": "个人信息",
 				"enablePullDownRefresh": false
 			}
 

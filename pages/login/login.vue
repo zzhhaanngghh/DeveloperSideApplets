@@ -13,9 +13,6 @@
 
 <script>
 	import store from '@/store/store.js'
-	import {
-		getStatement
-	} from '@/config/api.js';
 	export default {
 		data() {
 			return {

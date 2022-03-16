@@ -32,6 +32,17 @@
 
 		}
 	],
+	"subPackages": [{
+		"root": "mainpkg",
+		"pages": [{
+			"path": "public_building/public_building",
+			"style": {
+				"navigationBarTitleText": "公建芯造",
+				"enablePullDownRefresh": false
+			}
+
+		}]
+	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "爱芯房",

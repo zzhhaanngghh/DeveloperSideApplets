@@ -1,24 +1,47 @@
 <template>
 	<view>
 		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
-			<view class="avatar">
-				<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
-					class="uploadAvator">
-					<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
-				</u-upload>
-				<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
+			<view class="top">
+				<view class="avatar">
+					<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
+						class="uploadAvator">
+						<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
+					</u-upload>
+					<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
+				</view>
 			</view>
-			<view class="form-item">
-				<image src="/static/login_form_icons/phone.png" class="icon"></image>
-				<input class="form-input" name="phone" type="number" placeholder="请输入手机号" />
+			<view class="bottom">
+				<view class="form-item">
+					<view class="label">
+						姓名：
+					</view>
+					<input class="form-input" name="userNmae" type="text" placeholder="请输入真实姓名" />
+				</view>
+				<view class="form-item">
+					<view class="label">
+						手机号码：
+					</view>
+					<!-- <input class="form-input" name="phone" placeholder="请授权手机号" disabled /> -->
+					<button class="form-phone" open-type="getPhoneNumber"
+						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
+				</view>
+				<view class="form-item">
+					<view class="label">
+						地产名称：
+					</view>
+					<input class="form-input" name="phone" placeholder="请输入地产名称" />
+				</view>
+				<view class="form-item">
+					<view class="label">
+						项目名称：
+					</view>
+					<input class="form-input" name="phone" placeholder="请输入项目名称" />
+				</view>
+				<view class="form-item">
+					<button class="form-btn" form-type="submit">完 成</button>
+				</view>
 			</view>
-			<view class="form-item">
-				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
-				<input class="form-input" name="password" password placeholder="请输入密码" />
-			</view>
-			<view class="form-item">
-				<button class="form-btn" form-type="submit">登录</button>
-			</view>
+
 		</form>
 	</view>
 </template>
@@ -28,12 +51,24 @@
 	export default {
 		data() {
 			return {
+				phone_num: '请授权手机号',
 				phone: '',
 				password: '',
-				formData: {}
+				formData: {},
+				loginForm: {
+
+				}
 			};
 		},
 		methods: {
+			async decryptPhoneNumber(e) {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
+					code: e.detail.code
+				})
+				if (res.body) this.phone_num = res.body
+			},
 			// 新增图片
 			async afterRead(event) {
 				console.log(event)
@@ -66,13 +101,15 @@
 			formSubmit(e) {
 				const formData = e.detail.value
 				console.log(formData)
-				if (this.isBlank(formData.password) || this.isBlank(formData.phone)) {
-					return uni.$showMsg('输入参数不能为空', 'error')
-				}
-				formData.userName = ''
-				formData.userType = '1'
+				uni.switchTab({
+					url: "/pages/home/home"
+				})
+				// if (this.isBlank(formData.password) || this.isBlank(formData.phone)) {
+				// 	return uni.$showMsg('输入参数不能为空', 'error')
+				// }
+				formData.rowId = '4'
 				formData.wxId = uni.getStorageSync('openId')
-				
+
 				this.fecthData(formData)
 				this.getUserInfo()
 				uni.switchTab({
@@ -92,7 +129,7 @@
 					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
 				}
-			
+
 			},
 			async fecthData(form) {
 				const {
@@ -112,47 +149,58 @@
 </script>
 
 <style lang="scss" scoped>
-	.avatar {
-		margin-left: 273rpx;
-		margin-right: 273rpx;
-		margin-top: 150rpx;
+	.register-form-container {
 		display: flex;
-		justify-content: flex-end;
-		align-items: flex-end;
-		
-		.avatorimg {
-			width: 204rpx;
-			height: 204rpx;
+		flex-direction: column;
+
+		.top {
+			padding: 88rpx 273rpx 0 273rpx;
+
+			.avatar {
+				display: flex;
+				justify-content: flex-end;
+				align-items: flex-end;
+
+				.avatorimg {
+					width: 204rpx;
+					height: 204rpx;
+				}
+
+				.slot-icon {
+					height: 50rpx;
+					width: 50rpx;
+					margin-right: 7rpx;
+					margin-bottom: 22rpx;
+					position: absolute;
+				}
+			}
 		}
-		
-		.slot-icon {
-			height: 50rpx;
-			width: 50rpx;
-			margin-right: 7rpx;
-			margin-bottom: 22rpx;
-			position: absolute;
+
+		.bottom {
+			padding: 24rpx 95rpx 0 95rpx;
 		}
 	}
 
 	.form-item {
 		display: flex;
 		flex-direction: column;
-
-		.icon {
-			position: absolute;
-			height: 30rpx;
-			width: 22rpx;
-			margin-top: 28rpx;
-			margin-left: 30rpx;
-		}
-
-		margin-top: 40rpx;
-		padding-left: 95rpx;
-		padding-right: 95rpx;
+		width: 560rpx;
+		margin-top: 20rpx;
 
 		.form-input {
 			padding-left: 60rpx;
-			margin-bottom: 40rpx;
+			margin-top: 30rpx;
+			height: 88rpx;
+			background: #FFFFFF;
+			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
+			border-radius: 44rpx;
+		}
+
+		.form-phone {
+			text-align: left;
+			padding-left: 60rpx;
+			margin-top: 30rpx;
+			width: 560rpx;
 			height: 88rpx;
 			background: #FFFFFF;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
@@ -163,10 +211,16 @@
 			color: #FFFFFF;
 			height: 88rpx;
 			width: 100%;
-			margin-top: 30rpx;
+			margin-top: 120rpx;
 			background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
 		}
+	}
+
+	.label {
+		font-size: 28rpx;
+		font-weight: bold;
+		color: #333333;
 	}
 </style>

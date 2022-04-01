@@ -197,6 +197,7 @@
 		}
 
 		.form-phone {
+			color: #999999;
 			text-align: left;
 			padding-left: 60rpx;
 			margin-top: 30rpx;
@@ -215,6 +216,7 @@
 			background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
+			margin-bottom: 293rpx;
 		}
 	}
 

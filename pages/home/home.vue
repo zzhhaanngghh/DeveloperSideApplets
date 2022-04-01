@@ -2,10 +2,10 @@
 	<view>
 		<u-navbar @leftClick=''>
 			<view slot="left">
-				<view>
+				<view class="nav-content">
 					<text class="selected-text">{{ building }}</text>
+					<u-icon name="arrow-down"></u-icon>
 				</view>
-				<u-icon name="arrow-down"></u-icon>
 			</view>
 		</u-navbar>
 		<view class="all">
@@ -46,10 +46,10 @@
 				building: '轻松之都'
 			};
 		},
-		methods:{
-			goto(url){
+		methods: {
+			goto(url) {
 				uni.navigateTo({
-					url:url
+					url: url
 				})
 			}
 		}
@@ -117,6 +117,7 @@
 			display: flex;
 			flex-direction: row;
 			align-items: center;
+
 			.logo {
 				width: 89rpx;
 				height: 109rpx;
@@ -153,5 +154,10 @@
 				border-radius: 22rpx;
 			}
 		}
+	}
+
+	.nav-content {
+		display: inline-flex;
+		flex-direction: row;
 	}
 </style>

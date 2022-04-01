@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-
+		<!-- 地产切换 -->
 		<text class="label">当前项目</text>
 		<view class="top">
 			<u-cell title="轻松之都"></u-cell>
@@ -19,16 +19,16 @@
 	export default {
 		data() {
 			return {
-				selected_item:'',
-				project_list:[]
+				selected_item: '',
+				project_list: []
 			};
 		},
 		onReady() {
 			//初始化获取列表
 			this.fetchList()
 		},
-		methods:{
-			async fetchList(){
+		methods: {
+			async fetchList() {
 				// await
 			}
 		}

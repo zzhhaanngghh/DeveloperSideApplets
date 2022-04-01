@@ -30,9 +30,6 @@
 				console.log(index)
 			},
 		},
-		// watch:{
-		// 	currentSubsection(newName, oldName) {}
-		// }
 	}
 </script>
 

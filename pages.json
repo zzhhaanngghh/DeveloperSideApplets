@@ -62,25 +62,21 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "house_building/house_building",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "房屋芯造",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "house_zone_detail/house_zone_detail",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "house_building/house_building",
+			"style": {
+				"navigationBarTitleText": "房屋芯造",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "house_zone_detail/house_zone_detail",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}, {
 		"root": "minepkg",
 		"pages": [{
@@ -116,7 +112,7 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "爱芯房",
-		"navigationBarBackgroundColor": "#FFFFFF",
+		"navigationBarBackgroundColor": "#F5F5F5",
 		"backgroundColor": "#FFFFFF"
 	},
 	"tabBar": {

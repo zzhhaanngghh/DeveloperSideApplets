@@ -15,13 +15,12 @@
 					<view class="label">
 						姓名：
 					</view>
-					<input class="form-input" name="userNmae" type="text" placeholder="请输入真实姓名" />
+					<input class="form-input" name="userName" type="text" placeholder="请输入真实姓名" />
 				</view>
 				<view class="form-item">
 					<view class="label">
 						手机号码：
 					</view>
-					<!-- <input class="form-input" name="phone" placeholder="请授权手机号" disabled /> -->
 					<button class="form-phone" open-type="getPhoneNumber"
 						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
 				</view>
@@ -29,13 +28,13 @@
 					<view class="label">
 						地产名称：
 					</view>
-					<input class="form-input" name="phone" placeholder="请输入地产名称" />
+					<input class="form-input" name="floorName" placeholder="请输入地产名称" />
 				</view>
 				<view class="form-item">
 					<view class="label">
 						项目名称：
 					</view>
-					<input class="form-input" name="phone" placeholder="请输入项目名称" />
+					<input class="form-input" name="projectName" placeholder="请输入项目名称" />
 				</view>
 				<view class="form-item">
 					<button class="form-btn" form-type="submit">完 成</button>
@@ -52,16 +51,11 @@
 		data() {
 			return {
 				phone_num: '请授权手机号',
-				phone: '',
-				password: '',
-				formData: {},
-				loginForm: {
-
-				}
 			};
 		},
 		methods: {
 			async decryptPhoneNumber(e) {
+				
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
@@ -100,21 +94,17 @@
 			},
 			formSubmit(e) {
 				const formData = e.detail.value
-				console.log(formData)
-				uni.switchTab({
-					url: "/pages/home/home"
-				})
-				// if (this.isBlank(formData.password) || this.isBlank(formData.phone)) {
-				// 	return uni.$showMsg('输入参数不能为空', 'error')
-				// }
 				formData.rowId = '4'
-				formData.wxId = uni.getStorageSync('openId')
-
+				if (!uni.getStorageSync('openId')) {
+					this.getCode();
+					formData.wxId = this.pathCode()
+				}
+				console.log(formData)
 				this.fecthData(formData)
-				this.getUserInfo()
-				uni.switchTab({
-					url: "/pages/home/home"
-				})
+				// this.getUserInfo()
+				// uni.switchTab({
+				// 	url: "/pages/home/home"
+				// })
 			},
 			async getUserInfo() {
 				const {
@@ -131,10 +121,33 @@
 				}
 
 			},
+			getCode() {
+				uni.login({
+					onlyAuthorize: true,
+					success(e) {
+						console.log('获取的code：' + e.code);
+						store.dispatch('user/setCODE', e.code)
+					}
+				})
+			},
+			pathCode() {
+				const code = store.getters['user/code']
+				// console.log('设置的code：' + code)
+				this.getOpenId(code)
+			},
+			async getOpenId(code) {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
+					code: code
+				})
+				store.dispatch('user/setOpenID', res.body)
+				return res.body
+			},
 			async fecthData(form) {
 				const {
 					data: res
-				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
+				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', form)
 				console.log(res.body.authCode)
 				uni.setStorageSync('authCode', res.body.authCode)
 				if (re.message === '成功') {

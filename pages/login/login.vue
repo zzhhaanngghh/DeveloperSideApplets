@@ -93,20 +93,6 @@
 				})
 				console.log(res2.body.exist)
 			},
-			guestInto() {
-				this.getCode();
-				this.checkout = false
-				const code = store.getters['user/code']
-				// console.log('设置的code：' + code)
-				this.tranferOpenId(code)
-			},
-			memberInto() {
-				this.getCode();
-				this.checkout = true
-				const code = store.getters['user/code']
-				this.tranferOpenId(code)
-
-			},
 			close() {
 				this.isShow = false
 			}

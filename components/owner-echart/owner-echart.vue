@@ -73,7 +73,6 @@
 			color: #333333;
 			font-size: 24rpx;
 		}
-
 		/* 请根据需求修改图表容器尺寸，如果父容器没有高度图表则会显示异常 */
 		.charts-box {
 			margin-top: 40rpx;

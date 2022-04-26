@@ -1,31 +1,31 @@
 <template>
 	<view class="pro_progress">
-		<view class="title" @click="goTobreakingNews()">
-			<text>近7天 · 全部 ></text>
+		<view class="title"  @click="tapFab()">
+			<text>近7天 · 全部  ></text>
 		</view>
 		<view class="pixs">
-			<view class="pix-box">
+			<view class="pix-box"  @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
 					<text class="date">各单体楼栋...11/21 15:27</text>
 				</view>
 			</view>
-			<view class="pix-box">
+			<view class="pix-box"  @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
 					<text class="date">各单体楼栋...11/21 15:27</text>
 				</view>
 			</view>
-			<view class="pix-box">
+			<view class="pix-box"  @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
 					<text class="date">各单体楼栋...11/21 15:27</text>
 				</view>
 			</view>
-			<view class="pix-box">
+			<view class="pix-box"  @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
@@ -33,70 +33,28 @@
 				</view>
 			</view>
 		</view>
-		
-		<view class="sticky">
-			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
-		</view>
-		<u-popup :show="show" mode="right" @close="close" @open="open">
-			<view class="popup-content">
-				<view class="base-content">
-					<text>时间筛选</text>
-					<view class="taglist">
-						<!-- 单选 -->
-						<view class="tag" v-for="(item, index) in timeRadios" :key="index">
-							<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-								@click="radioClick" shape="circle">
-							</u-tag>
-						</view>
-					</view>
-				</view>
-				<view class="base-content">
-					<text>分类筛选</text>
-					<view class="taglist">
-						<!-- 单选 -->
-						<view class="tag" v-for="(item, index) in sortRadios" :key="index">
-							<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-								@click="sortRadiosClick" shape="circle">
-							</u-tag>
-						</view>
-					</view>
-				</view>
-				<view class="btns">
-					<button class="btn reset" text="重置">重置</button>
-					<button class="btn agree" type="error" text="确认">确认</button>
-				</view>
-			</view>
-		</u-popup>
+
+		<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios"
+			:bottomTitle="bottomTitle"></right-popup-query>
 	</view>
 </template>
 
 <script>
+	import _utils from "@/common/_utils.js"
+	
 	export default {
-		name: "project-news",
+		name: "project-progress",
 		data() {
 			return {
 				show: false,
-				timeRadios: [{
-						checked: true,
-						text: '今天'
-					},
-					{
-						checked: false,
-						text: '近7天'
-					},
-					{
-						checked: false,
-						text: '近一个月'
-					},
-					{
-						checked: false,
-						text: '近半年'
-					},
-					{
-						checked: false,
-						text: '全部'
-					}
-				],
+				bottomTitle: '分类筛选',
+				queryTime: '',
+				queryPoint: '',
+				columns: [],
+				showPicker: false,
+				title: '公建芯造',
+				progressData: [],
+				timeRadios: [],
 				sortRadios: [{
 						checked: true,
 						text: '园林景观'
@@ -122,31 +80,85 @@
 					}
 				],
 			};
-		},methods:{
+		},
+		methods: {
+			//初始化数据，有数据时候默认选中项目一的数据
+			async init() {
+				this.timeRadios = _utils.backTimeArray()
+				//TODO:初始化数据
+				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
+				let _params = {}
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
+				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.estateId = this.estateId
+				this.paramsData = _params
+				// this.fectchProgress(_params)
+			},
 			tapFab() {
 				this.show = true
 			},
-			open() {
-				//init popup content
-				// console.log('open');
+			query(data) {
+				let _params = {}
+				_params.queryEndTime = data[0].queryEndTime
+				_params.queryStartTime = data[0].queryStartTime
+				_params.rootPartId = data[1].rootPartId
+				_params.estateId = this.estateId
+				if (this.currentSubsection === 0) {
+					this.fectchProgress(_params)
+				} else {
+					// partId
+					// estateId
+					// statusList
+					let _note
+					this.fetchNote(_note)
+				}
+				this.show = false
+				console.log(data)
 			},
 			close() {
 				this.show = false
 				// console.log('close');
 			},
-			sortRadiosClick(name) {
-				this.sortRadios.map((item, index) => {
-					item.checked = index === name ? true : false
+			async fetchNote(requestParams) {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', requestParams)
+				if (data.status === 0) {
+					this.paramsData = requestParams
+					let pixs = []
+					if (this.currentSubsection === 1) {
+						//处理右侧数据
+						let _list = data.body
+						this.paramsData._list = _list
+						for (let i = 0; i < _list.length; i++) {
+							if (_list[i].images.length != 0) {
+								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
+								pixs.push(item)
+							}
+						}
+						//添加拍摄者其他信息
+						// this.imagelist = pixs
+					} else {
+						//处理右侧数据
+					}
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+					return
+				}
+				//fake date
+				this.progressData.push({
+					key: new Date()
 				})
 			},
-			radioClick(name) {
-				this.timeRadios.map((item, index) => {
-					item.checked = index === name ? true : false
-				})
-			},
-			goTobreakingNews() {
+			goToProgress() {
 				uni.navigateTo({
-					url: '/mainpkg/project_news_detail/project_news_detail'
+					url: '/mainpkg/project_progress_detail/project_progress_detail'
 				})
 			},
 		}
@@ -205,12 +217,13 @@
 			}
 		}
 	}
+
 	.sticky {
 		position: fixed;
 		bottom: 60rpx;
 		right: 50rpx;
 		z-index: 100;
-	
+
 		.add-btn {
 			width: 80rpx;
 			height: 80rpx;
@@ -219,6 +232,7 @@
 			// text-align: center;
 		}
 	}
+
 	.popup-content {
 		width: 460rpx;
 		display: flex;
@@ -228,17 +242,17 @@
 		padding: 30rpx;
 		background-color: #fff;
 		border: 2rpx solid #efefef;
-	
+
 		.base-content {
 			margin-top: 28rpx;
 			padding: 20rpx;
-	
+
 			.taglist {
 				display: flex;
 				flex-flow: wrap;
 				align-items: center;
 				flex-direction: row;
-	
+
 				.tag {
 					margin: 20rpx 20rpx 10rpx 0;
 					// width: 120rpx;
@@ -247,7 +261,7 @@
 				}
 			}
 		}
-	
+
 		.btns {
 			position: fixed;
 			display: flex;
@@ -256,22 +270,21 @@
 			align-items: center;
 			border-radius: 20rpx;
 			// border: 1rpx solid #EC4C42;
-	
+
 			.btn {
 				width: 220rpx;
 				border: 1px solid #EC4C42;
 			}
-	
+
 			.agree {
 				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
 				border-radius: 0rpx 33rpx 33rpx 0rpx;
 			}
-	
+
 			.reset {
 				border-radius: 33rpx 0rpx 0rpx 33rpx;
 				color: #EC4C42;
 			}
 		}
 	}
-	
 </style>

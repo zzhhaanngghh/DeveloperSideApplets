@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
+		<form @submit="formSubmit"  class="register-form-container">
 			<view class="top">
 				<view class="avatar">
 					<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
@@ -47,15 +47,17 @@
 
 <script>
 	import store from '@/store/store.js'
+	import graceChecker from "@/common/graceChecker.js"
 	export default {
 		data() {
 			return {
 				phone_num: '请授权手机号',
+				avator: '/static/avator_icons/avator-default.png'
 			};
 		},
 		methods: {
 			async decryptPhoneNumber(e) {
-				
+
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
@@ -65,17 +67,17 @@
 			},
 			// 新增图片
 			async afterRead(event) {
-				console.log(event)
+				// console.log(event)
 				const result = await this.uploadFilePromise(event.file.url)
 				const temp = JSON.parse(result)
-				const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-				store.dispatch('user/setAVATOR', avatorSrc)
-				this.avator = avatorSrc
+				console.log(temp.body.fileId)
+				store.dispatch('user/setAVATOR', temp.body.fileId)
+				this.avator = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
-						url: 'https://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
+						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
 						filePath: url,
 						name: 'file',
 						formData: {
@@ -89,22 +91,54 @@
 					});
 				})
 			},
-			isBlank(str) {
-				return (str === '' || str.trim() === '')
-			},
-			formSubmit(e) {
-				const formData = e.detail.value
-				formData.rowId = '4'
+		formSubmit: function(e) {
+				let formData = e.detail.value
+				const loginRule = [{
+						name: "userName",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "真实姓名不能为空"
+					},
+					{
+						name: "floorName",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "地产名称不能为空"
+					},
+					{
+						name: "projectName",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "项目名称不能为空"
+					},
+				]
+				formData.phone =this.phone_num
+				if (formData.phone == '' || formData.phone=='请授权手机号') {
+					uni.$showMsg('手机号码不能为空')
+					return
+				}
+				let checkRes = graceChecker.check(formData, loginRule)
+				formData.userType = '3'
 				if (!uni.getStorageSync('openId')) {
 					this.getCode();
 					formData.wxId = this.pathCode()
+				}else{
+					formData.wxId = uni.getStorageSync('openId')
 				}
-				console.log(formData)
-				this.fecthData(formData)
-				// this.getUserInfo()
-				// uni.switchTab({
-				// 	url: "/pages/home/home"
-				// })
+				//test
+				formData.phone='18094711342'
+				formData.password=''
+				
+				if (checkRes) {
+					
+					this.fecthData(formData)
+					// this.getUserInfo()
+					uni.switchTab({
+						url: "/pages/home/home"
+					})
+				} else {
+					uni.$showMsg(graceChecker.error)
+				}
 			},
 			async getUserInfo() {
 				const {
@@ -132,8 +166,7 @@
 			},
 			pathCode() {
 				const code = store.getters['user/code']
-				// console.log('设置的code：' + code)
-				this.getOpenId(code)
+				return this.getOpenId(code)
 			},
 			async getOpenId(code) {
 				const {

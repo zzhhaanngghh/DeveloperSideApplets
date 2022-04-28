@@ -41,12 +41,30 @@
 
 <script>
 	export default {
+		onLoad() {
+			this.getUserInfo()
+		},
 		data() {
 			return {
 				building: '轻松之都'
 			};
 		},
 		methods: {
+			async getUserInfo() {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
+				if (res.message === '成功') {
+					// this.userInfo = res.body
+					uni.setStorageSync('avator', res.body.headerUrl)
+					uni.setStorageSync('phone', res.body.phone)
+					uni.setStorageSync('userId', res.body.userId)
+					uni.setStorageSync('userName', res.body.userName)
+					uni.setStorageSync('roleId', res.body.roleId)
+					console.log("获取用户信息成功")
+				}
+			
+			},
 			goto(url) {
 				uni.navigateTo({
 					url: url

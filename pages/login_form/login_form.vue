@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<form @submit="formSubmit"  class="register-form-container">
+		<form @submit="formSubmit" class="register-form-container">
 			<view class="top">
 				<view class="avatar">
 					<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
@@ -23,6 +23,12 @@
 					</view>
 					<button class="form-phone" open-type="getPhoneNumber"
 						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
+				</view>
+				<view class="form-item">
+					<view class="label">
+						密码：
+					</view>
+					<input class="form-input" name="password" type="password" placeholder="请输入密码" />
 				</view>
 				<view class="form-item">
 					<view class="label">
@@ -91,7 +97,7 @@
 					});
 				})
 			},
-		formSubmit: function(e) {
+			formSubmit: function(e) {
 				let formData = e.detail.value
 				const loginRule = [{
 						name: "userName",
@@ -111,9 +117,15 @@
 						checkRule: "1,100",
 						errorMsg: "项目名称不能为空"
 					},
+					{
+						name: "password",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "密码不能为空"
+					},
 				]
-				formData.phone =this.phone_num
-				if (formData.phone == '' || formData.phone=='请授权手机号') {
+				formData.phone = this.phone_num
+				if (formData.phone == '' || formData.phone == '请授权手机号') {
 					uni.$showMsg('手机号码不能为空')
 					return
 				}
@@ -122,15 +134,13 @@
 				if (!uni.getStorageSync('openId')) {
 					this.getCode();
 					formData.wxId = this.pathCode()
-				}else{
+				} else {
 					formData.wxId = uni.getStorageSync('openId')
 				}
 				//test
-				formData.phone='18094711342'
-				formData.password=''
-				
+				formData.phone = '18094711342'
 				if (checkRes) {
-					
+
 					this.fecthData(formData)
 					// this.getUserInfo()
 					uni.switchTab({
@@ -139,21 +149,6 @@
 				} else {
 					uni.$showMsg(graceChecker.error)
 				}
-			},
-			async getUserInfo() {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
-				if (res.message === '成功') {
-					this.userInfo = res.body
-					uni.setStorageSync('avator', res.body.headerUrl)
-					uni.setStorageSync('phone', res.body.phone)
-					uni.setStorageSync('userId', res.body.userId)
-					uni.setStorageSync('userName', res.body.userName)
-					uni.setStorageSync('roleId', res.body.roleId)
-					console.log("获取用户信息成功")
-				}
-
 			},
 			getCode() {
 				uni.login({
@@ -181,12 +176,10 @@
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', form)
-				console.log(res.body.authCode)
-				uni.setStorageSync('authCode', res.body.authCode)
-				if (re.message === '成功') {
-					// store.dispatch('user/setAuthCODE',res.body.authCode)
+				if (res.status === 0) {
+					uni.setStorageSync('authCode', res.body)
 				} else {
-					return uni.$showMsg()
+					return uni.$showMsg(res.message)
 				}
 
 			}

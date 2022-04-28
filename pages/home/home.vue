@@ -28,12 +28,7 @@
 			</view>
 			<!-- 底部关注卡 -->
 			<view class="follow">
-				<image src="/static/logo.png" class="logo"></image>
-				<view class="content">
-					<text class="name">公众号名称：</text>
-					<text class="summary">公众号简介</text>
-				</view>
-				<button type="default" class="follow-me">关注</button>
+				<follow-me></follow-me>
 			</view>
 		</view>
 	</view>
@@ -63,7 +58,7 @@
 					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
 				}
-			
+
 			},
 			goto(url) {
 				uni.navigateTo({
@@ -128,49 +123,8 @@
 		.follow {
 			position: absolute;
 			bottom: 20rpx;
-			width: 690rpx;
+			// width: 720rpx;
 			height: 200rpx;
-			background: #FFFFFF;
-			border-radius: 20rpx;
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-
-			.logo {
-				width: 89rpx;
-				height: 109rpx;
-				margin-left: 56rpx;
-			}
-
-			.content {
-				display: flex;
-				flex-direction: column;
-				margin-left: 60rpx;
-				color: #333333;
-
-				.name {
-					align-items: flex-start;
-					font-size: 30rpx;
-					font-weight: bold;
-				}
-
-				.summary {
-					align-items: flex-end;
-					font-size: 24rpx;
-					font-weight: 500;
-				}
-
-			}
-
-			.follow-me {
-				font-size: 24rpx;
-				font-weight: 500;
-				margin-right: 20rpx;
-				width: 120rpx;
-				color: #FFFFFF;
-				background: linear-gradient(90deg, #E93423 0%, #FB6858 100%);
-				border-radius: 22rpx;
-			}
 		}
 	}
 

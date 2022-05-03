@@ -41,10 +41,10 @@
 		onLoad() {
 			this.getUserInfo()
 			// this.userId = uni.getStorageSync('userId')
-			this.getEstate()
+			
 		},
-		created() {
-			this.getEstate()
+		onShow() {
+			// this.getEstate()
 		},
 		data() {
 			return {
@@ -102,6 +102,7 @@
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
+					this.getEstate()
 					console.log("获取用户信息成功")
 				}
 

@@ -60,14 +60,19 @@
 				let para = {}
 				para.estateId = this.node.estateId
 				if (this.node.type == 'public') {
+					// para.id = await _constant.getConstentPartId('项目大事记')
 					para.id = await _constant.getConstentPartId('项目大事记')
 				} else {
 					para.id = await _constant.getConstentPartId('房屋节点')
 				}
-				const data = await _public.getSelectNode(para)
-				if (data.length != 0) {
-					this.sortRadios = _utils.tranferNode(data);
+				let temp = []
+				let result = await _public.getByParent(para.id)
+				for (let i = 0; i < result.length; i++) {
+					let child = await _public.getByParent(result[i].partId)
+					temp = [...temp, ...child]
 				}
+				this.sortRadios = _utils.tranferNode(temp);
+				
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}

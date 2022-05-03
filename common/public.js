@@ -145,10 +145,10 @@ export default {
 	},
 	// 
 	async getByParent(id) {
-		const data = await uni.$H.get("/realEstatePart/getByParent", {
+		const {
+			data
+		} = await uni.$http.get(uni.$http.baseURL + "/realEstatePart/getByParent", {
 			parentId: id
-		}, {
-			authCode: true,
 		})
 		if (data.status === 0) {
 			return data.body

@@ -9,14 +9,14 @@ export default {
 		} else {
 			_push_form.rootPartId = params.rootPartId
 		}
-		_params.queryEndTime = params.queryEndTime
-		_params.queryStartTime = params.queryStartTime
+		_push_form.queryEndTime = params.queryEndTime
+		_push_form.queryStartTime = params.queryStartTime
 		_push_form.statusList = params.statusList
 		_push_form.issuesType = params.issuesType
 
 		const {
 			data
-		} = await uni.$$http.get(uni.$http.baseURL + '/qualityIssue/getQualityList', _push_form)
+		} = await uni.$http.get(uni.$http.baseURL + '/qualityIssue/getQualityList', _push_form)
 		if (data.status !== 0) {
 			uni.$showMsg(data.message)
 			return []

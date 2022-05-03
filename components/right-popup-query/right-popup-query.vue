@@ -19,6 +19,7 @@
 						<view class="tag" v-for="(item, index) in bottomRadiosClone" :key="index">
 							<view :class="item.checked?'checked':'tag-item'" @click.stop="bottomRadiosClick(item.text)">
 								<text>{{item.text}}</text>
+								<!-- <u-tooltip :text="item.text" overlay></u-tooltip> -->
 							</view>
 						</view>
 					</view>
@@ -173,6 +174,11 @@
 		color: #333333;
 		text-align: center;
 		font-size: 26rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 
 	.checked {

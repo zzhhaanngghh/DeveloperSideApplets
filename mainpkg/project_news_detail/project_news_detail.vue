@@ -27,6 +27,7 @@
 						<image :src="getSrc(img)" class="pix"></image>
 					</view>
 				</view>
+			</u-cell-group>
 		</view>
 	</view>
 </template>

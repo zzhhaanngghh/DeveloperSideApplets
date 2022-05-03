@@ -11,7 +11,8 @@
 			:bottomTitle="bottomTitle"></right-popup-query-question>
 		<view class="tab-content">
 			<view class="title" @click="()=>show = true">
-				<text>{{queryTime}}· {{querySort}} · {{queryPoint}} ></text>
+				<text class="left-tag">{{queryTime}}· {{querySort}} · {{queryPoint}} ></text>
+				<text class="right" @click.stop="showM">{{rightTitle}}</text>
 			</view>
 			<view class="pixs" v-if="progressList.length!=0">
 				<u-checkbox-group :showCheckBox="showCheckbox" v-model="checkboxValue" placement="column" size="30">
@@ -129,6 +130,8 @@
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
 				this.queryPoint = this.sortRadios[0].text
+				this.querySort = '整改前'
+				_params.statusList = [1, 3, 4, 11]
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
@@ -199,7 +202,29 @@
 
 	.title {
 		margin-top: 20rpx;
-		margin-left: 30rpx;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-around;
+		align-items: center;
+
+		.left-tag {
+			display: inline-flex;
+		}
+
+		.right {
+			margin-left: 60rpx;
+			display: inline-block;
+			text-align: center;
+			position: relative;
+			height: 56rpx;
+			line-height: 56rpx;
+			width: 120rpx;
+			background: #FFFFFF;
+			border: 1rpx solid #E62029;
+			border-radius: 28rpx;
+			color: #E62029;
+			font-size: 24rpx;
+		}
 	}
 
 	.pixs {

@@ -45,7 +45,7 @@
 		},
 		methods: {
 			getSrc(ids) {
-				if(typeof ids == undefined || ids==null || ids ==''){
+				if (typeof ids == undefined || ids == null || ids == '') {
 					return
 				}
 				let idArray = ids.split(',')
@@ -61,6 +61,7 @@
 				console.log(this.node)
 				console.log('init')
 				this.timeRadios = _utils.backTimeArray()
+				// console.log(this.timeRadios)
 				let para = {}
 				para.estateId = this.node.estateId
 				if (this.node.type == 'public') {
@@ -73,7 +74,7 @@
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);
 				}
-				
+
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
@@ -92,6 +93,8 @@
 				_push_form.estateId = params.estateId
 				_push_form.rootPartId = params.rootPartId
 				_push_form.progressStatus = params.progressStatus
+				_push_form.queryEndTime = params.queryEndTime
+				_push_form.queryStartTime = params.queryStartTime
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', _push_form)
@@ -116,7 +119,7 @@
 			},
 			goToProgress(progress) {
 				let item = progress
-				item.title=this.queryPoint
+				item.title = this.queryPoint
 				let _item = encodeURIComponent(JSON.stringify(item))
 				uni.navigateTo({
 					url: '/mainpkg/project_progress_detail/project_progress_detail?item=' + _item

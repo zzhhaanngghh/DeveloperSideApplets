@@ -14,7 +14,7 @@
 				</view>
 			</view>
 		</view>
-		<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios="timeRadios"
+		<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
 			:bottomTitle="bottomTitle"></right-popup-query>
 	</view>
 </template>
@@ -45,6 +45,9 @@
 		},
 		methods: {
 			getSrc(ids) {
+				if(typeof ids == undefined || ids==null || ids ==''){
+					return
+				}
 				let idArray = ids.split(',')
 				let id = idArray[0]
 				if ((typeof id) != undefined && id != '') {
@@ -66,9 +69,11 @@
 					para.id = await _constant.getConstentPartId('房产信息')
 				}
 				const data = await _public.getSelectNode(para)
+				console.log(data)
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);
 				}
+				
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
@@ -111,6 +116,7 @@
 			},
 			goToProgress(progress) {
 				let item = progress
+				item.title=this.queryPoint
 				let _item = encodeURIComponent(JSON.stringify(item))
 				uni.navigateTo({
 					url: '/mainpkg/project_progress_detail/project_progress_detail?item=' + _item

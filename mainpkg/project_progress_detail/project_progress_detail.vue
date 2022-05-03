@@ -3,7 +3,7 @@
 	<view class="container">
 		<view class="top">
 			<view class="name">
-				<text>{{title}}</text>
+				<text>{{progress.title}}</text>
 			</view>
 			<view class="time">
 				<text>{{progress.createTime}}</text>

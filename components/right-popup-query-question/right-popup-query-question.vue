@@ -53,9 +53,16 @@
 			topRadios: Array,
 			bottomTitle: String
 		},
-		onReady() {
-			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+		beforeMount() {
+			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
+		},
+		watch:{
+			bottomRadios(){
+				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+				console.log(this.bottomRadios)
+				this.resetQuery()
+			},
 		},
 		name: "right-popup-query-question",
 		data() {

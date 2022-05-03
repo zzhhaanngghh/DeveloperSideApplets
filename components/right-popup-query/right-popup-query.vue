@@ -43,9 +43,20 @@
 			topRadios: Array,
 			bottomTitle: String
 		},
-		onReady() {
-			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+		beforeMount() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
+			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+			// this.resetQuery()
+			// this.resetQuery()
+			console.log('botteo')
+			console.log(this.bottomRadios)
+		},
+		watch:{
+			bottomRadios(){
+				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+				console.log(this.bottomRadios)
+				this.resetQuery()
+			},
 		},
 		name: "right-popup-query",
 		data() {
@@ -86,6 +97,7 @@
 				let temp = [this.topName,
 					this.bottomName
 				]
+				console.log(temp)
 				this.$emit("click", temp)
 
 			},

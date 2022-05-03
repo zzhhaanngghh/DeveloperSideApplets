@@ -18,7 +18,8 @@
 
 <script>
 	export default {
-		onLoad() {
+		created() {
+			console.log(uni.getStorageSync('estateId'))
 			this.node.estateId = uni.getStorageSync('estateId')
 			this.node.projectId = uni.getStorageSync('projectId')
 			this.node.type = 'public'

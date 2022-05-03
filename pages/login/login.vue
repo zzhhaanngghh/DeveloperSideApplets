@@ -1,7 +1,7 @@
 <template>
 	<view class="container">
 		<image src="/static/login_icons/logo.png" class="logo"></image>
-		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement">
+		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement" :closeOnClickOverlay="false">
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<navigator class="btn-exit" open-type="exit" target="miniProgram">不同意并退出</navigator>

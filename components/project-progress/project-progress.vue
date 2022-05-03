@@ -55,6 +55,7 @@
 			//初始化数据，有数据时候默认选中项目一的数据
 			//获取 estateId 对应绑定的node
 			async init() {
+				console.log(this.node)
 				console.log('init')
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}

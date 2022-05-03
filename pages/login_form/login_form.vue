@@ -138,7 +138,7 @@
 					formData.wxId = uni.getStorageSync('openId')
 				}
 				//test
-				formData.phone = '18094711342'
+				// formData.phone = '18094711342'
 				if (checkRes) {
 
 					this.fecthData(formData)

@@ -34,17 +34,18 @@
 			</view>
 		</view>
 
-		<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios"
+		<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios="timeRadios"
 			:bottomTitle="bottomTitle"></right-popup-query>
 	</view>
 </template>
 
 <script>
 	import _utils from "@/common/_utils.js"
-
+	import _public from "@/common/public.js"
+	import _constant from "@/common/constant.js"
 	export default {
 		name: "project-progress",
-		mounted() {
+		beforeMount() {
 			this.init()
 		},
 		data() {
@@ -58,38 +59,23 @@
 				title: '公建芯造',
 				progressData: [],
 				timeRadios: [],
-				sortRadios: [{
-						checked: true,
-						text: '园林景观'
-					},
-					{
-						checked: false,
-						text: '屋面工程'
-					},
-					{
-						checked: false,
-						text: '地下室'
-					},
-					{
-						checked: false,
-						text: '市政管网'
-					},
-					{
-						checked: false,
-						text: '首层大堂'
-					}, {
-						checked: false,
-						text: '公共走...'
-					}
-				],
+				sortRadios: [],
 			};
 		},
 		methods: {
 			//初始化数据，有数据时候默认选中项目一的数据
-			init() {
+			//获取 estateId 对应绑定的node
+			// async getNode() {
+
+			// },
+			async init() {
 				console.log('init')
 				this.timeRadios = _utils.backTimeArray()
-				console.log( _utils.backTimeArray())
+				let id = await _constant.getConstentPartId('地产信息')
+				const data = await _public.getSelectNode(id)
+				if (data.length != 0) {
+					this.sortRadios = _utils.tranferNode(data);
+				}
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}

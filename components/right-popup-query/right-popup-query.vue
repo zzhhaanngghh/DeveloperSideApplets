@@ -114,7 +114,7 @@
 				flex-direction: row;
 
 				.tag {
-					margin: 0 16rpx 20rpx 0;
+					margin: 0 5rpx 20rpx 0;
 				}
 			}
 		}

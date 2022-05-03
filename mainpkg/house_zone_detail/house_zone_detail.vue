@@ -6,22 +6,29 @@
 			</u-subsection>
 		</view>
 		<!-- 房屋进度 -->
-		<project-progress v-show="currentSubsection === 0 "></project-progress>
+		<project-progress :node="node" v-show="currentSubsection === 0 "></project-progress>
 		<!-- 房屋质量 -->
-		<project-quality v-show="currentSubsection === 1 "></project-quality>
+		<project-quality :node="node" v-show="currentSubsection === 1 "></project-quality>
 		<!-- 房屋安全 -->
-		<project-safe v-show="currentSubsection === 2"></project-safe>
+		<project-safe :node="node" v-show="currentSubsection === 2"></project-safe>
 		<!-- 房屋节点 -->
-		<project-news v-show="currentSubsection === 3"></project-news>
+		<project-news :node="node" v-show="currentSubsection === 3"></project-news>
 	</view>
 </template>
 
 <script>
 	export default {
+		onLoad(para) {
+			let item = JSON.parse(decodeURIComponent(para.item))
+			this.node.estateId = item.estateId
+			this.node.type = 'private'
+
+		},
 		data() {
 			return {
 				list: ['房屋进度', '房屋质量', '房屋安全', '房屋节点'],
 				currentSubsection: 0,
+				node: {}
 			};
 		},
 		methods: {

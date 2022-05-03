@@ -1,6 +1,6 @@
 <template>
 	<!-- 芯房item -->
-	<view class="houses-item" @click="goto()">
+	<view class="houses-item" @click="goto(houses)">
 		<!-- 房屋左侧图标区域 -->
 		<view class="houses-item-left">
 			<!-- <image src="houses.logo" class="houses-pic"></image>
@@ -41,9 +41,11 @@
 			// console.log(this.houses)
 		},
 		methods: {
-			goto() {
+			goto(house) {
+				let item = house
+				let _item = encodeURIComponent(JSON.stringify(item))
 				uni.navigateTo({
-					url: '/mainpkg/house_zone_detail/house_zone_detail'
+					url: '/mainpkg/house_zone_detail/house_zone_detail?item=' + _item
 				})
 			}
 		}

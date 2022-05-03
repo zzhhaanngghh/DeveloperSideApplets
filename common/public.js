@@ -57,13 +57,13 @@ export default {
 		console.log(nn)
 		return nn
 	},
-	async getSelectNode(id) {
+	async getSelectNode(para) {
 		const {
 			data
 		} = await uni.$http.get(uni.$http.baseURL +
 			"/realEstatePart/getPartInfoByParentIdAndEstateId", {
-				parentId: id,
-				estateId: uni.getStorageSync("estateId"),
+				parentId: para.id,
+				estateId: para.estateId,
 			}
 		);
 		if (data.status === 0) {
@@ -78,27 +78,27 @@ export default {
 			return []
 		}
 	},
-	async getSelecHouseNode(id) {
-		const {
-			data
-		} = await uni.$http.get(uni.$http.baseURL +
-			"/realEstatePart/getPartInfoByParentIdAndEstateId", {
-				parentId: id,
-				estateId: uni.getStorageSync("houseId"),
-			}
-		);
-		if (data.status === 0) {
-			if (data.body.length != 0) {
-				return data.body;
-			} else {
-				// uni.$showMsg("请先绑定地产检查项信息");
-				return []
-			}
-		} else {
-			uni.$showMsg(data.message);
-			return []
-		}
-	},
+	// async getSelecHouseNode(id) {
+	// 	const {
+	// 		data
+	// 	} = await uni.$http.get(uni.$http.baseURL +
+	// 		"/realEstatePart/getPartInfoByParentIdAndEstateId", {
+	// 			parentId: id,
+	// 			estateId: uni.getStorageSync("houseId"),
+	// 		}
+	// 	);
+	// 	if (data.status === 0) {
+	// 		if (data.body.length != 0) {
+	// 			return data.body;
+	// 		} else {
+	// 			// uni.$showMsg("请先绑定地产检查项信息");
+	// 			return []
+	// 		}
+	// 	} else {
+	// 		uni.$showMsg(data.message);
+	// 		return []
+	// 	}
+	// },
 	async getHouseList() {
 		const data = await uni.$H.post(
 			"/userEstateMap/getByQuery", {

@@ -1,39 +1,19 @@
 <template>
 	<view class="pro_progress">
-		<view class="title" @click="tapFab()">
-			<text>近7天 · 全部 ></text>
+		<view class="title" @click="()=>show = true">
+			<text>{{queryTime}} · {{queryPoint}} ></text>
 		</view>
-		<view class="pixs">
-			<view class="pix-box" @click="goToProgress()">
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<view class="buttom">
-					<text class="photographer">拍摄者：赵四</text>
-					<text class="date">各单体楼栋...11/21 15:27</text>
-				</view>
-			</view>
-			<view class="pix-box" @click="goToProgress()">
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<view class="buttom">
-					<text class="photographer">拍摄者：赵四</text>
-					<text class="date">各单体楼栋...11/21 15:27</text>
-				</view>
-			</view>
-			<view class="pix-box" @click="goToProgress()">
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<view class="buttom">
-					<text class="photographer">拍摄者：赵四</text>
-					<text class="date">各单体楼栋...11/21 15:27</text>
-				</view>
-			</view>
-			<view class="pix-box" @click="goToProgress()">
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<view class="buttom">
-					<text class="photographer">拍摄者：赵四</text>
-					<text class="date">各单体楼栋...11/21 15:27</text>
+		<view class="pixs" v-if="progressList.length!=0">
+			<view v-for="(progress ,index) in progressList" :key="index">
+				<view class="pix-box" @click="goToProgress(progress)">
+					<image :src="getSrc(progress.images)" class="pix"></image>
+					<view class="buttom">
+						<text class="photographer">拍摄者：{{progress.photographer}}</text>
+						<text class="date">{{progress.createTime}}</text>
+					</view>
 				</view>
 			</view>
 		</view>
-
 		<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios="timeRadios"
 			:bottomTitle="bottomTitle"></right-popup-query>
 	</view>
@@ -45,6 +25,9 @@
 	import _constant from "@/common/constant.js"
 	export default {
 		name: "project-progress",
+		props: {
+			node: Object
+		},
 		beforeMount() {
 			this.init()
 		},
@@ -54,25 +37,34 @@
 				bottomTitle: '分类筛选',
 				queryTime: '',
 				queryPoint: '',
-				columns: [],
 				showPicker: false,
-				title: '公建芯造',
-				progressData: [],
 				timeRadios: [],
 				sortRadios: [],
+				progressList: []
 			};
 		},
 		methods: {
+			getSrc(ids) {
+				let idArray = ids.split(',')
+				let id = idArray[0]
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
 			//初始化数据，有数据时候默认选中项目一的数据
 			//获取 estateId 对应绑定的node
-			// async getNode() {
-
-			// },
 			async init() {
 				console.log('init')
 				this.timeRadios = _utils.backTimeArray()
-				let id = await _constant.getConstentPartId('地产信息')
-				const data = await _public.getSelectNode(id)
+				let para = {}
+				para.estateId = this.node.estateId
+				if (this.node.type == 'public') {
+					para.id = await _constant.getConstentPartId('地产信息')
+				} else {
+					para.id = await _constant.getConstentPartId('房产信息')
+				}
+				const data = await _public.getSelectNode(para)
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);
 				}
@@ -84,72 +76,43 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = this.estateId
+				_params.estateId = this.node.estateId
 				this.paramsData = _params
-				// this.fectchProgress(_params)
+				this.fectchProgress(_params)
 			},
-			tapFab() {
-				this.show = true
+			async fectchProgress(params) {
+				let _push_form = {}
+				// _push_form.partId = params.partId
+				_push_form.estateId = params.estateId
+				_push_form.rootPartId = params.rootPartId
+				_push_form.progressStatus = params.progressStatus
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', _push_form)
+				if (data.status !== 0) {
+					uni.$showMsg(data.message)
+					this.progressList = []
+				} else {
+					this.progressList = data.body
+				}
 			},
 			query(data) {
 				let _params = {}
-				_params.queryEndTime = data[0].queryEndTime
-				_params.queryStartTime = data[0].queryStartTime
+				_params.queryEndTime = data[0].time.queryEndTime
+				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
-				_params.estateId = this.estateId
-				if (this.currentSubsection === 0) {
-					this.fectchProgress(_params)
-				} else {
-					// partId
-					// estateId
-					// statusList
-					let _note
-					this.fetchNote(_note)
-				}
+				_params.estateId = this.node.estateId
+				this.queryTime = data[0].text
+				this.queryPoint = data[1].text
+				this.fectchProgress(_params)
 				this.show = false
 				console.log(data)
 			},
-			close() {
-				this.show = false
-				// console.log('close');
-			},
-			async fetchNote(requestParams) {
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', requestParams)
-				if (data.status === 0) {
-					this.paramsData = requestParams
-					let pixs = []
-					if (this.currentSubsection === 1) {
-						//处理右侧数据
-						let _list = data.body
-						this.paramsData._list = _list
-						for (let i = 0; i < _list.length; i++) {
-							if (_list[i].images.length != 0) {
-								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
-								pixs.push(item)
-							}
-						}
-						//添加拍摄者其他信息
-						// this.imagelist = pixs
-					} else {
-						//处理右侧数据
-					}
-				} else {
-					uni.showToast({
-						title: data.message,
-						icon: "error"
-					})
-					return
-				}
-				//fake date
-				this.progressData.push({
-					key: new Date()
-				})
-			},
-			goToProgress() {
+			goToProgress(progress) {
+				let item = progress
+				let _item = encodeURIComponent(JSON.stringify(item))
 				uni.navigateTo({
-					url: '/mainpkg/project_progress_detail/project_progress_detail'
+					url: '/mainpkg/project_progress_detail/project_progress_detail?item=' + _item
 				})
 			},
 		}

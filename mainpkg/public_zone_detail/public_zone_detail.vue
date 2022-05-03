@@ -6,22 +6,28 @@
 			</u-subsection>
 		</view>
 		<!-- 项目进度 -->
-		<project-progress v-show="currentSubsection === 0 "></project-progress>
+		<project-progress :node="node" v-if="currentSubsection === 0 "></project-progress>
 		<!-- 项目质量 -->
-		<project-quality v-show="currentSubsection === 1 "></project-quality>
+		<project-quality :node="node" v-if="currentSubsection === 1 "></project-quality>
 		<!-- 项目安全 -->
-		<project-safe v-show="currentSubsection === 2"></project-safe>
+		<project-safe :node="node" v-if="currentSubsection === 2"></project-safe>
 		<!-- 项目大事件 -->
-		<project-news v-show="currentSubsection === 3"></project-news>
+		<project-news :node="node" v-if="currentSubsection === 3"></project-news>
 	</view>
 </template>
 
 <script>
 	export default {
+		onLoad() {
+			this.node.estateId = uni.getStorageSync('estateId')
+			this.node.projectId = uni.getStorageSync('projectId')
+			this.node.type = 'public'
+		},
 		data() {
 			return {
 				list: ['项目进度', '项目质量', '项目安全', '项目大事记'],
 				currentSubsection: 0,
+				node: {}
 			};
 		},
 		methods: {

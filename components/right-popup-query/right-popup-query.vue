@@ -80,7 +80,7 @@
 					if (this.topRadiosClone[i].text === name)
 						flag = i
 				}
-				this.topName = this.topRadiosClone[flag].time
+				this.topName = this.topRadiosClone[flag]
 			},
 			queryConfirm() {
 				let temp = [this.topName,

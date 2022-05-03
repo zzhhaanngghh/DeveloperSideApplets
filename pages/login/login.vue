@@ -24,7 +24,7 @@
 		onLoad() {
 			// 初始化声明协议
 			this.setStatementData();
-			this.getCode();
+			// this.getCode();
 		},
 		onReady() {
 			this.isShow = true

@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<u-navbar @leftClick=''>
+		<u-navbar @leftClick='()=>show = true'>
 			<view slot="left">
 				<view class="nav-content">
 					<text class="selected-text">{{ building }}</text>
@@ -8,6 +8,8 @@
 				</view>
 			</view>
 		</u-navbar>
+		<u-picker :show="show" @close="()=>show=false" @cancel="()=>show=false" :columns="columns" @confirm="confirm"
+			title="选择地产" keyName="floorName"></u-picker>
 		<view class="all">
 			<view class="container">
 				<view class="pix-container" @click="goto('/mainpkg/public_building/public_building')">
@@ -38,13 +40,51 @@
 	export default {
 		onLoad() {
 			this.getUserInfo()
+			// this.userId = uni.getStorageSync('userId')
+		},
+		created() {
+			this.getEstate()
 		},
 		data() {
 			return {
-				building: '轻松之都'
+				show: false,
+				columns: [],
+				building: '',
+				userId: '',
 			};
 		},
 		methods: {
+			//获取绑定的楼盘信息
+			async getEstate() {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
+					estateType: '2',
+					roleId: "3",
+					userId: uni.getStorageSync('userId')
+				})
+				console.log(data)
+				if (data.body.length != 0) {
+					let _t = []
+					for (let i = 0; i < data.body.length; i++) {
+						_t.push(data.body[i].businessRealEstateVO)
+					}
+					// this.initData = _t[0]
+					this.building = _t[0].floorName
+					uni.setStorageSync("selectedEstate", this.building)
+					if (typeof uni.getStorageSync('selectedEstate') == undefined) {
+						uni.setStorageSync("selectedEstate", '请选择')
+					}
+					this.columns = [_t]
+				}
+			},
+			confirm(e) {
+				console.log('confirm', e);
+				this.building = e.value[0].floorName
+				uni.setStorageSync("selectedEstate", this.building)
+				uni.setStorageSync("estateId", e.value[0].floorId)
+				this.show = false
+			},
 			async getUserInfo() {
 				const {
 					data: res

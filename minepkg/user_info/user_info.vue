@@ -38,7 +38,7 @@
 				phone: uni.getStorageSync('phone'),
 				// isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
 				//todo 获取开发商名称
-				developName:'',
+				developName: '',
 				userId: uni.getStorageSync('userId'),
 				avator: uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator'),
 			};
@@ -57,7 +57,7 @@
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
-						url: 'https://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
+						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
 						filePath: url,
 						name: 'file',
 						formData: {
@@ -100,9 +100,10 @@
 					content: '是否确认退出登录？',
 					cancelColor: '#E62129',
 					success() {
-						uni.switchTab({
-							url: '/pages/mine/mine'
+						uni.navigateTo({
+							url: '/pages/login/login'
 						})
+						uni.$http.get(uni.$http.baseURL + '/user/loginOut')
 					}
 				})
 			}
@@ -129,5 +130,6 @@
 		background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 		border-radius: 44rpx;
+		color: #FFFFFF !important;
 	}
 </style>

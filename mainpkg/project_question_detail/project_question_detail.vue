@@ -1,0 +1,130 @@
+<template>
+	<view>
+		<!-- <TopNavCustom :title="title"></TopNavCustom> -->
+		<view class="content">
+			<text class="time">{{time}}</text>
+			<view class="add-zone">
+				<view class="add-form">
+					<u-cell-group :border="false">
+						<u-cell size="normal" title="问题类别" :value="listData.faultName">
+						</u-cell>
+						<view size="normal" v-if="listData.issuesType == 2">
+							listData.issueTags
+						</view>
+						<u-cell size="normal" title="问题部位" :value="listData.issueLocation">
+						</u-cell>
+						<u-cell size="normal" title="问题处理人" :value="listData.handlerUserId">
+						</u-cell>
+						<u-cell size="normal" title="发现时间" :value="listData.discoveryTime"></u-cell>
+						<u-cell size="normal" title="预计处理时间" :value="listData.estimatedProcessingTime">
+						</u-cell>
+						<u-cell size="normal" title="问题描述" :border="false"></u-cell>
+						<view class="pixs">
+							<textarea :value="listData.issuesDesc" placeholder="请描述问题，最多输入200个字" disabled />
+						</view>
+						<u-cell size="normal" title="现场情况" :border="false"></u-cell>
+						<view class="pixs" v-for="(img,i) in listData.pixs">
+							<image :src="getSrc(img)" class="pix"></image>
+						</view>
+					</u-cell-group>
+				</view>
+			</view>
+			<view class="add-zone" style="margin-top: 20rpx;">
+				<view class="add-form">
+					<view v-if="!isEdit && listData.issuesStatus !== 1">
+						<u-cell-group :border="false">
+							<u-cell size="normal" title="是否已整改：" :value="getStatus(listData.issuesStatus)">
+							</u-cell>
+							<u-cell size="normal" title="反馈描述" :border="false"></u-cell>
+							<view class="pixs">
+								<textarea :value="listData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
+							</view>
+							<u-cell size="normal" title="现场情况" :border="false"></u-cell>
+							<view class="pixs" v-for="(img,i) in listData.pixs2">
+								<image :src="getSrc(img)" class="pix"></image>
+							</view>
+						</u-cell-group>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				time: uni.$u.timeFormat(false, 'yyyy-mm-dd'),
+				listData: {},
+				title: "",
+				temp: {}
+			};
+		},
+		onLoad(params) {
+			let temp = JSON.parse(decodeURIComponent(params.item))
+			this.listData = temp
+			this.title = temp.issueLocation
+			if (typeof temp.issueImages == undefined || temp.issueImages == '') {
+				this.listData.pixs = []
+			} else {
+				this.listData.pixs = temp.issueImages.split(',')
+			}
+			if (typeof temp.issueImages == undefined || temp.issueImages == '') {
+				this.listData.pixs2 = []
+			} else {
+				this.listData.pixs2 = temp.issueImages2.split(',')
+			}
+			console.log(temp)
+		},
+		methods: {
+			getSrc(id) {
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
+			getStatus(value) {
+				switch (value) {
+					case 2:
+						return '是'
+						break;
+					default:
+						return '否'
+						break;
+				}
+			}
+		}
+	}
+</script>
+
+<style lang="scss" scoped>
+	.content {
+		padding: 20rpx 30rpx 58rpx 30rpx;
+	}
+
+	.add-zone {
+		padding: 20rpx;
+		border: 1rpx solid #efefef;
+		border-radius: 20rpx;
+		background-color: #FFFFFF;
+	}
+
+	.add-form {
+		display: flex;
+		flex-direction: column;
+
+		.pixs {
+			padding: 20rpx;
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			justify-content: space-around;
+
+			.pix {
+				width: 140rpx;
+				height: 140rpx;
+			}
+		}
+	}
+</style>

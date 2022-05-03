@@ -1,6 +1,9 @@
 <template>
 	<view class="container">
 		<!-- <owner-echart></owner-echart> -->
+		<u-modal @cancel="cancelModal" :show="showModal" :title="modalTitle" :content='content' @confirm="confirm"
+			:showCancelButton='true'>
+		</u-modal>
 		<question-echart :all="sumList.totalCount" :wip="sumList.notPassCount" :ip='sumList.passCount'
 			:nodeList='sumList.nodeList'>
 		</question-echart>
@@ -11,18 +14,9 @@
 				<text>{{queryTime}}· {{querySort}} · {{queryPoint}} ></text>
 			</view>
 			<view class="pixs" v-if="progressList.length!=0">
-				<view v-for="(progress ,index) in progressList" :key="index">
-					<view class="pix-box" @click="goToProgress(progress)">
-						<image :src="getSrc(progress.images)" class="pix"></image>
-						<view class="buttom">
-							<text class="photographer">拍摄者：{{progress.photographer}}</text>
-							<text class="date">{{progress.createTime}}</text>
-						</view>
-					</view>
-				</view>
 				<u-checkbox-group :showCheckBox="showCheckbox" v-model="checkboxValue" placement="column" size="30">
 					<u-checkbox activeColor=" #E62029" :customStyle="{marginBottom: '8px'}"
-						v-for="(item, index) in progressListUpload" :key="index" :name="item.faultId" shape="circle">
+						v-for="(item, index) in progressList" :key="index" :name="item.faultId" shape="circle">
 						<view slot="content">
 							<data-checked-item :item="item" :showCheckbox="showCheckbox">
 							</data-checked-item>
@@ -69,13 +63,45 @@
 				showPicker: false,
 				timeRadios: [],
 				sortRadios: [],
-				show: false
+				show: false,
+				showCheckbox: false,
+				checkboxValue: [],
+				rightTitle: '导出',
 			};
 		},
 		beforeMount() {
-			this.getSum()
+			this.init()
 		},
 		methods: {
+			changeRadio(item) {
+				if (item) {
+					let tempIds = []
+					for (let i = 0; i < this.progressList.length; i++) {
+						tempIds.push(this.progressList[i].key)
+					}
+					this.checkboxValue = tempIds
+				} else {
+					this.checkboxValue = []
+				}
+			},
+			output() {
+				if (this.checkboxValue.length) {
+					this.modalTitle = '导出记录'
+					this.content = '是否确认导出记录'
+					this.showModal = true
+					uni.$showMsg('导出失败')
+				} else {
+					uni.$showMsg('请选择导出项')
+					return
+				}
+			},
+			showM() {
+				if (this.rightTitle === '导出') {
+					return
+				}
+				this.rightTitle = this.rightTitle === '取消' ? '导出' : '取消'
+				this.showCheckbox = this.rightTitle === '取消'
+			},
 			getSrc(ids) {
 				let idArray = ids.split(',')
 				let id = idArray[0]
@@ -84,10 +110,34 @@
 					return _src
 				}
 			},
-			async getSum() {
+			async init() {
+				console.log('init')
+				this.timeRadios = _utils.backTimeArray()
+				let para = {}
+				para.estateId = this.node.estateId
+				if (this.node.type == 'public') {
+					para.id = await _constant.getConstentPartId('地产信息')
+				} else {
+					para.id = await _constant.getConstentPartId('房产信息')
+				}
+				const data = await _public.getSelectNode(para)
+				if (data.length != 0) {
+					this.sortRadios = _utils.tranferNode(data);
+				}
+				//TODO:初始化数据
+				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
+				let _params = {}
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
+				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.estateId = this.node.estateId
+				this.paramsData = _params
+				this.fectchQuestion(_params)
 				let _push_form = {}
-				_push_form.estateId = this.estateId
-				_push_form.rootPartId = this.partId
+				_push_form.estateId = this.node.estateId
+				_push_form.rootPartId = this.sortRadios[0].rootPartId
 				_push_form.issuesType = 1
 				this.sumList = await _question.getQuestionEchart(_push_form)
 			},
@@ -117,8 +167,8 @@
 				_push_form.estateId = para.estateId
 				_push_form.statusList = para.statusList
 				_push_form.issuesType = 1
-				_params.queryEndTime = para.queryEndTime
-				_params.queryStartTime = para.queryStartTime
+				_push_form.queryEndTime = para.queryEndTime
+				_push_form.queryStartTime = para.queryStartTime
 				this.progressList = await _question.getQuestionList(_push_form)
 			},
 		}
@@ -155,45 +205,5 @@
 	.pixs {
 		display: flex;
 		flex-wrap: wrap;
-
-		.pix-box {
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-start;
-			margin: 30rpx 0 0 30rpx;
-			background: #FFFFFF;
-			width: 335rpx;
-			height: 345rpx;
-			border-radius: 20rpx;
-
-			.pix {
-				width: 335rpx;
-				height: 335rpx;
-			}
-
-			.buttom {
-				width: 335rpx;
-				height: 100rpx;
-				display: flex;
-				flex-direction: column;
-				padding-left: 20rpx;
-				padding-bottom: 17rpx;
-
-				.photographer {
-					margin-top: 18rpx;
-					font-size: 28rpx;
-					font-weight: 500;
-					color: #333333;
-				}
-
-				.date {
-					margin-top: 16rpx;
-					font-size: 24rpx;
-					font-weight: 500;
-					color: #999999;
-				}
-			}
-
-		}
 	}
 </style>

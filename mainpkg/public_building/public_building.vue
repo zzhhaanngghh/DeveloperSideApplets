@@ -50,8 +50,8 @@
 
 		.box {
 			display: flex;
-			flex-direction: row;
-			justify-content: space-around;
+			flex-wrap: wrap;
+			justify-content: flex-start;
 
 			.pix-container {
 				.tip {

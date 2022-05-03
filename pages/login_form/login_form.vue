@@ -142,10 +142,6 @@
 				if (checkRes) {
 
 					this.fecthData(formData)
-					// this.getUserInfo()
-					uni.switchTab({
-						url: "/pages/home/home"
-					})
 				} else {
 					uni.$showMsg(graceChecker.error)
 				}
@@ -174,12 +170,16 @@
 			},
 			async fecthData(form) {
 				const {
-					data: res
+					data
 				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', form)
-				if (res.status === 0) {
-					uni.setStorageSync('authCode', res.body)
+				console.log(data)
+				if (data.status === 0) {
+					uni.setStorageSync('authCode', data.body)
+					uni.switchTab({
+						url: "/pages/home/home"
+					})
 				} else {
-					return uni.$showMsg(res.message)
+					uni.$showMsg(data.message)
 				}
 
 			}

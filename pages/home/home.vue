@@ -41,6 +41,7 @@
 		onLoad() {
 			this.getUserInfo()
 			// this.userId = uni.getStorageSync('userId')
+			this.getEstate()
 		},
 		created() {
 			this.getEstate()

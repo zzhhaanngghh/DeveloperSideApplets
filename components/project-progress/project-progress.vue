@@ -1,31 +1,31 @@
 <template>
 	<view class="pro_progress">
-		<view class="title"  @click="tapFab()">
-			<text>近7天 · 全部  ></text>
+		<view class="title" @click="tapFab()">
+			<text>近7天 · 全部 ></text>
 		</view>
 		<view class="pixs">
-			<view class="pix-box"  @click="goToProgress()">
+			<view class="pix-box" @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
 					<text class="date">各单体楼栋...11/21 15:27</text>
 				</view>
 			</view>
-			<view class="pix-box"  @click="goToProgress()">
+			<view class="pix-box" @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
 					<text class="date">各单体楼栋...11/21 15:27</text>
 				</view>
 			</view>
-			<view class="pix-box"  @click="goToProgress()">
+			<view class="pix-box" @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
 					<text class="date">各单体楼栋...11/21 15:27</text>
 				</view>
 			</view>
-			<view class="pix-box"  @click="goToProgress()">
+			<view class="pix-box" @click="goToProgress()">
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 				<view class="buttom">
 					<text class="photographer">拍摄者：赵四</text>
@@ -41,9 +41,12 @@
 
 <script>
 	import _utils from "@/common/_utils.js"
-	
+
 	export default {
 		name: "project-progress",
+		mounted() {
+			this.init()
+		},
 		data() {
 			return {
 				show: false,
@@ -83,8 +86,10 @@
 		},
 		methods: {
 			//初始化数据，有数据时候默认选中项目一的数据
-			async init() {
+			init() {
+				console.log('init')
 				this.timeRadios = _utils.backTimeArray()
+				console.log( _utils.backTimeArray())
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}

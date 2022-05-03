@@ -32,7 +32,16 @@ uni.$http.beforeRequest = function(options) {
 	};
 }
 // 请求完成之后做一些事情
-uni.$http.afterRequest = function() {
+uni.$http.afterRequest = function(options) {
+	if(options.data.status == 20005){
+		uni.$showMsg('用户未登录，请重新登录')
+		uni.$u.sleep(1000).then(() => {
+			console.log('sleep')
+			uni.navigateTo({
+				url:'/pages/login/login'
+			})
+		})
+	}
 	uni.hideLoading()
 }
 //封装弹窗

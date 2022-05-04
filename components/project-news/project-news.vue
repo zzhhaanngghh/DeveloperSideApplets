@@ -100,6 +100,8 @@
 				}
 				_push_form.statusList = params.statusList
 				_push_form.type = params.type
+				_push_form.queryEndTime = params.queryEndTime
+				_push_form.queryStartTime = params.queryStartTime
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)

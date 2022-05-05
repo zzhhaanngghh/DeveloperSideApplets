@@ -21,15 +21,16 @@
 					<view class="label">
 						手机号码：
 					</view>
-					<button class="form-phone" open-type="getPhoneNumber"
-						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
+					<input class="form-input" v-model="phone" type="number" placeholder="请输入手机号码" disabled />
+					<!-- 	<button class="form-phone" open-type="getPhoneNumber"
+						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button> -->
 				</view>
-				<view class="form-item">
+				<!-- <view class="form-item">
 					<view class="label">
 						密码：
 					</view>
 					<input class="form-input" name="password" type="password" placeholder="请输入密码" />
-				</view>
+				</view> -->
 				<view class="form-item">
 					<view class="label">
 						地产名称：
@@ -57,20 +58,12 @@
 	export default {
 		data() {
 			return {
-				phone_num: '请授权手机号',
-				avator: '/static/avator_icons/avator-default.png'
+				phone: uni.getStorageSync('phone'),
+				avator: '/static/avator_icons/avator-default.png',
 			};
 		},
+		onLoad() {},
 		methods: {
-			async decryptPhoneNumber(e) {
-
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
-					code: e.detail.code
-				})
-				if (res.body) this.phone_num = res.body
-			},
 			// 新增图片
 			async afterRead(event) {
 				// console.log(event)
@@ -117,30 +110,32 @@
 						checkRule: "1,100",
 						errorMsg: "项目名称不能为空"
 					},
-					{
-						name: "password",
-						checkType: "string",
-						checkRule: "1,100",
-						errorMsg: "密码不能为空"
-					},
+					// {
+					// 	name: "password",
+					// 	checkType: "string",
+					// 	checkRule: "1,100",
+					// 	errorMsg: "密码不能为空"
+					// },
 				]
-				formData.phone = this.phone_num
-				if (formData.phone == '' || formData.phone == '请授权手机号') {
-					uni.$showMsg('手机号码不能为空')
-					return
-				}
+				formData.phone = this.phone
+				// if (formData.phone == '' || formData.phone == '请授权手机号') {
+				// 	uni.$showMsg('手机号码不能为空')
+				// 	return
+				// }
 				let checkRes = graceChecker.check(formData, loginRule)
 				formData.userType = '3'
-				if (!uni.getStorageSync('openId')) {
-					this.getCode();
-					formData.wxId = this.pathCode()
-				} else {
-					formData.wxId = uni.getStorageSync('openId')
-				}
-				//test
-				// formData.phone = '18094711342'
-				if (checkRes) {
+				// if (!uni.getStorageSync('openId')) {
+				// 	// this.getCode();
+				// 	// formData.wxId = this.pathCode()
+				// 	// formData.password = formData.wxId
+				// } else {
+				formData.wxId = uni.getStorageSync('openId')
+				formData.password = uni.getStorageSync('openId')
 
+				// }
+				//test
+				formData.phone = '18094711342'
+				if (checkRes) {
 					this.fecthData(formData)
 				} else {
 					uni.$showMsg(graceChecker.error)
@@ -152,22 +147,27 @@
 					success(e) {
 						console.log('获取的code：' + e.code);
 						store.dispatch('user/setCODE', e.code)
+						// this.code = e.code
 					}
 				})
 			},
-			pathCode() {
-				const code = store.getters['user/code']
-				return this.getOpenId(code)
-			},
-			async getOpenId(code) {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
-					code: code
-				})
-				store.dispatch('user/setOpenID', res.body)
-				return res.body
-			},
+			// pathCode() {
+			// 	const code = store.getters['user/code']
+			// 	return this.getOpenId(code)
+			// },
+			// async getOpenId(code) {
+			// 	const {
+			// 		data: res
+			// 	} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
+			// 		code: code
+			// 	})
+			// 	if (res.status === 0) {
+			// 		store.dispatch('user/setOpenID', res.body)
+			// 		return res.body
+			// 	} else {
+			// 		this.pathCode()
+			// 	}
+			// },
 			async fecthData(form) {
 				const {
 					data

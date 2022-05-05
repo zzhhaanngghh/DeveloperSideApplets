@@ -84,7 +84,6 @@
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.estateId = this.node.estateId
-				this.paramsData = _params
 				this.fectchProgress(_params)
 			},
 			async fectchProgress(params) {

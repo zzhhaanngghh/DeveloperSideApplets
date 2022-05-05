@@ -3,7 +3,7 @@
 		<!-- 项目大事件详情 -->
 		<view class="top">
 			<view class="name">
-				<text>各单体门窗工程</text>
+				<text>{{progressData.partName}}</text>
 			</view>
 			<view class="time">
 				<text>拍摄者：{{progressData.handlerUserId}}·{{progressData.startTime}}</text>

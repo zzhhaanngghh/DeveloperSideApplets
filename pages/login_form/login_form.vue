@@ -134,7 +134,8 @@
 
 				// }
 				//test
-				formData.phone = '18094711342'
+				// formData.phone = '18094711342'
+				// formData.password = '123456'
 				if (checkRes) {
 					this.fecthData(formData)
 				} else {

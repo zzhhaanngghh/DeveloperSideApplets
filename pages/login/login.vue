@@ -42,7 +42,7 @@
 		},
 		onLoad() {
 			// 初始化声明协议
-			this.setStatementData("123123123124");
+			this.setStatementData("dnyavfunwtbhhegovkxyxoudbxexnpwhvgovphhvziazblvptgcyuqsetxggoukr");
 			// this.getCode();
 			this.init()
 		},

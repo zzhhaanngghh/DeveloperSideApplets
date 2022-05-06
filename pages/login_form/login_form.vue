@@ -35,7 +35,7 @@
 					<view class="label">
 						地产名称：
 					</view>
-					<input class="form-input" name="floorName" placeholder="请输入地产名称" />
+					<input class="form-input" name="businessEstateName" placeholder="请输入地产名称" />
 				</view>
 				<view class="form-item">
 					<view class="label">
@@ -99,7 +99,7 @@
 						errorMsg: "真实姓名不能为空"
 					},
 					{
-						name: "floorName",
+						name: "businessEstateName",
 						checkType: "string",
 						checkRule: "1,100",
 						errorMsg: "地产名称不能为空"
@@ -123,7 +123,7 @@
 				// 	return
 				// }
 				let checkRes = graceChecker.check(formData, loginRule)
-				formData.userType = '3'
+				// formData.userType = '3'
 				// if (!uni.getStorageSync('openId')) {
 				// 	// this.getCode();
 				// 	// formData.wxId = this.pathCode()
@@ -136,6 +136,7 @@
 				//test
 				// formData.phone = '18094711342'
 				// formData.password = '123456'
+				formData.headerUrl=uni.getStorageSync('avator')
 				if (checkRes) {
 					this.fecthData(formData)
 				} else {
@@ -172,13 +173,15 @@
 			async fecthData(form) {
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', form)
+				} = await uni.$http.post(uni.$http.baseURL + '/developer/register', form)
 				console.log(data)
 				if (data.status === 0) {
-					uni.setStorageSync('authCode', data.body)
-					uni.switchTab({
-						url: "/pages/home/home"
-					})
+					// uni.setStorageSync('authCode', data.body)
+					// uni.switchTab({
+					// 	url: "/pages/home/home"
+					// })
+					uni.$showMsg('请等候审核，稍后尝试登录')
+					
 				} else {
 					uni.$showMsg(data.message)
 				}

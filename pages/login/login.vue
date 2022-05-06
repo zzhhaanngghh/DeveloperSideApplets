@@ -1,7 +1,8 @@
 <template>
 	<view class="container">
 		<image src="/static/login_icons/logo.png" class="logo"></image>
-		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement" :closeOnClickOverlay="false">
+		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement"
+			:closeOnClickOverlay="false">
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<navigator class="btn-exit" open-type="exit" target="miniProgram">不同意并退出</navigator>
@@ -74,14 +75,14 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
 					code: code
 				})
-				if(res.status === 0){
+				if (res.status === 0) {
 					store.dispatch('user/setOpenID', res.body)
 					return res.body
-				}else{
+				} else {
 					uni.$u.sleep(1500).then(() => {
 						this.init()
 					})
-					
+
 				}
 			},
 			async decryptPhoneNumber(e) {
@@ -95,8 +96,7 @@
 				if (res.status == 0) {
 					console.log(res.body)
 					uni.setStorageSync('phone', res.body)
-					this.goto('/pages/login_form/login_form')
-				}else{
+				} else {
 					uni.$showMsg(res.message)
 				}
 			},
@@ -105,25 +105,71 @@
 			},
 			loginClick() {
 				// if (this.agree) {
-					this.getUserInfo()
+				this.getUserInfo()
 				// } else {
 				// 	uni.$showMsg("请勾选同意协议")
 				// }
 			},
-			showUserStatement() {
-				this.setStatementData('123123123124');
-				this.title = '爱芯房用户协议'
-				this.showModal = true
+			async tryLogin() {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/developer/getDeveloperInfoByWxId', {
+					wxId: uni.getStorageSync('openId')
+				})
+				if (res.status == 0) {
+					if (res.body == null) {
+						uni.navigateTo({
+							url: '/pages/login_form/login_form'
+						})
+					} else {
+						//自动登录
+						this.login()
+					}
+				} else {
+					uni.$showMsg(res.message)
+				}
 			},
-			showPrivacyPolicy() {
-				this.setStatementData('abhpfoxtvvpaweotxfbxhearnrykscuyfusbrlhebgvyfykmukqqcrsnrcozrbnu');
-				this.title = '爱芯房隐私权限'
-				this.showModal = true
+			async login() {
+				// /developer/login
+				let _push_form = {}
+				// "floorName": "string",
+				//   "password": "string",
+				//   "phone": "string",
+				//   "projectName": "string",
+				//   "userName": "string",
+				//   "userType": "string",
+				//   "wxId": "string"
+				_push_form.wxId = uni.getStorageSync('openId')
+				_push_form.userType = '3'
+				_push_form.phone = uni.getStorageSync('phone')
+				_push_form.password = _push_form.wxId
+
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/developer/login', _push_form)
+				if (res.status == 0) {
+					uni.setStorageSync('authCode', data.body)
+					uni.switchTab({
+						url: "/pages/home/home"
+					})
+				} else {
+					uni.$showMsg(res.message)
+				}
 			},
-			confirm() {
-				this.showModal = false
-				this.agree = true
-			},
+			// showUserStatement() {
+			// 	this.setStatementData('123123123124');
+			// 	this.title = '爱芯房用户协议'
+			// 	this.showModal = true
+			// },
+			// showPrivacyPolicy() {
+			// 	this.setStatementData('abhpfoxtvvpaweotxfbxhearnrykscuyfusbrlhebgvyfykmukqqcrsnrcozrbnu');
+			// 	this.title = '爱芯房隐私权限'
+			// 	this.showModal = true
+			// },
+			// confirm() {
+			// 	this.showModal = false
+			// 	this.agree = true
+			// },
 			//获取用户信息
 			getUserInfo() {
 				uni.getUserProfile({
@@ -136,6 +182,7 @@
 						})
 						else {
 							store.dispatch('user/setUserName', res.userInfo.nickName)
+							this.tryLogin()
 						}
 						console.log(res.userInfo)
 					}

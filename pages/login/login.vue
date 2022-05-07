@@ -10,7 +10,7 @@
 			</view>
 		</u-action-sheet>
 		<view class="form-item">
-			<button class="form-btn" @click="loginClick" open-type="getPhoneNumber"
+			<button class="form-btn" @click="getUserInfo" open-type="getPhoneNumber"
 				@getphonenumber="decryptPhoneNumber"> 微信一键登录</button>
 		</view>
 		<!-- <view class="confirm">
@@ -38,7 +38,7 @@
 				showModal: false,
 				title: '',
 				agree: false,
-
+				// userInfoTemp:{}
 			};
 		},
 		onLoad() {
@@ -55,6 +55,7 @@
 				await this.getCode()
 				await this.pathCode()
 			},
+			//获取登录临时code
 			getCode() {
 				uni.login({
 					onlyAuthorize: true,
@@ -65,6 +66,7 @@
 					}
 				})
 			},
+			//通过临时code兑换openID
 			pathCode() {
 				const code = store.getters['user/code']
 				return this.getOpenId(code)
@@ -85,6 +87,7 @@
 
 				}
 			},
+			//获取手机号码
 			async decryptPhoneNumber(e) {
 				// if (!this.agree)
 				// 	return
@@ -96,20 +99,23 @@
 				if (res.status == 0) {
 					console.log(res.body)
 					uni.setStorageSync('phone', res.body)
+					this.tryLogin()
 				} else {
 					uni.$showMsg(res.message)
 				}
 			},
-			getValue(value) {
-				return "<<" + value + ">>"
-			},
-			loginClick() {
-				// if (this.agree) {
-				this.getUserInfo()
-				// } else {
-				// 	uni.$showMsg("请勾选同意协议")
-				// }
-			},
+		
+		// 	getValue(value) {
+		// 		return "<<" + value + ">>"
+		// 	},
+			// loginClick() {
+			// 	// if (this.agree) {
+			// 	this.getUserInfo()
+			// 	// } else {
+			// 	// 	uni.$showMsg("请勾选同意协议")
+			// 	// }
+			// },
+			//尝试登录获取状态
 			async tryLogin() {
 				const {
 					data: res
@@ -117,32 +123,25 @@
 					wxId: uni.getStorageSync('openId')
 				})
 				if (res.status == 0) {
-					if (res.body == null) {
+					//未注册或者未通过审核时跳转至提交信息页面
+					if (res.body == null || res.body.status != 2) {
 						uni.navigateTo({
 							url: '/pages/login_form/login_form'
 						})
 					} else {
 						//自动登录
-						this.login()
+						this.login(res.body)
 					}
 				} else {
 					uni.$showMsg(res.message)
 				}
 			},
-			async login() {
-				// /developer/login
+			async login(_para) {
 				let _push_form = {}
-				// "floorName": "string",
-				//   "password": "string",
-				//   "phone": "string",
-				//   "projectName": "string",
-				//   "userName": "string",
-				//   "userType": "string",
-				//   "wxId": "string"
-				_push_form.wxId = uni.getStorageSync('openId')
+				_push_form.wxId = _para.wxId
 				_push_form.userType = '3'
-				_push_form.phone = uni.getStorageSync('phone')
-				_push_form.password = _push_form.wxId
+				_push_form.phone = _para.phone
+				_push_form.password = _para.wxId
 
 				const {
 					data: res
@@ -182,7 +181,6 @@
 						})
 						else {
 							store.dispatch('user/setUserName', res.userInfo.nickName)
-							this.tryLogin()
 						}
 						console.log(res.userInfo)
 					}

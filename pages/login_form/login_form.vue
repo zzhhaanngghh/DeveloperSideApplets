@@ -60,10 +60,32 @@
 			return {
 				phone: uni.getStorageSync('phone'),
 				avator: '/static/avator_icons/avator-default.png',
+				ISMOD: false,
+				userInfoTemp:{}
 			};
 		},
-		onLoad() {},
+		onLoad() {
+			this.getStatusByWxId()
+		},
 		methods: {
+			async getStatusByWxId() {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/developer/getDeveloperInfoByWxId', {
+					wxId: uni.getStorageSync('openId')
+				})
+				if (res.status == 0) {
+					if (res.body == null) {
+						this.ISMOD = false
+					} else if (res.body.status != 2) {
+						this.userInfoTemp=res.body
+						//自动登录
+						this.ISMOD = true
+					}
+				} else {
+					uni.$showMsg(res.message)
+				}
+			},
 			// 新增图片
 			async afterRead(event) {
 				// console.log(event)
@@ -136,7 +158,7 @@
 				//test
 				// formData.phone = '18094711342'
 				// formData.password = '123456'
-				formData.headerUrl=uni.getStorageSync('avator')
+				formData.headerUrl = uni.getStorageSync('avator')
 				if (checkRes) {
 					this.fecthData(formData)
 				} else {
@@ -171,21 +193,32 @@
 			// 	}
 			// },
 			async fecthData(form) {
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/developer/register', form)
-				console.log(data)
-				if (data.status === 0) {
-					// uni.setStorageSync('authCode', data.body)
-					// uni.switchTab({
-					// 	url: "/pages/home/home"
-					// })
-					uni.$showMsg('请等候审核，稍后尝试登录')
-					
+				if (this.ISMOD) {
+					console.log(this.userInfoTemp)
+					let _push_form =form
+					_push_form.id=this.userInfoTemp.id
+					// _push_form.updateTime=this.userInfoTemp.createTime
+					_push_form.status=1
+					const {
+						data
+					} = await uni.$http.post(uni.$http.baseURL + '/developer/updateStatus', _push_form)
+					console.log(data)
+					if (data.status === 0) {
+						uni.$showMsg('请等候审核，稍后尝试登录')
+					} else {
+						uni.$showMsg(data.message)
+					}
 				} else {
-					uni.$showMsg(data.message)
+					const {
+						data
+					} = await uni.$http.post(uni.$http.baseURL + '/developer/register', form)
+					console.log(data)
+					if (data.status === 0) {
+						uni.$showMsg('请等候审核，稍后尝试登录')
+					} else {
+						uni.$showMsg(data.message)
+					}
 				}
-
 			}
 		}
 	}

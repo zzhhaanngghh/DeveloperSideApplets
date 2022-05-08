@@ -201,7 +201,7 @@
 					_push_form.status=1
 					const {
 						data
-					} = await uni.$http.post(uni.$http.baseURL + '/developer/updateStatus', _push_form)
+					} = await uni.$http.post(uni.$http.baseURL + '/developer/updateDeveloperInfo', _push_form)
 					console.log(data)
 					if (data.status === 0) {
 						uni.$showMsg('请等候审核，稍后尝试登录')

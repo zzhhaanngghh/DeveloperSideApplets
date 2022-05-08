@@ -145,9 +145,9 @@
 
 				const {
 					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/developer/login', _push_form)
+				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', _push_form)
 				if (res.status == 0) {
-					uni.setStorageSync('authCode', data.body)
+					uni.setStorageSync('authCode', res.body)
 					uni.switchTab({
 						url: "/pages/home/home"
 					})

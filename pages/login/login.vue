@@ -29,6 +29,7 @@
 
 <script>
 	import store from '@/store/store.js'
+	import _constant from "@/common/constant.js"
 	export default {
 		data() {
 			return {
@@ -43,7 +44,7 @@
 		},
 		onLoad() {
 			// 初始化声明协议
-			this.setStatementData("dnyavfunwtbhhegovkxyxoudbxexnpwhvgovphhvziazblvptgcyuqsetxggoukr");
+			this.setStatementData(_constant.privacyTreatyId);
 			// this.getCode();
 			this.init()
 		},
@@ -104,10 +105,10 @@
 					uni.$showMsg(res.message)
 				}
 			},
-		
-		// 	getValue(value) {
-		// 		return "<<" + value + ">>"
-		// 	},
+
+			// 	getValue(value) {
+			// 		return "<<" + value + ">>"
+			// 	},
 			// loginClick() {
 			// 	// if (this.agree) {
 			// 	this.getUserInfo()

@@ -16,8 +16,7 @@
 
 		</view>
 		<view class="charts-box">
-			<qiun-data-charts type="column" :chartData="getData()" :echartsApp="true" :disableScroll="true"
-				background="none" />
+			<qiun-data-charts type="column" :chartData="getData()" />
 		</view>
 	</view>
 </template>
@@ -39,8 +38,8 @@
 					let ip = []
 					for (let i = 0; i < this.nodeList.length; i++) {
 						x.push(this.nodeList[i].name)
-						wip.push(this.nodeList[i].passCount)
-						ip.push(this.nodeList[i].notPassCount)
+						wip.push(this.nodeList[i].notPassCount)
+						ip.push(this.nodeList[i].passCount)
 					}
 					let data = {
 						categories: x,

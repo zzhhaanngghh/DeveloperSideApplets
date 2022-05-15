@@ -13,7 +13,9 @@
 				<u-cell title="昵称" :value="userName" size="large"
 					@click="goto('/minepkg/change_username/change_username')">
 				</u-cell>
-				<u-cell title="用户ID" :value="userId" size="large"></u-cell>
+				<u-cell title="用户ID" size="large">
+					<block class="userId" slot="value">{{userId}}</block>
+				</u-cell>
 				<u-cell title="手机号" :value="phone" size="large"></u-cell>
 				<u-cell title="地产项目" :value="developName" size="large"></u-cell>
 			</u-cell-group>
@@ -38,7 +40,7 @@
 				phone: uni.getStorageSync('phone'),
 				// isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
 				//todo 获取开发商名称
-				developName: '',
+				developName: uni.getStorageSync('selectedEstate'),
 				userId: uni.getStorageSync('userId'),
 				avator: uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator'),
 			};
@@ -131,5 +133,18 @@
 		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 		border-radius: 44rpx;
 		color: #FFFFFF !important;
+	}
+
+	.userId {
+		width: 400rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
+		/* #ifdef APP-NVUE */
+		lines: 1;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 </style>

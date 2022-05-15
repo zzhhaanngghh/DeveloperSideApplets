@@ -108,7 +108,17 @@
 			}
 
 			.user-id {
-				font-size: 28rpx;
+				width: 400rpx;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+				/* #ifdef APP-NVUE */
+				lines: 1;
+				text-overflow: ellipsis;
+				/* #endif */
+
 			}
 		}
 
@@ -146,7 +156,8 @@
 			}
 		}
 	}
-	.card{
+
+	.card {
 		margin-left: 30rpx;
 		margin-right: 30rpx;
 	}

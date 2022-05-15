@@ -72,7 +72,7 @@
 					temp = [...temp, ...child]
 				}
 				this.sortRadios = _utils.tranferNode(temp);
-				
+
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
@@ -87,12 +87,12 @@
 			},
 			async fectchProgress(params) {
 				let _push_form = {}
-				if (typeof params.estateId == undefined || params.estateId == null) {
+				if (params.type == 2) {
 					_push_form.estateIds = []
 					_push_form.partId = params.rootPartId
 				} else {
 					_push_form.estateIds = [params.estateId]
-					_push_form.partId = params.rootPartId
+					_push_form.rootPartId = params.rootPartId
 				}
 				// _push_form.startTime = params.startTime
 				if (params.projectId == 'null') {} else {

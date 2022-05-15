@@ -23,24 +23,6 @@
 		data() {
 			return {};
 		},
-		beforeCreate() {
-			console.log('实例开始初始化');
-		},
-		created() {
-			console.log('组件初始化完成');
-		},
-		beforeMount() {
-			console.log('准备开始挂在页面元素');
-		},
-		mounted() {
-			console.log('组件挂在完成');
-		},
-		beforeUpdate() {
-			console.log('数据发生变化');
-		},
-		updated() {
-			console.log('数据渲染完成');
-		},
 		methods: {
 			getSrc(ids) {
 				if (ids == null || typeof ids == undefined)

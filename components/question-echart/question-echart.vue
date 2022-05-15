@@ -1,6 +1,6 @@
 <template>
 	<view id="echart-container">
-		
+
 		<view class="charts-box">
 			<qiun-data-charts type="column" :chartData="getData()" />
 		</view>
@@ -16,6 +16,30 @@
 			nodeList: Array
 		},
 		name: "question-echart",
+		updated() {
+			console.log(this.nodeList)
+			this.getData()
+		},
+		beforeCreate() {
+			console.log('实例开始初始化');
+			console.log(this.all)
+			console.log(this.nodeList())
+		},
+		created() {
+			console.log('组件初始化完成');
+		},
+		beforeMount() {
+			console.log('准备开始挂在页面元素');
+		},
+		mounted() {
+			console.log('组件挂在完成');
+		},
+		beforeUpdate() {
+			console.log('数据发生变化');
+		},
+		updated() {
+			console.log('数据渲染完成');
+		},
 		methods: {
 			getData() {
 				if (this.nodeList.length != 0) {
@@ -58,7 +82,7 @@
 		border-radius: 20rpx;
 		border: 1rpx solid #efefef;
 
-		
+
 
 		/* 请根据需求修改图表容器尺寸，如果父容器没有高度图表则会显示异常 */
 		.charts-box {

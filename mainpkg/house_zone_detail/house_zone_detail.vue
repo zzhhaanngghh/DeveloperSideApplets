@@ -18,11 +18,10 @@
 
 <script>
 	export default {
-		onLoad(para) {
-			let item = JSON.parse(decodeURIComponent(para.item))
-			this.node.estateId = item.estateId
+		created() {
+			this.node.estateId = uni.getStorageSync('houseId')
+			this.node.projectId = uni.getStorageSync('projectId')
 			this.node.type = 'private'
-
 		},
 		data() {
 			return {

@@ -66,7 +66,8 @@
 			"path": "house_building/house_building",
 			"style": {
 				"navigationBarTitleText": "房屋芯造",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 150
 			}
 
 		}, {
@@ -76,16 +77,14 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "project_question_detail/project_question_detail",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "project_question_detail/project_question_detail",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}, {
 		"root": "minepkg",
 		"pages": [{
@@ -116,16 +115,14 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "follow/follow",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "关注页面",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "follow/follow",
+			"style": {
+				"navigationBarTitleText": "关注页面",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

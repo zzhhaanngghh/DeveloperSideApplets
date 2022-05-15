@@ -67,10 +67,13 @@
 				if (this.node.type == 'public') {
 					para.id = await _constant.getConstentPartId('地产信息')
 				} else {
-					para.id = await _constant.getConstentPartId('房产信息')
+					para.id = await _constant.getConstentPartId('房屋信息')
 				}
 				const data = await _public.getSelectNode(para)
+				console.log('打印房屋信息根节点')
 				console.log(data)
+				console.log('打印estateId')
+				console.log(this.node.estateId)
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);
 				}

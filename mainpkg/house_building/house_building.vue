@@ -1,7 +1,27 @@
 <template>
 	<view class="house-list">
-		<view v-for="(houses , i ) in housesList" :key="i" @click="gotoDetail(houses)">
-			<houses-list-item :houses="houses"></houses-list-item>
+		<view v-for="(houses , i ) in housesList" :key="i">
+			<view class="houses-item" @click="gotoDetail(houses)">
+				<!-- 房屋左侧图标区域 -->
+				<view class="houses-item-left">
+					<!-- <image src="houses.logo" class="houses-pic"></image>
+					 -->
+					<image src="https://s3.bmp.ovh/imgs/2022/03/b94e4bfc8c4a48d4.png" class="houses-pic"></image>
+				</view>
+				<!-- 房屋右侧信息区域 -->
+				<view class="houses-item-right">
+					<view class="top-title">
+						<text class="onsale">{{getStatue(houses.saleStatus)}}</text>
+						<text class="slogan">生态宜居·品质好房</text>
+					</view>
+					<view class="houses-name">{{houses.estateName}}</view>
+					<!-- <view class="houses-info">{{houses.info}}</view> -->
+					<!-- <view class="houses-price">{{houses.price}}万元/套</view> -->
+					<!-- <view class="houses-name">轻松之都</view> -->
+					<view class="houses-info">{{houses.estateType}}/80m²/{{houses.address}}</view>
+					<view class="houses-price">113万元/套</view>
+				</view>
+			</view>
 		</view>
 	</view>
 </template>
@@ -10,14 +30,15 @@
 	export default {
 		data() {
 			return {
-				//请求参数对象
-				// queryObj: {
-				// 	"pageNum": 1.,
-				// 	"pageSize": 10,
-				// 	"queryBean": {},
-				// },
+				queryObj: {
+					"pageNum": 1.,
+					"pageSize": 10,
+					"queryBean": {
+						businessId: uni.getStorageSync('estateId')
+					},
+				},
 				housesList: [],
-				// total: 0,
+				total: 0,
 				//是否正在请求数据
 				isLoading: false
 			};
@@ -27,51 +48,59 @@
 			this.getHouseList()
 		},
 		methods: {
-			//获取房屋列表数据
+			getStatue(status) {
+				switch (status) {
+					case 1:
+						return '未售'
+						break;
+					case 2:
+						return '在售'
+						break;
+					case 3:
+						return '已售'
+						break;
+				}
+			},
 			async getHouseList(cb) {
 				this.isLoading = true
 				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
-					estateType: '1',
-					roleId: "3",
-					userId: uni.getStorageSync('userId')
-				})
-				console.log(data)
-				if (data.body.length != 0) {
-					this.housesList = data.body
-				}
-				this.isLoading = false
-				//数据请求完毕，使用回调关闭下拉刷新
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getEstateInfoList', this.queryObj)
 				cb && cb()
-				// if (res.meta.status !== 200) return uni.$showMsg()
 
-				// this.total = res.body.totalSize
-
+				if (res.status == 0) {
+					this.isLoading = false
+					//数据请求完毕，使用回调关闭下拉刷新
+					// if (res.meta.status !== 200) return uni.$showMsg()
+					this.housesList = [...this.housesList, ...res.body.data]
+					this.total = res.body.totalSize
+				} else {
+					uni.$showMsg(res.message)
+				}
 			},
 			//触底事件
-			// onReachBottom() {
-			// 	//判断是否还有下条数据
-			// 	// if (this.queryObj.pageSize * this.queryObj.pageNum >= this.total) return uni.$showMsg('已加载完所有数据！')
-			// 	//节流
-			// 	// if (this.isLoading) return
-			// 	// this.queryObj.pageNum += 1
-			// 	this.getHouseList()
-			// },
+			onReachBottom() {
+				//判断是否还有下条数据
+				if (this.queryObj.pageSize * this.queryObj.pageNum >= this.total) return uni.$showMsg('已加载完所有数据！')
+				//节流
+				if (this.isLoading) return
+				this.queryObj.pageNum += 1
+				this.getHouseList()
+			},
 			//下拉刷新时间
 			onPullDownRefresh() {
-				// this.queryObj.pageNum = 1
-				// this.total = 0
+				this.queryObj.pageNum = 1
+				this.total = 0
 				this.isLoading = false
 				this.housesList = []
 				this.getHouseList(() => uni.stopPullDownRefresh())
 			},
 			//点击跳转到商品详情页
 			gotoDetail(item) {
-				let node = item
-				let _node = encodeURIComponent((JSON.stringify(node)))
+				console.log(item)
+				uni.setStorageSync('houseId', item.estateId)
 				uni.navigateTo({
-					url: '/homepkg/house_zone_detail/house_zone_detail?item=' + _node
+					url: '/mainpkg/house_zone_detail/house_zone_detail'
 				})
 			}
 		}
@@ -85,5 +114,71 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+	}
+
+	.houses-item {
+		display: flex;
+		// margin: 20rpx 30rpx 0 30rpx;
+		padding: 20rpx;
+		width: 620rpx;
+		background-color: #FFFFFF;
+		border-radius: 20rpx;
+
+		.houses-item-left {
+			.houses-pic {
+				width: 200rpx;
+				height: 200rpx;
+				display: block;
+			}
+		}
+
+		.houses-item-right {
+			margin-left: 40rpx;
+			font-family: PingFang SC;
+			display: flex;
+			justify-content: space-between;
+			flex-direction: column;
+
+			.top-title {
+				display: flex;
+				flex-direction: row;
+
+				.onsale {
+					background: linear-gradient(90deg, #E93423 0%, #FB6858 100%);
+					border-radius: 4rpx;
+					font-size: 20rpx;
+					font-weight: 500;
+					color: #FFFFFF;
+					width: 60rpx;
+					height: 30rpx;
+					text-align: center;
+				}
+
+				.slogan {
+					margin-left: 17rpx;
+					font-size: 24rpx;
+					font-weight: 500;
+					color: #333333;
+				}
+			}
+
+			.houses-name {
+				font-size: 28rpx;
+				font-weight: bold;
+				color: #333333;
+			}
+
+			.houses-info {
+				font-size: 24rpx;
+				font-weight: 500;
+				color: #999999;
+			}
+
+			.houses-price {
+				font-size: 28rpx;
+				font-weight: bold;
+				color: #E62129;
+			}
+		}
 	}
 </style>

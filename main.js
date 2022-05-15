@@ -25,8 +25,8 @@ uni.$http.beforeRequest = function(options) {
 	uni.showLoading({
 		title: "数据加载中..."
 	})
-	console.log('请求开始之前做的事:authCode')
-	console.log(uni.getStorageSync('authCode'))
+	// console.log('请求开始之前做的事:authCode')
+	// console.log(uni.getStorageSync('authCode'))
 	options.header = {
 		'authCode': uni.getStorageSync('authCode')
 	};

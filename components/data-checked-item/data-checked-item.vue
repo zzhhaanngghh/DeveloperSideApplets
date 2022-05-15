@@ -21,8 +21,34 @@
 		},
 		name: "data-checked-item",
 		data() {
-			return {};
+			return {
+				switchStatus: false
+			};
 		},
+		watch: {
+			showCheckbox: {
+				handler(val, oldval) {
+					if (val !== oldval) {
+						this.showCheckbox = val
+						console.log(this.showCheckbox)
+					}
+				},
+				immediate: false,
+				deep: true
+			}
+		},
+		// created() {
+		// 	console.log('组件初始化完成');
+		// 	this.switchStatus = this.showCheckbox
+		// },
+		// beforeMount() {
+		// 	console.log('准备开始挂在页面元素');
+		// 	this.switchStatus = this.showCheckbox
+		// },
+		// mounted() {
+		// 	console.log('组件挂在完成');
+		// 	this.switchStatus = this.showCheckbox
+		// },
 		methods: {
 			getSrc(ids) {
 				if (ids == null || typeof ids == undefined)
@@ -49,15 +75,16 @@
 	.item {
 		width: 100%;
 		margin-top: 20rpx;
+
 		// display: block;
 		.pix-box {
 			display: flex;
 			flex-direction: column;
 			justify-content: flex-start;
-			margin: 30rpx 0 0 30rpx;
+			margin: 10rpx 0 0 10rpx;
 			background: #FFFFFF;
 			width: 300rpx;
-			height: 405rpx;
+			height: 400rpx;
 			border-radius: 20rpx;
 
 			.pix {

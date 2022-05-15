@@ -6,10 +6,10 @@
 		<view class="pixs" v-if="progressList.length!=0">
 			<view v-for="(progress ,index) in progressList" :key="index">
 				<view class="pix-box" @click="goToProgress(progress)">
-					<image :src="getSrc(progress.images)" class="pix"></image>
+					<image :src="getSrc(progress.imgs)" class="pix"></image>
 					<view class="buttom">
 						<text class="photographer">拍摄者：{{progress.photographer}}</text>
-						<text class="date">{{progress.createTime}}</text>
+						<text class="date">{{progress.startTime}}</text>
 					</view>
 				</view>
 			</view>
@@ -45,6 +45,9 @@
 		},
 		methods: {
 			getSrc(ids) {
+				if (typeof ids == undefined || ids == null) {
+					return
+				}
 				let idArray = ids.split(',')
 				let id = idArray[0]
 				if ((typeof id) != undefined && id != '') {

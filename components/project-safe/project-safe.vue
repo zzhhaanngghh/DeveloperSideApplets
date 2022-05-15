@@ -29,7 +29,7 @@
 				<text class="right" @click.stop="showM">{{rightTitle}}</text>
 			</view>
 			<view class="pixs" v-if="progressList.length!=0">
-				<u-checkbox-group :showCheckBox="showCheckbox" v-model="selectedQuestion" placement="column" size="30">
+				<u-checkbox-group :showCheckBox="showCheckbox" v-model="selectedQuestion" placement="row" size="30">
 					<view v-for="(item, qualityId) in progressList" :key="qualityId" class="wrap-box">
 						<u-checkbox activeColor=" #E62029" :customStyle="{marginBottom: '8px'}" :name="item.qualityId"
 							shape="circle" class="checkbox-item">
@@ -52,7 +52,7 @@
 			<u-radio @change="changeRadio" label="全选" activeColor="#E62029" size="28rpx"></u-radio>
 			<!-- </u-radio-group> -->
 			<view class="btns">
-				<text class="rm" @click="deleteRecord">删除</text>
+				<!-- <text class="rm" @click="deleteRecord">删除</text> -->
 				<text class="out" @click="output">导出</text>
 			</view>
 		</view>
@@ -103,20 +103,18 @@
 				}
 			},
 			output() {
+				console.log(this.progressList)
 				if (this.selectedQuestion.length) {
 					this.modalTitle = '导出记录'
 					this.content = '是否确认导出记录'
 					this.showModal = true
 					uni.$showMsg('导出失败')
 				} else {
-					uni.$showMsg('请选择导出项')
+					uni.$showMsg('导出失败')
 					return
 				}
 			},
 			showM() {
-				if (this.rightTitle === '导出') {
-					return
-				}
 				this.rightTitle = this.rightTitle === '取消' ? '导出' : '取消'
 				this.showCheckbox = this.rightTitle === '取消'
 			},
@@ -196,18 +194,56 @@
 </script>
 
 <style lang="scss" scoped>
+	.bottom-line {
+		position: fixed;
+		bottom: 0;
+		width: 750rpx;
+		height: 98rpx;
+		background: #FFFFFF;
+		box-shadow: 0rpx 0rpx 15rpx 0rpx rgba(158, 158, 158, 0.15);
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 0 30rpx 0 60rpx;
+		justify-content: space-between;
+
+		.btns {
+			display: inline-flex;
+			flex-direction: row;
+			justify-content: space-between;
+			font-size: 28rpx;
+			padding: 0 60rpx 0 0rpx;
+
+			.out {
+				display: inline-block;
+				text-align: center;
+				position: relative;
+				width: 140rpx;
+				height: 56rpx;
+				line-height: 56rpx;
+				border: 1rpx solid #E62029;
+				border-radius: 28rpx;
+				margin-right: 30rpx;
+				color: #FFFFFF;
+				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
+			}
+		}
+	}
+
 	.container {
 		padding: 20rpx 10rpx;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+
 		.tab-content {
+			width: 90%;
 			background-color: #FFFFFF;
 			margin-top: 20rpx;
 			border-radius: 20rpx;
 			border: 1rpx solid #efefef;
-			padding: 30rpx;
+			padding: 20rpx;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
@@ -219,7 +255,7 @@
 		margin-top: 20rpx;
 		display: flex;
 		flex-direction: row;
-		justify-content: space-around;
+		justify-content: space-between;
 		align-items: center;
 
 		.left-tag {
@@ -242,7 +278,7 @@
 		}
 	}
 
-	.pixs {
+	.pixs /deep/ .u-checkbox-group--row {
 		display: flex;
 		flex-wrap: wrap;
 	}

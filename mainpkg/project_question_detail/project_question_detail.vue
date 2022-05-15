@@ -8,9 +8,9 @@
 					<u-cell-group :border="false">
 						<u-cell size="normal" title="问题类别" :value="listData.faultName">
 						</u-cell>
-						<view size="normal" v-if="listData.issuesType == 2">
-							listData.issueTags
-						</view>
+						<u-cell size="normal">
+							<div slot='value'>{{getValue(listData.issueTags)}}</div>
+						</u-cell>
 						<u-cell size="normal" title="问题部位" :value="listData.issueLocation">
 						</u-cell>
 						<u-cell size="normal" title="问题处理人" :value="listData.handlerUserId">
@@ -31,20 +31,18 @@
 			</view>
 			<view class="add-zone" style="margin-top: 20rpx;">
 				<view class="add-form">
-					<view v-if="!isEdit && listData.issuesStatus !== 1">
-						<u-cell-group :border="false">
-							<u-cell size="normal" title="是否已整改：" :value="getStatus(listData.issuesStatus)">
-							</u-cell>
-							<u-cell size="normal" title="反馈描述" :border="false"></u-cell>
-							<view class="pixs">
-								<textarea :value="listData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
-							</view>
-							<u-cell size="normal" title="现场情况" :border="false"></u-cell>
-							<view class="pixs" v-for="(img,i) in listData.pixs2">
-								<image :src="getSrc(img)" class="pix"></image>
-							</view>
-						</u-cell-group>
-					</view>
+					<u-cell-group :border="false">
+						<u-cell size="normal" title="是否已整改：" :value="getStatus(listData.issuesStatus)">
+						</u-cell>
+						<u-cell size="normal" title="反馈描述" :border="false"></u-cell>
+						<view class="pixs">
+							<textarea :value="listData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
+						</view>
+						<u-cell size="normal" title="现场情况" :border="false"></u-cell>
+						<view class="pixs" v-for="(img,i) in listData.pixs2">
+							<image :src="getSrc(img)" class="pix"></image>
+						</view>
+					</u-cell-group>
 				</view>
 			</view>
 		</view>
@@ -78,6 +76,13 @@
 			console.log(temp)
 		},
 		methods: {
+			getValue(value) {
+				if (typeof value == undefined || value == null) {
+					return ''
+				} else {
+					return value
+				}
+			},
 			getSrc(id) {
 				if ((typeof id) != undefined && id != '') {
 					let _src = uni.$http.baseURL + '/file/download?fileId=' + id

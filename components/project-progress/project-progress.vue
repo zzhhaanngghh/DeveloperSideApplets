@@ -14,6 +14,10 @@
 				</view>
 			</view>
 		</view>
+		<!-- 为空数据时候 -->
+		<u-empty v-if="progressList.length== 0" text="暂无记录~" icon="/static/nodata.png" marginTop="166rpx"
+			width="200rpx" height="131rpx">
+		</u-empty>
 		<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
 			:bottomTitle="bottomTitle"></right-popup-query>
 	</view>

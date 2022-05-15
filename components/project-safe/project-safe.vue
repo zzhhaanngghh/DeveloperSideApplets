@@ -1,8 +1,8 @@
 <template>
 	<view class="container">
 		<!-- <owner-echart></owner-echart> -->
-		<u-modal @cancel="cancelModal" :show="showModal" :title="modalTitle" :content='content' @confirm="confirm"
-			:showCancelButton='true'>
+		<u-modal :show="showModal" :title="modalTitle" :content='content' @confirm="confirm" :showCancelButton='true'
+			@cancel="()=>showModal=false">
 		</u-modal>
 		<view class="tips">
 			<view class="item">
@@ -84,7 +84,10 @@
 				showCheckbox: false,
 				selectedQuestion: [],
 				rightTitle: '导出',
-				progressList: []
+				progressList: [],
+				showModal: false,
+				content: '',
+				modalTitle: ''
 			};
 		},
 		beforeMount() {
@@ -103,20 +106,22 @@
 				}
 			},
 			output() {
-				console.log(this.progressList)
-				if (this.selectedQuestion.length) {
-					this.modalTitle = '导出记录'
-					this.content = '是否确认导出记录'
-					this.showModal = true
-					uni.$showMsg('导出失败')
-				} else {
-					uni.$showMsg('导出失败')
-					return
-				}
+				// console.log(this.progressList)
+				// if (this.selectedQuestion.length) {
+				this.modalTitle = '导出记录'
+				this.content = '是否确认导出该页记录？'
+				this.showModal = true
+				uni.$showMsg('导出失败')
+				// } else {
+				// 	uni.$showMsg('导出失败')
+				// 	return
+				// }
 			},
 			showM() {
 				this.rightTitle = this.rightTitle === '取消' ? '导出' : '取消'
-				this.showCheckbox = this.rightTitle === '取消'
+				// this.showCheckbox = this.rightTitle === '取消'
+				// this.showModal=true
+				this.output()
 			},
 			getSrc(ids) {
 				let idArray = ids.split(',')

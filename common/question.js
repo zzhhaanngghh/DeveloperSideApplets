@@ -71,4 +71,26 @@ export default {
 			return data.body
 		}
 	},
+	downloadAndSave(_url) {
+		const downloadTask = uni.downloadFile({
+			url: _url, //仅为示例，并非真实的资源
+			success: (res) => {
+				if (res.statusCode === 200) {
+					console.log('下载成功');
+				}
+				uni.saveFile({
+					tempFilePath: res.tempFilePath,
+					success: function(red) {
+						return red.savedFilePath
+					},
+				});
+			}
+		});
+
+		downloadTask.onProgressUpdate((res) => {
+			console.log('下载进度' + res.progress);
+			console.log('已经下载的数据长度' + res.totalBytesWritten);
+			console.log('预期需要下载的数据总长度' + res.totalBytesExpectedToWrite);
+		});
+	}
 }

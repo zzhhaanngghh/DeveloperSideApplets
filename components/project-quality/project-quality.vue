@@ -117,7 +117,31 @@
 				// 	this.selectedQuestion = []
 				// }
 			},
+			confirm() {
+				let _push_form = {}
+				_push_form.estateId = this.estateId
+				_push_form.issuesType = this.issuesType
+				_push_form.issuesStatus = 3
+				_push_form.estateIds = this.selectedQuestion
+				const result = _constant.downloadURL(_push_form)
+				if (result) {
+					console.log(result)
+					let path = _question.downloadAndSave(result)
+					uni.$showMsg('导出成功!')
+					this.showModal = false
+					// uni.$u.sleep(500).then(() => {
+					// 	uni.navigateBack({
+					// 		delta: 1
+					// 	})
+					// })
+				}
+			},
 			output() {
+				let tempIds=[]
+				for (let i = 0; i < this.progressList.length; i++) {
+					tempIds.push(this.progressList[i].qualityId)
+				}
+				this.selectedQuestion = tempIds
 				// console.log(this.selectedQuestion)
 				// if (this.selectedQuestion.length) {
 				this.modalTitle = '导出记录'

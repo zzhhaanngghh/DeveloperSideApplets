@@ -37,5 +37,11 @@ export default {
 		return '1'
 	},
 	privacyTreatyId: 'fecmzvefuiezpvhdfwsocbvpcdzroruxnbaynnczphyagouiayrwtbzhuhbuhuem',
-	userTreatyId: 'zknboyaitksthudndlvrxrsivbeddfkiggvftvhvizauasdzfbwxykgdldbbutaq'
+	userTreatyId: 'zknboyaitksthudndlvrxrsivbeddfkiggvftvhvizauasdzfbwxykgdldbbutaq',
+	downloadURL(para) {
+		let xxoo = '/qualityIssue/export?estateId=' + para.estateId + '&issuesType=' + para.issuesType +
+			'&issuesStatus=' + para.issuesStatus + '&estateIds=' + para.estateIds
+		let url = uni.$http.baseURL + xxoo
+		return url
+	}
 }

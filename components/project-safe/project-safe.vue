@@ -4,6 +4,20 @@
 		<u-modal @cancel="cancelModal" :show="showModal" :title="modalTitle" :content='content' @confirm="confirm"
 			:showCancelButton='true'>
 		</u-modal>
+		<view class="tips">
+			<view class="item">
+				<text class="dot" style="background-color: #E62029;"></text>
+				<text>问题数：{{sumList.totalCount}}</text>
+			</view>
+			<view class="item">
+				<text class="dot" style="background-color: #D57FF8;"></text>
+				<text>整改前：{{sumList.notPassCount}}</text>
+			</view>
+			<view class="item">
+				<text class="dot" style="background-color: #FFC107;"></text>
+				<text>整改后：{{sumList.passCount}}</text>
+			</view>
+		</view>
 		<question-echart :all="sumList.totalCount" :wip="sumList.notPassCount" :ip='sumList.passCount'
 			:nodeList='sumList.nodeList'>
 		</question-echart>
@@ -15,14 +29,16 @@
 				<text class="right" @click.stop="showM">{{rightTitle}}</text>
 			</view>
 			<view class="pixs" v-if="progressList.length!=0">
-				<u-checkbox-group :showCheckBox="showCheckbox" v-model="checkboxValue" placement="column" size="30">
-					<u-checkbox activeColor=" #E62029" :customStyle="{marginBottom: '8px'}"
-						v-for="(item, index) in progressList" :key="index" :name="item.faultId" shape="circle">
-						<view slot="content">
-							<data-checked-item :item="item" :showCheckbox="showCheckbox">
-							</data-checked-item>
-						</view>
-					</u-checkbox>
+				<u-checkbox-group :showCheckBox="showCheckbox" v-model="selectedQuestion" placement="column" size="30">
+					<view v-for="(item, qualityId) in progressList" :key="qualityId" class="wrap-box">
+						<u-checkbox activeColor=" #E62029" :customStyle="{marginBottom: '8px'}" :name="item.qualityId"
+							shape="circle" class="checkbox-item">
+							<view slot="content">
+								<data-checked-item :item="item" :showCheckbox="showCheckbox">
+								</data-checked-item>
+							</view>
+						</u-checkbox>
+					</view>
 				</u-checkbox-group>
 			</view>
 			<!-- 为空数据时候 -->
@@ -66,8 +82,9 @@
 				sortRadios: [],
 				show: false,
 				showCheckbox: false,
-				checkboxValue: [],
+				selectedQuestion: [],
 				rightTitle: '导出',
+				progressList: []
 			};
 		},
 		beforeMount() {
@@ -80,13 +97,13 @@
 					for (let i = 0; i < this.progressList.length; i++) {
 						tempIds.push(this.progressList[i].key)
 					}
-					this.checkboxValue = tempIds
+					this.selectedQuestion = tempIds
 				} else {
-					this.checkboxValue = []
+					this.selectedQuestion = []
 				}
 			},
 			output() {
-				if (this.checkboxValue.length) {
+				if (this.selectedQuestion.length) {
 					this.modalTitle = '导出记录'
 					this.content = '是否确认导出记录'
 					this.showModal = true
@@ -140,7 +157,7 @@
 				this.fectchQuestion(_params)
 				let _push_form = {}
 				_push_form.estateId = this.node.estateId
-				_push_form.rootPartId = this.sortRadios[0].rootPartId
+				_push_form.partId = this.sortRadios[0].rootPartId
 				_push_form.issuesType = 2
 				this.sumList = await _question.getQuestionEchart(_push_form)
 			},
@@ -179,14 +196,12 @@
 </script>
 
 <style lang="scss" scoped>
-	.charts-box {
-		width: 100%;
-		height: 300rpx;
-	}
-
 	.container {
-		padding: 20rpx 30rpx;
-
+		padding: 20rpx 10rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
 		.tab-content {
 			background-color: #FFFFFF;
 			margin-top: 20rpx;
@@ -230,5 +245,35 @@
 	.pixs {
 		display: flex;
 		flex-wrap: wrap;
+	}
+
+	.tips {
+		display: inline-flex !important;
+		flex-direction: row;
+		justify-content: space-around;
+		align-content: space-around;
+		color: #333333;
+		font-size: 24rpx;
+
+		.item {
+			display: block;
+			margin-right: 20rpx;
+
+			// display: inline-flex;
+			.dot {
+				display: block;
+				width: 20rpx;
+				height: 20rpx;
+				border-radius: 50%;
+				border: 1rpx solid #efefef;
+				margin-right: 15rpx;
+			}
+
+			text-align: center;
+			line-height: 20rpx;
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+		}
 	}
 </style>

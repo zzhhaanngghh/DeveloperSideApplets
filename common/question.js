@@ -7,7 +7,7 @@ export default {
 		if (typeof params.rootPartId == undefined || params.rootPartId == '' || params.rootPartId == null) {
 
 		} else {
-			_push_form.rootPartId = params.rootPartId
+			_push_form.partId = params.rootPartId
 		}
 		_push_form.queryEndTime = params.queryEndTime
 		_push_form.queryStartTime = params.queryStartTime
@@ -16,7 +16,7 @@ export default {
 
 		const {
 			data
-		} = await uni.$http.get(uni.$http.baseURL + '/qualityIssue/getQualityList', _push_form)
+		} = await uni.$http.post(uni.$http.baseURL + '/qualityIssue/getQualityList', _push_form)
 		if (data.status !== 0) {
 			uni.$showMsg(data.message)
 			return []
@@ -38,7 +38,7 @@ export default {
 		_push_form.issuesType = params.issuesType
 		const {
 			data
-		} = await uni.$http.get(uni.$http.baseURL + '/qualityIssue/getQualityChart', _push_form)
+		} = await uni.$http.post(uni.$http.baseURL + '/qualityIssue/getQualityChart', _push_form)
 		if (data.status !== 0) {
 			return uni.$showMsg(data.message)
 		} else {

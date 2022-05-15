@@ -10,7 +10,7 @@
 			</view>
 		</view>
 		<view class="base-card">
-			<advanced-lable :content="progress.attributes.partName" class="title"></advanced-lable>
+			<advanced-lable :content="progress.partName" class="title"></advanced-lable>
 			<view class="pixs" v-for="(img,index) in progress.pixs">
 				<image :src="getSrc(img)" class="pix"></image>
 			</view>
@@ -19,7 +19,7 @@
 			<advanced-lable content="进度数据看板" class="title"></advanced-lable>
 			<view class="progress-boxs">
 				<view class="progress-box">
-					<text>{{progress.attributes.partName}}</text>
+					<text>{{progress.partName}}</text>
 					<progress :percent="progress.progressValue" font-size='14' show-info activeColor="red"
 						stroke-width="8" border-radius='10' />
 				</view>

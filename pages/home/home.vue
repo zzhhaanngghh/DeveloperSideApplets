@@ -12,7 +12,7 @@
 			title="选择地产" keyName="floorName"></u-picker>
 		<view class="all">
 			<view class="container">
-				<view class="pix-container" @click="goto('/mainpkg/public_building/public_building')">
+				<view class="pix-container" @click="goto('/mainpkg/public_zone_detail/public_zone_detail')">
 					<view class="tip">
 						<text class="title">公建芯造</text>
 						<text class="area">建筑面积：{{publicArea}} m^2</text>
@@ -41,10 +41,10 @@
 		onLoad() {
 			this.getUserInfo()
 			// this.userId = uni.getStorageSync('userId')
-			
+			// this.getColumns()
 		},
 		onShow() {
-			// this.getEstate()
+			this.getEstate()
 		},
 		data() {
 			return {
@@ -61,7 +61,7 @@
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
-					estateType: '2',
+					estateType: 2,
 					roleId: "3",
 					userId: uni.getStorageSync('userId')
 				})
@@ -81,6 +81,8 @@
 					// 	uni.setStorageSync("selectedEstate", '请选择')
 					// }
 					this.columns = [_t]
+				}else{
+					this.building='暂无数据'
 				}
 			},
 			confirm(e) {
@@ -172,6 +174,7 @@
 			bottom: 20rpx;
 			// width: 720rpx;
 			height: 200rpx;
+			margin-bottom: 10rpx;
 		}
 	}
 

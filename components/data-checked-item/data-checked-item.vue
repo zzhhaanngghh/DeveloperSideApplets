@@ -1,10 +1,10 @@
 <template>
 	<view :class="showCheckbox ? 'active item':'item'">
 		<view class="pix-box" @click="goDetail(item)">
-			<image :src="getSrc(item.images)" class="pix"></image>
+			<image :src="getSrc(item.issueImages)" class="pix"></image>
 			<view class="buttom">
 				<text class="photographer">拍摄者：{{item.photographer}}</text>
-				<text class="date">{{item.createTime}}</text>
+				<text class="date">{{item.discoveryTime}}</text>
 			</view>
 		</view>
 	</view>
@@ -22,6 +22,24 @@
 		name: "data-checked-item",
 		data() {
 			return {};
+		},
+		beforeCreate() {
+			console.log('实例开始初始化');
+		},
+		created() {
+			console.log('组件初始化完成');
+		},
+		beforeMount() {
+			console.log('准备开始挂在页面元素');
+		},
+		mounted() {
+			console.log('组件挂在完成');
+		},
+		beforeUpdate() {
+			console.log('数据发生变化');
+		},
+		updated() {
+			console.log('数据渲染完成');
 		},
 		methods: {
 			getSrc(ids) {
@@ -48,26 +66,26 @@
 <style lang="scss" scoped>
 	.item {
 		width: 100%;
-		margin-top: 40rpx;
-
+		margin-top: 20rpx;
+		// display: block;
 		.pix-box {
 			display: flex;
 			flex-direction: column;
 			justify-content: flex-start;
 			margin: 30rpx 0 0 30rpx;
 			background: #FFFFFF;
-			width: 335rpx;
-			height: 345rpx;
+			width: 300rpx;
+			height: 405rpx;
 			border-radius: 20rpx;
 
 			.pix {
-				width: 335rpx;
-				height: 335rpx;
+				width: 300rpx;
+				height: 300rpx;
 			}
 
 			.buttom {
-				width: 335rpx;
-				height: 100rpx;
+				// width: 305rpx;
+				// height: 100rpx;
 				display: flex;
 				flex-direction: column;
 				padding-left: 20rpx;

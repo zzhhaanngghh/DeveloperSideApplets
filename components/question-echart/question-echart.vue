@@ -1,20 +1,6 @@
 <template>
 	<view id="echart-container">
-		<view class="tips">
-			<view class="item">
-				<text class="dot" style="background-color: #E62029;"></text>
-				<text>问题数：{{all}}</text>
-			</view>
-			<view class="item">
-				<text class="dot" style="background-color: #D57FF8;"></text>
-				<text>整改前：{{wip}}</text>
-			</view>
-			<view class="item">
-				<text class="dot" style="background-color: #FFC107;"></text>
-				<text>整改后：{{ip}}</text>
-			</view>
-
-		</view>
+		
 		<view class="charts-box">
 			<qiun-data-charts type="column" :chartData="getData()" />
 		</view>
@@ -65,41 +51,14 @@
 	#echart-container {
 		background-color: #FFFFFF;
 		height: 460rpx;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
+		// display: flex;
+		// flex-direction: column;
+		// justify-content: center;
+		// align-items: center;
 		border-radius: 20rpx;
 		border: 1rpx solid #efefef;
 
-		.tips {
-			display: flex;
-			flex-direction: row;
-			justify-content: space-around;
-			align-content: space-around;
-			color: #333333;
-			font-size: 24rpx;
-
-			.item {
-				margin-right: 20rpx;
-
-				// display: inline-flex;
-				.dot {
-					display: block;
-					width: 20rpx;
-					height: 20rpx;
-					border-radius: 50%;
-					border: 1rpx solid #efefef;
-					margin-right: 15rpx;
-				}
-
-				text-align: center;
-				line-height: 20rpx;
-				display: flex;
-				flex-direction: row;
-				align-items: center;
-			}
-		}
+		
 
 		/* 请根据需求修改图表容器尺寸，如果父容器没有高度图表则会显示异常 */
 		.charts-box {

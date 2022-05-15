@@ -136,6 +136,7 @@
 
 <style lang="scss" scoped>
 	.popup-content {
+		z-index: 9999 !important;
 		width: 560rpx;
 		display: flex;
 		flex-direction: column;

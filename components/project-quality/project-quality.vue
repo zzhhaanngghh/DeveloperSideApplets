@@ -87,10 +87,20 @@
 				progressList: []
 			};
 		},
-		beforeMount() {
+		created() {
 			this.init()
 		},
+		beforeMount() {
+			this.getChart()
+		},
 		methods: {
+			async getChart() {
+				let _push_form = {}
+				_push_form.estateId = this.node.estateId
+				_push_form.rootPartId = '1'
+				_push_form.issuesType = 1
+				this.sumList = await _question.getQuestionEchart(_push_form)
+			},
 			changeRadio(item) {
 				if (item) {
 					let tempIds = []
@@ -136,7 +146,7 @@
 				if (this.node.type == 'public') {
 					para.id = await _constant.getConstentPartId('地产信息')
 				} else {
-					para.id = await _constant.getConstentPartId('房产信息')
+					para.id = await _constant.getConstentPartId('房屋信息')
 				}
 				const data = await _public.getSelectNode(para)
 				if (data.length != 0) {
@@ -155,11 +165,6 @@
 				_params.estateId = this.node.estateId
 				this.paramsData = _params
 				this.fectchQuestion(_params)
-				let _push_form = {}
-				_push_form.estateId = this.node.estateId
-				_push_form.rootPartId = '1'
-				_push_form.issuesType = 1
-				this.sumList = await _question.getQuestionEchart(_push_form)
 			},
 			query(data) {
 				let _params = {}
@@ -189,6 +194,7 @@
 				_push_form.issuesType = 1
 				_push_form.queryEndTime = para.queryEndTime
 				_push_form.queryStartTime = para.queryStartTime
+				_push_form.type = this.node.type
 				this.progressList = await _question.getQuestionList(_push_form)
 			},
 		}

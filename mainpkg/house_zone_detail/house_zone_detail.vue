@@ -6,13 +6,13 @@
 			</u-subsection>
 		</view>
 		<!-- 房屋进度 -->
-		<project-progress :node="node" v-show="currentSubsection === 0 "></project-progress>
+		<project-progress :node="node" v-if="currentSubsection === 0 "></project-progress>
 		<!-- 房屋质量 -->
-		<project-quality :node="node" v-show="currentSubsection === 1 "></project-quality>
+		<project-quality :node="node" v-if="currentSubsection === 1 "></project-quality>
 		<!-- 房屋安全 -->
-		<project-safe :node="node" v-show="currentSubsection === 2"></project-safe>
+		<project-safe :node="node" v-if="currentSubsection === 2"></project-safe>
 		<!-- 房屋节点 -->
-		<project-news :node="node" v-show="currentSubsection === 3"></project-news>
+		<project-news :node="node" v-if="currentSubsection === 3"></project-news>
 	</view>
 </template>
 

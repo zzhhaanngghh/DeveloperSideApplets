@@ -1,8 +1,7 @@
 <template>
 	<view id="echart-container">
-
 		<view class="charts-box">
-			<qiun-data-charts type="column" :chartData="getData()" />
+			<qiun-data-charts type="column" :chartData="chartData" canvas2d="true" />
 		</view>
 	</view>
 </template>
@@ -16,29 +15,38 @@
 			nodeList: Array
 		},
 		name: "question-echart",
-		updated() {
-			console.log(this.nodeList)
-			this.getData()
-		},
-		beforeCreate() {
-			console.log('实例开始初始化');
-			console.log(this.all)
-			console.log(this.nodeList())
+		watch: {
+			nodeList: {
+				handler(val, oldval) {
+					if (JSON.stringify(val) !== JSON.stringify(oldval)) {
+						// if (val.length > 0) {
+						// 	this.beforeInit();
+						// } else {
+						// 	this.mixinDatacomLoading = true;
+						// 	this._clearChart();
+						// 	this.showchart = false;
+						// 	this.mixinDatacomErrorMessage = null;
+						// }
+						this.chartData = this.getData()
+						console.log(this.getData())
+					}
+				},
+				immediate: false,
+				deep: true
+			}
 		},
 		created() {
 			console.log('组件初始化完成');
+			this.chartData = this.getData()
 		},
 		beforeMount() {
 			console.log('准备开始挂在页面元素');
+			this.chartData = this.getData()
 		},
 		mounted() {
 			console.log('组件挂在完成');
-		},
-		beforeUpdate() {
-			console.log('数据发生变化');
-		},
-		updated() {
-			console.log('数据渲染完成');
+			this.chartData = this.getData()
+
 		},
 		methods: {
 			getData() {
@@ -66,7 +74,9 @@
 			}
 		},
 		data() {
-			return {};
+			return {
+				chartData: {}
+			};
 		}
 	}
 </script>

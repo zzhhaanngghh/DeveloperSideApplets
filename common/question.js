@@ -1,14 +1,14 @@
 export default {
 	async getQuestionList(params) {
-		console.log(params)
+		console.log('打印请求参数')
 		let _push_form = {}
-		// _push_form.partId = params.partId
-		_push_form.estateId = params.estateId
-		if (typeof params.rootPartId == undefined || params.rootPartId == '' || params.rootPartId == null) {
-
+		console.log(params)
+		if (params.type == 'public') {
+			_push_form.partId = params.rootPartId
 		} else {
 			_push_form.partId = params.rootPartId
 		}
+		_push_form.estateId = params.estateId
 		_push_form.queryEndTime = params.queryEndTime
 		_push_form.queryStartTime = params.queryStartTime
 		_push_form.statusList = params.statusList

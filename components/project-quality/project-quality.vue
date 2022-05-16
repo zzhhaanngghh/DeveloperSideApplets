@@ -155,7 +155,7 @@
 				// }
 			},
 			showM() {
-				// this.rightTitle = this.rightTitle == '取消' ? '导出' : '取消'
+				// this.rightTitle = this.rightTitle == '取消' ? '导出' : '取消'	
 				// this.showCheckbox = this.rightTitle == '取消'
 				// this.showModal=true
 				this.output()

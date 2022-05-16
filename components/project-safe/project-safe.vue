@@ -26,7 +26,7 @@
 		<view class="tab-content">
 			<view class="title" @click="()=>show = true">
 				<text class="left-tag">{{queryTime}}· {{querySort}} · {{queryPoint}} ></text>
-				<text class="right" @click.stop="showM">{{rightTitle}}</text>
+				<text class="right" @click.stop="showM" v-if="showExportBtn">{{rightTitle}}</text>
 			</view>
 			<view class="pixs" v-if="progressList.length!=0">
 				<u-checkbox-group :showCheckBox="showCheckbox" v-model="selectedQuestion" placement="row" size="30">
@@ -72,6 +72,7 @@
 		},
 		data() {
 			return {
+				showExportBtn:false,
 				sumList: {},
 				bottomTitle: '分类筛选',
 				queryTime: '',
@@ -107,8 +108,8 @@
 			},
 			confirm() {
 				let _push_form = {}
-				_push_form.estateId = this.estateId
-				_push_form.issuesType = this.issuesType
+				_push_form.estateId = this.node.estateId
+				_push_form.issuesType = 2
 				_push_form.issuesStatus = 3
 				_push_form.estateIds = this.selectedQuestion
 				const result = _constant.downloadURL(_push_form)
@@ -138,7 +139,7 @@
 				uni.$showMsg('导出失败')
 			},
 			showM() {
-				this.rightTitle = this.rightTitle === '取消' ? '导出' : '取消'
+				// this.rightTitle = this.rightTitle === '取消' ? '导出' : '取消'
 				// this.showCheckbox = this.rightTitle === '取消'
 				// this.showModal=true
 				this.output()
@@ -193,10 +194,13 @@
 				this.queryPoint = data[1].text
 				this.querySort = data[2].text
 				if (data[2].sort == 1) {
+					this.showExportBtn = false
 					_params.statusList = [1, 2, 4, 11]
 				} else if (data[2].sort == 2) {
+					this.showExportBtn = true
 					_params.statusList = [3]
 				} else {
+					this.showExportBtn = false
 					_params.statusList = [2, 1, 3, 4, 11]
 				}
 				_params.estateId = this.node.estateId

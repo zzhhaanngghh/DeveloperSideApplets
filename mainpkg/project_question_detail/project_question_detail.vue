@@ -8,7 +8,7 @@
 					<u-cell-group :border="false">
 						<u-cell size="normal" title="问题类别" :value="listData.faultName">
 						</u-cell>
-						<u-cell size="normal">
+						<u-cell size="normal" v-if="listData.issuesType==2">
 							<div slot='value'>{{getValue(listData.issueTags)}}</div>
 						</u-cell>
 						<u-cell size="normal" title="问题部位" :value="listData.issueLocation">
@@ -68,7 +68,7 @@
 			} else {
 				this.listData.pixs = temp.issueImages.split(',')
 			}
-			if (typeof temp.issueImages == undefined || temp.issueImages == '') {
+			if (typeof temp.issueImages2 == undefined || temp.issueImages2 == '') {
 				this.listData.pixs2 = []
 			} else {
 				this.listData.pixs2 = temp.issueImages2.split(',')

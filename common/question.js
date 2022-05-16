@@ -34,7 +34,7 @@ export default {
 		console.log(params)
 		let _push_form = {}
 		_push_form.estateId = params.estateId
-		_push_form.rootPartId = params.rootPartId
+		// _push_form.rootPartId = params.rootPartId
 		_push_form.issueType = params.issuesType
 		const {
 			data

@@ -35,7 +35,7 @@ export default {
 		let _push_form = {}
 		_push_form.estateId = params.estateId
 		_push_form.rootPartId = params.rootPartId
-		_push_form.issuesType = params.issuesType
+		_push_form.issueType = params.issuesType
 		const {
 			data
 		} = await uni.$http.post(uni.$http.baseURL + '/qualityIssue/getQualityChart', _push_form)

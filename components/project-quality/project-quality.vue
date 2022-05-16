@@ -100,7 +100,7 @@
 			async getChart() {
 				let _push_form = {}
 				_push_form.estateId = this.node.estateId
-				_push_form.rootPartId = '1'
+				_push_form.rootPartId = await _constant.getRootId(this.node.type)
 				_push_form.issuesType = 1
 				this.sumList = await _question.getQuestionEchart(_push_form)
 			},
@@ -137,7 +137,7 @@
 				}
 			},
 			output() {
-				let tempIds=[]
+				let tempIds = []
 				for (let i = 0; i < this.progressList.length; i++) {
 					tempIds.push(this.progressList[i].qualityId)
 				}
@@ -187,7 +187,7 @@
 				this.queryTime = this.timeRadios[0].text
 				this.queryPoint = this.sortRadios[0].text
 				this.querySort = '整改前'
-				_params.statusList = [1, 3, 4, 11]
+				_params.statusList = [1, 2, 4, 11]
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
@@ -204,9 +204,9 @@
 				this.queryPoint = data[1].text
 				this.querySort = data[2].text
 				if (data[2].sort == 1) {
-					_params.statusList = [1, 3, 4, 11]
+					_params.statusList = [1, 2, 4, 11]
 				} else if (data[2].sort == 2) {
-					_params.statusList = [2]
+					_params.statusList = [3]
 				} else {
 					_params.statusList = [2, 1, 3, 4, 11]
 				}

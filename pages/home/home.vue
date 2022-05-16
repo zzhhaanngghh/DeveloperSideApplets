@@ -9,7 +9,7 @@
 			</view>
 		</u-navbar>
 		<u-picker :show="show" @close="()=>show=false" @cancel="()=>show=false" :columns="columns" @confirm="confirm"
-			title="选择地产" keyName="floorName"></u-picker>
+			title="选择项目" keyName="floorName"></u-picker>
 		<view class="all">
 			<view class="container">
 				<view class="pix-container" @click="goto('/mainpkg/public_zone_detail/public_zone_detail')">

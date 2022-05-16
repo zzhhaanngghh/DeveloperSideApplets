@@ -6,7 +6,7 @@
 				<text>{{progressData.partName}}</text>
 			</view>
 			<view class="time">
-				<text>拍摄者：{{progressData.handlerUserId}}·{{progressData.startTime}}</text>
+				<text>拍摄者：{{progressData.photographer}}·{{progressData.startTime}}</text>
 			</view>
 		</view>
 		<view class="base-card">
@@ -45,7 +45,7 @@
 		methods: {
 			getSrc(id) {
 				if ((typeof id) != undefined && id != '') {
-					let _src = $C.baseUrl + '/file/download?fileId=' + id
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
 					return _src
 				}
 			},
@@ -55,6 +55,7 @@
 				this.title = temp.title
 				this.progressData = temp
 				this.progressData.pixs = temp.imgs.split(',')
+				console.log(this.progressData.pixs)
 				if (this.progressData.partName == null) {
 
 				} else {

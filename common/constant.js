@@ -43,5 +43,24 @@ export default {
 			'&issuesStatus=' + para.issuesStatus + '&estateIds=' + para.estateIds
 		let url = uni.$http.baseURL + xxoo
 		return url
+	},
+	async getRootId(type) {
+		// /realEstatePart/getRootPartList
+		let _array = []
+		const {
+			data
+		} = await uni.$http.get(uni.$http.baseURL + '/realEstatePart/getRootPartList')
+		if (data.status !== 0) {
+			uni.$showMsg(data.message)
+			return '1'
+		} else {
+			_array = data.body
+		}
+		console.log(_array)
+		if (type == 'private') {
+			return _array[1].partId
+		} else {
+			return _array[0].partId
+		}
 	}
 }

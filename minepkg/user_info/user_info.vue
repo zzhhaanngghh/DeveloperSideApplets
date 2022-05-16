@@ -101,11 +101,15 @@
 				uni.showModal({
 					content: '是否确认退出登录？',
 					cancelColor: '#E62129',
-					success() {
-						uni.navigateTo({
-							url: '/pages/login/login'
-						})
-						uni.$http.get(uni.$http.baseURL + '/user/loginOut')
+					success: function(res) {
+						if (res.confirm) {
+							uni.navigateTo({
+								url: '/pages/login/login'
+							})
+							uni.$http.get(uni.$http.baseURL + '/user/loginOut')
+						} else if (res.cancel) {
+							console.log('用户点击取消');
+						}
 					}
 				})
 			}

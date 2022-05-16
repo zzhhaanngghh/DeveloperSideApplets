@@ -18,6 +18,9 @@ uni.$u.setConfig({
 	},
 })
 uni.$http = $http
+uni.$http.$selected = {
+	name: '请选择'
+}
 //请求的根路径
 $http.baseURL = 'https://note.zjut.club'
 // 请求开始之前做一些事情
@@ -33,12 +36,12 @@ uni.$http.beforeRequest = function(options) {
 }
 // 请求完成之后做一些事情
 uni.$http.afterRequest = function(options) {
-	if(options.data.status == 20005){
+	if (options.data.status == 20005) {
 		uni.$showMsg('用户未登录，请重新登录')
 		uni.$u.sleep(1000).then(() => {
 			console.log('sleep')
 			uni.navigateTo({
-				url:'/pages/login/login'
+				url: '/pages/login/login'
 			})
 		})
 	}

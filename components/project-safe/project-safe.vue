@@ -72,7 +72,7 @@
 		},
 		data() {
 			return {
-				showExportBtn:false,
+				showExportBtn: false,
 				sumList: {},
 				bottomTitle: '分类筛选',
 				queryTime: '',
@@ -113,17 +113,28 @@
 				_push_form.issuesStatus = 3
 				_push_form.estateIds = this.selectedQuestion
 				const result = _constant.downloadURL(_push_form)
-				if (result) {
-					console.log(result)
-					let path = _question.downloadAndSave(result)
-					uni.$showMsg('导出成功!')
+				wx.getSetting({
+					success: (res) => {
+						//检查是否有访问相册的权限，如果没有则通过wx.authorize方法授权
+						if (!res.authSetting['scope.writePhotosAlbum']) {
+							console.log('没有获取授权');
+							wx.authorize({
+								scope: 'scope.writePhotosAlbum',
+								success: (res) => {
+									console.log(that)
+									//用户点击允许获取相册信息后进入下载保存逻辑
+									_question.downloadAndSave(result)
+								}
+							})
+						} else {
+							console.log('已获取授权');
+							_question.downloadAndSave(result)
+						}
+					}
+				});
+				uni.$u.sleep(500).then(() => {
 					this.showModal = false
-					// uni.$u.sleep(500).then(() => {
-					// 	uni.navigateBack({
-					// 		delta: 1
-					// 	})
-					// })
-				}
+				})
 			},
 			output() {
 				let tempIds = []

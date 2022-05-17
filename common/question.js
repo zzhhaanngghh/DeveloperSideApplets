@@ -71,22 +71,78 @@ export default {
 			return data.body
 		}
 	},
+	access() {
+		let cachePath = wx.env.USER_DATA_PATH + "/cache";
+		return new Promise(function(resolve, reject) {
+			let fm = wx.getFileSystemManager();
+			fm.access({
+				path: cachePath,
+				success: function(res) {
+					resolve();
+				},
+				fail: function(err) {
+					resolve(err);
+				}
+			});
+		});
+	},
+	mkdir() {
+		let cachePath = wx.env.USER_DATA_PATH + "/cache";
+		return new Promise(function(resolve, reject) {
+			let fm = wx.getFileSystemManager();
+			fm.mkdir({
+				dirPath: cachePath,
+				recursive: true,
+				success: function(res) {
+					resolve();
+				},
+				fail: function(err) {
+					resolve(err);
+				}
+			});
+		});
+	},
 	downloadAndSave(_url) {
+		var cachePath = wx.env.USER_DATA_PATH + "/cache";
+		let check = this.access()
+		console.log(check)
+		let mkdir = this.mkdir()
 		const downloadTask = uni.downloadFile({
 			url: _url, //仅为示例，并非真实的资源
 			success: (res) => {
 				if (res.statusCode === 200) {
 					console.log('下载成功');
 				}
-				uni.saveFile({
+				wx.getFileSystemManager().saveFile({ //下载成功后保存到本地
 					tempFilePath: res.tempFilePath,
-					success: function(red) {
-						return red.savedFilePath
+					filePath: cachePath + '/excel.jpg',
+					
+					success(res2) {
+						//获取了相册的访问权限，使用 wx.saveImageToPhotosAlbum 将图片保存到相册中
+						wx.saveImageToPhotosAlbum({
+							filePath: cachePath + '/excel.jpg',
+							success: (res3) => {
+								console.log(res3)
+								//保存成功弹出提示，告知一下用户
+								uni.showModal({
+									title: '文件已保存到手机相册',
+									content: '将保存的文件重命名改为[ .xlsx ]后缀即可',
+									confirmColor: '#0bc183',
+									confirmText: '知道了',
+									showCancel: false
+								})
+							},
+							fail(res3) {
+								console.log(res3)
+							}
+						})
 					},
-				});
+					fail(res2) {
+						console.log(res2)
+					}
+				})
 			}
 		});
-
 		downloadTask.onProgressUpdate((res) => {
 			console.log('下载进度' + res.progress);
 			console.log('已经下载的数据长度' + res.totalBytesWritten);

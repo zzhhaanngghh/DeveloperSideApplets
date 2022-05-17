@@ -18,8 +18,8 @@
 		<u-empty v-if="progressList.length== 0" text="暂无记录~" icon="/static/nodata.png" marginTop="166rpx"
 			width="200rpx" height="131rpx">
 		</u-empty>
-		<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios="timeRadios"
-			:bottomTitle="bottomTitle"></right-popup-query>
+		<right-popup-node-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios="timeRadios"
+			:bottomTitle="bottomTitle"></right-popup-node-query>
 	</view>
 </template>
 
@@ -74,11 +74,11 @@
 				}
 				let temp = []
 				let result = await _public.getByParent(para.id)
-				for (let i = 0; i < result.length; i++) {
-					let child = await _public.getByParent(result[i].partId)
-					temp = [...temp, ...child]
-				}
-				this.sortRadios = _utils.tranferNode(temp);
+				// for (let i = 0; i < result.length; i++) {
+				// 	let child = await _public.getByParent(result[i].partId)
+				// 	temp = [...temp, ...child]
+				// }
+				this.sortRadios = _utils.tranferNode(result);
 
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片

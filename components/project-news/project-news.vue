@@ -1,7 +1,7 @@
 <template>
 	<view class="pro_progress">
 		<view class="title" @click="()=>show = true">
-			<text>{{queryTime}} · {{queryPoint}} ></text>
+			<text class="queryZone">{{queryTime}} · {{queryPoint}} ></text>
 		</view>
 		<view class="pixs" v-if="progressList.length!=0">
 			<view v-for="(progress ,index) in progressList" :key="index">
@@ -15,8 +15,8 @@
 			</view>
 		</view>
 		<!-- 为空数据时候 -->
-		<u-empty v-if="progressList.length== 0" text="暂无记录~" icon="/static/nodata.png" marginTop="166rpx"
-			width="200rpx" height="131rpx">
+		<u-empty v-if="progressList.length== 0" text="暂无记录~" icon="/static/nodata.png" marginTop="166rpx" width="200rpx"
+			height="131rpx">
 		</u-empty>
 		<right-popup-node-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios="timeRadios"
 			:bottomTitle="bottomTitle"></right-popup-node-query>
@@ -74,17 +74,17 @@
 				}
 				let temp = []
 				let result = await _public.getByParent(para.id)
-				// for (let i = 0; i < result.length; i++) {
-				// 	let child = await _public.getByParent(result[i].partId)
-				// 	temp = [...temp, ...child]
-				// }
+				for (let i = 0; i < result.length; i++) {
+					let child = await _public.getByParent(result[i].partId)
+					temp = [...temp, ...child]
+				}
 				this.sortRadios = _utils.tranferNode(result);
 
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
-				this.queryPoint = this.sortRadios[0].text
+				this.queryPoint = this.temp[0].partName
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
@@ -147,6 +147,19 @@
 		.title {
 			margin-top: 20rpx;
 			margin-left: 30rpx;
+
+			.queryZone {
+				width: 80%;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+				/* #ifdef APP-NVUE */
+				lines: 1;
+				text-overflow: ellipsis;
+				/* #endif */
+			}
 		}
 
 		.pixs {

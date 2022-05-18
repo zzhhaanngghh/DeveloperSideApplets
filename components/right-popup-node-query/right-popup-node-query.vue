@@ -65,12 +65,17 @@
 			console.log('botteo')
 			console.log(this.bottomRadios)
 		},
+		mounted() {
+			this.topRadiosClick(this.topRadios[0].text)
+			this.bottomRadiosClick(this.bottomRadios[0].text)
+		},
 		watch: {
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 				console.log(this.bottomRadios)
 				// this.bottomName=this.bottomRadios[0].text
-				this.resetQuery()
+				this.topRadiosClick(this.topRadiosClone[0].text)
+				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
 			},
 		},
 		name: "right-popup-node-query",

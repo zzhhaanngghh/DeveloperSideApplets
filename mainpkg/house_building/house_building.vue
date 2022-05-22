@@ -4,22 +4,20 @@
 			<view class="houses-item" @click="gotoDetail(houses)">
 				<!-- 房屋左侧图标区域 -->
 				<view class="houses-item-left">
-					<!-- <image src="houses.logo" class="houses-pic"></image>
-					 -->
-					<image src="https://s3.bmp.ovh/imgs/2022/03/b94e4bfc8c4a48d4.png" class="houses-pic"></image>
+					<image :src="getSrc(houses.image)" class="houses-pic"></image>
 				</view>
 				<!-- 房屋右侧信息区域 -->
 				<view class="houses-item-right">
 					<view class="top-title">
-						<text class="onsale">{{getStatue(houses.saleStatus)}}</text>
-						<text class="slogan">生态宜居·品质好房</text>
+						<text class="onsale">{{houses.status}}</text>
+						<text class="slogan">{{houses.tags.replaceAll(',','·')}}</text>
 					</view>
-					<view class="houses-name">{{houses.estateName}}</view>
+					<view class="houses-name">{{houses.projectName}}</view>
 					<!-- <view class="houses-info">{{houses.info}}</view> -->
 					<!-- <view class="houses-price">{{houses.price}}万元/套</view> -->
 					<!-- <view class="houses-name">轻松之都</view> -->
-					<view class="houses-info">{{houses.estateType}}/80m²/{{houses.address}}</view>
-					<view class="houses-price">113万元/套</view>
+					<view class="houses-info">{{houses.estateType}}/{{houses.constructionArea}}m²/{{houses.address}}</view>
+					<view class="houses-price">{{houses.price}}万元/套</view>
 				</view>
 			</view>
 		</view>
@@ -172,6 +170,16 @@
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
+				width: 500rpx;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+				/* #ifdef APP-NVUE */
+				lines: 1;
+				text-overflow: ellipsis;
+				/* #endif */
 			}
 
 			.houses-price {

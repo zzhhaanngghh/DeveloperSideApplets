@@ -102,9 +102,6 @@
 					_push_form.rootPartId = params.rootPartId
 				}
 				// _push_form.startTime = params.startTime
-				if (params.projectId == 'null') {} else {
-					_push_form.projectId = params.projectId
-				}
 				_push_form.statusList = params.statusList
 				_push_form.type = params.type
 				_push_form.queryEndTime = params.queryEndTime

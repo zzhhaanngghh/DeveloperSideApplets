@@ -54,7 +54,7 @@
 			async fetchProjectList() {
 				let form = {
 					estateType: 2,
-					roleId: this.roleId,
+					roleId: 3,
 					userId: uni.getStorageSync('userId')
 				}
 				const {

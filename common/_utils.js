@@ -58,6 +58,7 @@ export default {
 			}
 			item.text = array[i].partName
 			item.rootPartId = array[i].partId
+			item.partLevel = array[i].partLevel
 			temp.push(item)
 		}
 		return temp

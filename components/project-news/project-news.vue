@@ -88,18 +88,22 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.partLevel = this.sortRadios[0].partLevel
 				_params.estateId = this.node.estateId
 				this.paramsData = _params
 				this.fectchProgress(_params)
 			},
 			async fectchProgress(params) {
 				let _push_form = {}
+				if (params.partLevel == 2) {
+					_push_form.rootPartId = params.rootPartId
+				} else if (params.partLevel == 3) {
+					_push_form.partId = params.rootPartId
+				}
 				if (params.type == 2) {
 					_push_form.estateIds = []
-					_push_form.partId = params.rootPartId
 				} else {
 					_push_form.estateIds = [params.estateId]
-					_push_form.rootPartId = params.rootPartId
 				}
 				// _push_form.startTime = params.startTime
 				_push_form.statusList = params.statusList
@@ -121,6 +125,7 @@
 				_params.queryEndTime = data[0].time.queryEndTime
 				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
+				_params.partLevel = data[1].partLevel
 				_params.estateId = this.node.estateId
 				this.queryTime = data[0].text
 				this.queryPoint = data[1].text

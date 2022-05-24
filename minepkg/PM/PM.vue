@@ -21,6 +21,7 @@
 			return {
 				selected_item: "",
 				project_list: [],
+				allList:[]
 			};
 		},
 		onLoad() {
@@ -29,7 +30,6 @@
 		methods: {
 			async init() {
 				this.selected_item = uni.getStorageSync('selectedEstate')
-				console.log(this.selected_item)
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
@@ -37,25 +37,22 @@
 					roleId: "3",
 					userId: uni.getStorageSync('userId')
 				})
-				console.log(data)
-				if (data.status == 0) {
-					if (data.body.length != 0) {
-						let all = data.body;
-						let _t = []
-						for (let i = 0; i < all.length; i++) {
-							if (this.selected_item != all.businessRealEstateVO.floorName) {
-								_t.push(all[i].businessRealEstateVO)
-							}
+				if (data.body.length != 0) {
+					this.allList = data.body;
+					console.log(this.allList)
+					let _t = []
+					for (let i = 0; i < this.allList.length; i++) {
+						if (this.selected_item != this.allList[i].businessRealEstateVO.floorName) {
+							console.log("ecsdd")
+							_t.push(this.allList[i].businessRealEstateVO)
 						}
-						this.project_list = _t
 					}
-				} else {
-					uni.$showMsg(data.message)
+					this.project_list = _t
 				}
-
 			},
 		},
-	};
+
+	}
 </script>
 
 <style lang="scss" scoped>

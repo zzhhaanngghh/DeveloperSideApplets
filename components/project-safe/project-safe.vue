@@ -147,7 +147,6 @@
 				this.modalTitle = '导出记录'
 				this.content = '是否确认导出该页记录？'
 				this.showModal = true
-				uni.$showMsg('导出失败')
 			},
 			showM() {
 				// this.rightTitle = this.rightTitle === '取消' ? '导出' : '取消'
@@ -169,7 +168,7 @@
 				let para = {}
 				para.estateId = this.node.estateId
 				if (this.node.type == 'public') {
-					para.id = await _constant.getConstentPartId('公芯建造')
+					para.id = await _constant.getConstentPartId('公建芯造')
 				} else {
 					para.id = await _constant.getConstentPartId('房屋芯造')
 				}

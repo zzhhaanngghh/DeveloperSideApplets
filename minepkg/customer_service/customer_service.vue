@@ -5,14 +5,15 @@
 				<view>{{getValue()}}</view>
 			</view>
 		</picker>
-		<view class="form-card">
+		<view class="form-card" v-for="(user,index) in userList">
 			<view class="form-cell">
 				<text class="title">驻场人员名称：</text>
-				<text class="value">{{userName}}</text>
+				<text class="value">{{user.userName}}</text>
 			</view>
 			<view class="form-cell">
 				<text class="title">驻场人员手机号：</text>
-				<button class="btn value" style="color:darkgreen;" @click="callPhone()">{{phone}}</button>
+				<button class="btn value" style="color:darkgreen;"
+					@click="callPhone(user.phone)">{{user.phone}}</button>
 			</view>
 		</view>
 	</view>
@@ -20,7 +21,9 @@
 
 <script>
 	export default {
-		onLoad(e) {},
+		onLoad(e) {
+			this.fetchProjectList()
+		},
 		data() {
 			return {
 				notSelected: true,
@@ -31,12 +34,12 @@
 					title: '二个',
 					partId: 'dasds'
 				}],
-				estateId: "",
 				estateType: 2,
 				project: '',
 				index: 0,
 				userName: "测试",
-				phone: "13333333330"
+				phone: "13333333330",
+				userList: []
 			};
 		},
 		methods: {
@@ -52,14 +55,13 @@
 			},
 			//获取项目列表
 			async fetchProjectList() {
-				let form = {
-					estateType: 2,
-					roleId: 3,
-					userId: uni.getStorageSync('userId')
-				}
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
+					estateType: 2,
+					roleId: "3",
+					userId: uni.getStorageSync('userId')
+				})
 				let temp = []
 				if (data.status === 0) {
 					for (let i = 0; i < data.body.length; i++) {
@@ -70,7 +72,6 @@
 						temp.push(_data)
 					}
 					this.columns = temp
-					this.estateId = temp[0].estateId
 				}
 			},
 			//获取项目列表
@@ -84,13 +85,11 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/getResidentInfoList', form)
 				let temp = []
 				if (data.status === 0) {
-					this.phone = data.body.phone
-					this.userName = data.body.userName
+					this.userList = data.body
 				}
 			},
-			callPhone() {
-				let _phone = this.phone.slice(0, 3) + '-' + this.phone.slice(3, 7) + '-' + this.phone.slice(7, this.phone
-					.length)
+			callPhone(p) {
+				let _phone = p.slice(0, 3) + '-' + p.slice(3, 7) + '-' + p.slice(7, p.length)
 				uni.showActionSheet({
 					itemList: [_phone, '呼叫'],
 					success: function(res) {
@@ -143,6 +142,7 @@
 			background: #FFFFFF;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
+			margin-bottom: 20rpx;
 
 			.form-cell {
 				height: 176rpx;

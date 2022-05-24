@@ -4,19 +4,18 @@
 			<view class="houses-item" @click="gotoDetail(houses)">
 				<!-- 房屋左侧图标区域 -->
 				<view class="houses-item-left">
-					<image :src="getSrc(houses.image)" class="houses-pic"></image>
+					<image :src="getSrc(houses.houseTypeImage)" class="houses-pic"></image>
 				</view>
 				<!-- 房屋右侧信息区域 -->
 				<view class="houses-item-right">
 					<view class="top-title">
-						<text class="onsale">{{houses.status}}</text>
-						<text class="slogan">{{houses.tags.replaceAll(',','·')}}</text>
+						<text class="onsale">{{getStatus(houses.saleStatus)}}</text>
+						<text class="slogan">{{houses.projectName}}</text>
 					</view>
-					<view class="houses-name">{{houses.projectName}}</view>
-					<!-- <view class="houses-info">{{houses.info}}</view> -->
-					<!-- <view class="houses-price">{{houses.price}}万元/套</view> -->
-					<!-- <view class="houses-name">轻松之都</view> -->
-					<view class="houses-info">{{houses.estateType}}/{{houses.constructionArea}}m²/{{houses.address}}</view>
+					<view class="houses-name">{{houses.estateType}}</view>
+
+					<view class="houses-info">{{houses.estateType}}/{{houses.constructionArea}}m²/{{houses.address}}
+					</view>
 					<view class="houses-price">{{houses.price}}万元/套</view>
 				</view>
 			</view>
@@ -46,6 +45,30 @@
 			this.getHouseList()
 		},
 		methods: {
+			getStatus(status) {
+				switch (status) {
+					case 1:
+						return "未售"
+						break;
+					case 2:
+						return "在售"
+						break;
+					default:
+						return '已售'
+						break;
+				}
+			},
+			getSrc(ids) {
+				if (typeof ids == undefined || ids == null || ids == '') {
+					return
+				}
+				let idArray = ids.split(',')
+				let id = idArray[0]
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
 			getStatue(status) {
 				switch (status) {
 					case 1:
@@ -170,7 +193,7 @@
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
-				width: 500rpx;
+				width: 400rpx;
 				overflow: hidden;
 				/* #ifndef APP-NVUE */
 				white-space: nowrap;

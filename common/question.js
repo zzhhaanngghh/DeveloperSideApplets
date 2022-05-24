@@ -102,43 +102,44 @@ export default {
 			});
 		});
 	},
-	downloadAndSave(_url) {
-		var cachePath = wx.env.USER_DATA_PATH + "/cache";
+	async downloadAndSave(_url) {
 		let check = this.access()
 		console.log(check)
 		let mkdir = this.mkdir()
-		const downloadTask = uni.downloadFile({
+		const downloadTask = wx.downloadFile({
 			url: _url, //仅为示例，并非真实的资源
 			success: (res) => {
-				if (res.statusCode === 200) {
-					console.log('下载成功');
-				}
-				wx.getFileSystemManager().saveFile({ //下载成功后保存到本地
+				var filePath = res.tempFilePath;
+				var _filePath = wx.env.USER_DATA_PATH + '/' + uni.$u.guid(10) + '.xslx'
+
+				const FileSystemManager = wx.getFileSystemManager()
+				FileSystemManager.saveFile({ //下载成功后保存到本地
 					tempFilePath: res.tempFilePath,
-					filePath: cachePath + '/excel.jpg',
-					
+					filePath: _filePath,
 					success(res2) {
-						//获取了相册的访问权限，使用 wx.saveImageToPhotosAlbum 将图片保存到相册中
-						wx.saveImageToPhotosAlbum({
-							filePath: cachePath + '/excel.jpg',
-							success: (res3) => {
-								console.log(res3)
-								//保存成功弹出提示，告知一下用户
-								uni.showModal({
-									title: '文件已保存到手机相册',
-									content: '将保存的文件重命名改为[ .xlsx ]后缀即可',
-									confirmColor: '#0bc183',
-									confirmText: '知道了',
-									showCancel: false
-								})
-							},
-							fail(res3) {
-								console.log(res3)
-							}
-						})
-					},
-					fail(res2) {
 						console.log(res2)
+						console.log(wx.env.USER_DATA_PATH)
+						if (res2.errMsg == 'saveFile:ok') {
+							// uni.showToast({
+							// 	title: '文件保存成功',
+							// 	icon: 'none'
+							// })
+							uni.showModal({
+								title: '文件保存成功，路径为：',
+								content: res.savedFilePath
+							})
+						} else {
+							uni.showToast({
+								title: '文件下载报错了',
+								icon: 'none'
+							})
+						}
+					},
+					fail() {
+						uni.showToast({
+							title: '文件下载报错了',
+							icon: 'none'
+						})
 					}
 				})
 			}

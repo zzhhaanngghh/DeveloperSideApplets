@@ -196,7 +196,7 @@
 				let para = {}
 				para.estateId = this.node.estateId
 				if (this.node.type == 'public') {
-					para.id = await _constant.getConstentPartId('公芯建造')
+					para.id = await _constant.getConstentPartId('公建芯造')
 				} else {
 					para.id = await _constant.getConstentPartId('房屋芯造')
 				}

@@ -55,11 +55,12 @@
 				this.title = temp.title
 				this.progressData = temp
 				this.progressData.pixs = temp.imgs.split(',')
-				console.log(this.progressData.pixs)
-				if (this.progressData.partName == null) {
+				console.log(this.progressData)
+				if (this.progressData.estateLocation != null) {
 
 				} else {
 					this.progressData.estateLocation = this.progressData.partName
+					
 				}
 				// this.getProgressDetails(temp.progressId)
 				console.log(temp)

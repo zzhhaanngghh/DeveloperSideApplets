@@ -23,7 +23,7 @@
 				<view class="pix-container" @click="goto('/mainpkg/house_building/house_building')">
 					<view class="tip">
 						<text class="title">房屋芯造</text>
-						<text class="area">建筑面积：{{}} m^2</text>
+						<text class="area">建筑面积：{{privateArea}} m^2</text>
 					</view>
 					<image src="/static/blue.png" class="pix"></image>
 				</view>
@@ -52,7 +52,8 @@
 				columns: [],
 				building: '',
 				userId: '',
-				publicArea: ""
+				publicArea: "",
+				privateArea: ''
 			};
 		},
 		methods: {
@@ -76,13 +77,14 @@
 					uni.setStorageSync("selectedEstate", this.building)
 					// uni.setStorageSync('area', _t[0].sellInfo.constructionArea)
 					this.publicArea = _t[0].sellInfo.constructionArea
+					this.privateArea = _t[0].sellInfo.floorSpace
 					uni.setStorageSync("estateId", _t[0].floorId)
 					// if (typeof uni.getStorageSync('selectedEstate') == undefined) {
 					// 	uni.setStorageSync("selectedEstate", '请选择')
 					// }
 					this.columns = [_t]
-				}else{
-					this.building='暂无数据'
+				} else {
+					this.building = '暂无数据'
 				}
 			},
 			confirm(e) {

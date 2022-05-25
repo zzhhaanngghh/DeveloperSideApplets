@@ -23,8 +23,10 @@
 							<textarea :value="listData.issuesDesc" placeholder="请描述问题，最多输入200个字" disabled />
 						</view>
 						<u-cell size="normal" title="现场情况" :border="false"></u-cell>
-						<view class="pixs" v-for="(img,i) in listData.pixs">
-							<image :src="getSrc(img)" class="pix"></image>
+						<view class="pixs">
+							<view v-for="(img,i) in listData.pixs" :key="i">
+								<image :src="getSrc(img)" class="pix" @tap="previewImage1(i)"></image>
+							</view>
 						</view>
 					</u-cell-group>
 				</view>
@@ -39,8 +41,10 @@
 							<textarea :value="listData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
 						</view>
 						<u-cell size="normal" title="现场情况" :border="false"></u-cell>
-						<view class="pixs" v-for="(img,i) in listData.pixs2">
-							<image :src="getSrc(img)" class="pix"></image>
+						<view class="pixs">
+							<view v-for="(img,i) in listData.pixs2" :key="i">
+								<image :src="getSrc(img)" class="pix" @tap="previewImage2(i)"></image>
+							</view>
 						</view>
 					</u-cell-group>
 				</view>
@@ -76,6 +80,32 @@
 			console.log(temp)
 		},
 		methods: {
+			//预览轮播图
+			previewImage1: function(index) {
+				let pixSrcs = []
+				for (let i = 0; i < this.listData.pixs.length; i++) {
+					let element = this.getSrc(this.listData.pixs[i])
+					pixSrcs.push(element)
+				}
+				//uniapp预览轮播图
+				uni.previewImage({
+					current: index, //预览图片的下标
+					urls: pixSrcs //预览图片的地址，必须要数组形式，如果不是数组形式就转换成数组形式就可以
+				})
+			},
+			//预览轮播图
+			previewImage2: function(index) {
+				let pixSrcs = []
+				for (let i = 0; i < this.listData.pixs2.length; i++) {
+					let element = this.getSrc(this.listData.pixs2[i])
+					pixSrcs.push(element)
+				}
+				//uniapp预览轮播图
+				uni.previewImage({
+					current: index, //预览图片的下标
+					urls: pixSrcs //预览图片的地址，必须要数组形式，如果不是数组形式就转换成数组形式就可以
+				})
+			},
 			getValue(value) {
 				if (typeof value == undefined || value == null) {
 					return ''
@@ -124,11 +154,13 @@
 			display: flex;
 			flex-direction: row;
 			flex-wrap: wrap;
-			justify-content: space-around;
+			// justify-content: space-around;
 
 			.pix {
-				width: 140rpx;
-				height: 140rpx;
+				width: 200rpx;
+				height: 200rpx;
+				margin-right: 10rpx;
+				margin-bottom: 20rpx;
 			}
 		}
 	}

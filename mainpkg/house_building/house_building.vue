@@ -144,7 +144,7 @@
 		width: 620rpx;
 		background-color: #FFFFFF;
 		border-radius: 20rpx;
-
+		margin-bottom: 20rpx;
 		.houses-item-left {
 			.houses-pic {
 				width: 200rpx;

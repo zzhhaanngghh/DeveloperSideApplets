@@ -91,7 +91,9 @@
 			"path": "user_info/user_info",
 			"style": {
 				"navigationBarTitleText": "个人信息",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"backgroundColor": "#efefef"
+				
 			}
 
 		}, {

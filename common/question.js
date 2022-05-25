@@ -120,13 +120,9 @@ export default {
 						console.log(res2)
 						console.log(wx.env.USER_DATA_PATH)
 						if (res2.errMsg == 'saveFile:ok') {
-							// uni.showToast({
-							// 	title: '文件保存成功',
-							// 	icon: 'none'
-							// })
-							uni.showModal({
-								title: '文件保存成功，路径为：',
-								content: res.savedFilePath
+							uni.showToast({
+								title: '文件保存至' + _filePath,
+								icon: 'none'
 							})
 						} else {
 							uni.showToast({

@@ -20,7 +20,8 @@
 						</u-cell>
 						<u-cell size="normal" title="问题描述" :border="false"></u-cell>
 						<view class="pixs">
-							<textarea :value="listData.issuesDesc" placeholder="请描述问题，最多输入200个字" disabled />
+							<textarea style="padding-left:30rpx ;" :value="listData.issuesDesc"
+								placeholder="请描述问题，最多输入200个字" disabled />
 						</view>
 						<u-cell size="normal" title="现场情况" :border="false"></u-cell>
 						<view class="pixs">
@@ -38,7 +39,8 @@
 						</u-cell>
 						<u-cell size="normal" title="反馈描述" :border="false"></u-cell>
 						<view class="pixs">
-							<textarea :value="listData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
+							<textarea style="padding-left:30rpx ;" :value="listData.feedBack"
+								placeholder="请描述问题，最多输入200个字" disabled />
 						</view>
 						<u-cell size="normal" title="现场情况" :border="false"></u-cell>
 						<view class="pixs">
@@ -121,7 +123,7 @@
 			},
 			getStatus(value) {
 				switch (value) {
-					case 2:
+					case 3:
 						return '是'
 						break;
 					default:
@@ -139,7 +141,6 @@
 	}
 
 	.add-zone {
-		padding: 20rpx;
 		border: 1rpx solid #efefef;
 		border-radius: 20rpx;
 		background-color: #FFFFFF;
@@ -148,13 +149,14 @@
 	.add-form {
 		display: flex;
 		flex-direction: column;
+		// padding: 30rpx 11rpx 6rpx 28rpx;
+		margin-left: 30rpx;
 
 		.pixs {
-			padding: 20rpx;
 			display: flex;
 			flex-direction: row;
 			flex-wrap: wrap;
-			// justify-content: space-around;
+			margin-top: 20rpx;
 
 			.pix {
 				width: 200rpx;

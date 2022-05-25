@@ -19,7 +19,7 @@
 				</u-cell>
 				<u-cell size="normal" title="反馈描述" :border="false"></u-cell>
 				<view class="pixs">
-					<textarea :value="progressData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
+					<textarea style="padding-left:30rpx ;" :value="progressData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
 				</view>
 				<u-cell size="normal" title="现场情况" :border="false"></u-cell>
 				<view class="pixs">
@@ -113,7 +113,7 @@
 			border: 1rpx solid #efefef;
 			background-color: #FFFFFF;
 			margin-top: 20rpx;
-			padding: 0rpx 11rpx 6rpx 28rpx;
+			margin-left: 30rpx;
 
 			textarea {
 				margin: 20rpx;

@@ -15,7 +15,7 @@
 				<view class="pix-container" @click="goto('/mainpkg/public_zone_detail/public_zone_detail')">
 					<view class="tip">
 						<text class="title">公建芯造</text>
-						<text class="area">建筑面积：{{publicArea}} m^2</text>
+						<text class="area">建筑面积：{{publicArea}} m&sup2</text>
 					</view>
 
 					<image src="/static/red.png" class="pix"></image>
@@ -23,7 +23,7 @@
 				<view class="pix-container" @click="goto('/mainpkg/house_building/house_building')">
 					<view class="tip">
 						<text class="title">房屋芯造</text>
-						<text class="area">建筑面积：{{privateArea}} m^2</text>
+						<text class="area">建筑面积：{{privateArea}} m&sup2</text>
 					</view>
 					<image src="/static/blue.png" class="pix"></image>
 				</view>

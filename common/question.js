@@ -110,7 +110,7 @@ export default {
 			url: _url, //仅为示例，并非真实的资源
 			success: (res) => {
 				var filePath = res.tempFilePath;
-				var _filePath = wx.env.USER_DATA_PATH + '/' + uni.$u.guid(10) + '.xslx'
+				var _filePath = wx.env.USER_DATA_PATH + '/' + uni.$u.guid(10) + '.xlsx'
 
 				const FileSystemManager = wx.getFileSystemManager()
 				FileSystemManager.saveFile({ //下载成功后保存到本地

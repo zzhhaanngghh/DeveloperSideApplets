@@ -147,6 +147,7 @@
 		margin-bottom: 20rpx;
 		.houses-item-left {
 			.houses-pic {
+				border-radius: 20rpx;
 				width: 200rpx;
 				height: 200rpx;
 				display: block;

@@ -1,167 +1,344 @@
 <template>
-	<view class="container">
-		<picker @change="bindPickerChange" mode="selector" :range="columns" :value="index" range-key="title">
-			<view class="form-item">
-				<view>{{getValue()}}</view>
+	<view class="content">
+		<!-- 聊天内容 -->
+		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
+			<view class="chat-main" :style="{paddingBottom:inputh+'px'}">
+				<view class="chat-ls" v-for="(item,index) in unshiftmsg" :key="index" :id="'msg'+ index">
+					<view class="chat-time" v-if="item.date != ''">{{changeTime(item.date)}}</view>
+					<view class="msg-m msg-left" v-if="item.fromId ==  friendName">
+						<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+							<image class="user-img" src="/static/defaultAvatar.png"></image>
+							<text class="user-name">{{item.fromName}}</text>
+						</view>
+						<view class="message" v-if="item.messageType == 0">
+							<!-- 文字 -->
+							<view class="msg-text">{{item.messageData}}</view>
+						</view>
+						<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
+							<!-- 图像 -->
+							<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
+						</view>
+					</view>
+					<view class="msg-m msg-right" v-if="item.fromId != friendName">
+						<view
+							style="display: flex;flex-direction: column;justify-content: center; align-items: center;">
+							<image class="user-img" src="/static/defaultAvatar.png"></image>
+							<text class="user-name">{{userName}}</text>
+						</view>
+						<view class="message" v-if="item.messageType == 0">
+							<view class="msg-text">{{item.messageData}}</view>
+						</view>
+						<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
+							<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
+						</view>
+					</view>
+				</view>
 			</view>
-		</picker>
-		<view class="form-card" v-for="(user,index) in userList">
-			<view class="form-cell">
-				<text class="title">驻场人员名称：</text>
-				<text class="value">{{user.userName}}</text>
-			</view>
-			<view class="form-cell">
-				<text class="title">驻场人员手机号：</text>
-				<button class="btn value" style="color:darkgreen;"
-					@click="callPhone(user.phone)">{{user.phone}}</button>
-			</view>
-		</view>
+		</scroll-view>
+		<submit @inputs="inputs" @heights="heights"></submit>
 	</view>
 </template>
 
 <script>
+	import dateTime from '@/common/dataTime.js';
+	import submit from '@/minepkg/customer_service_submit/customer_service_submit.vue';
+	import _utils from "@/common/_utils.js"
+	import wsRequest from '@/common/websocket.js'
+
 	export default {
-		onLoad(e) {
-			this.fetchProjectList()
-		},
 		data() {
 			return {
+				friendName: "",
+				msg: [],
+				// 反转数据接收
+				unshiftmsg: [],
+				imgMsg: [],
+				scrollToView: '',
+				oldTime: uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss'),
+				inputh: '60',
 				notSelected: true,
-				columns: [{
-					title: '一个',
-					partId: 'dasds'
-				}, {
-					title: '二个',
-					partId: 'dasds'
-				}],
+				columns: [],
+				estateId: "",
 				estateType: 2,
 				project: '',
 				index: 0,
 				userName: "测试",
 				phone: "13333333330",
-				userList: []
-			};
+				userList: [],
+				newWS: {},
+				toId: ''
+			}
+		},
+		created() {
+			this.userName = uni.getStorageSync('userName')
+			let socketUrl = "wss://app.aixinfang.vip/message"
+			this.newWS = new wsRequest(socketUrl, 5000)
+			this.onMessage()
+		},
+		onLoad() {
+			this.fetchResident()
+			this.getHistory()
+			this.initHistory()
+		},
+		components: {
+			submit,
 		},
 		methods: {
-			getValue() {
-				let select = this.notSelected ? '请先选择项目！' : this.columns[this.index].title
-				return select
+			onMessage() {
+				this.newWS.socketTask.onMessage((res) => {
+					if (res.data != null && res.data != '') {
+						let _result = JSON.parse(res.data)
+						this.unshiftmsg.push(_result)
+					}
+				})
 			},
-			bindPickerChange: function(e) {
-				this.notSelected = false
-				this.index = e.detail.value
-				console.log(e.detail)
-				this.fetchResident()
-			},
-			//获取项目列表
-			async fetchProjectList() {
+			async getHistory() {
+				let form = _utils.backTime(30)
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
-					estateType: 2,
-					roleId: "3",
-					userId: uni.getStorageSync('userId')
-				})
-				let temp = []
-				if (data.status === 0) {
-					for (let i = 0; i < data.body.length; i++) {
-						let item = data.body[i]
-						let _data = {}
-						_data.title = item.businessRealEstateVO.floorName
-						_data.estateId = item.businessRealEstateVO.floorId
-						temp.push(_data)
-					}
-					this.columns = temp
+				} = await uni.$http.post(uni.$http.baseURL + '/webSocket/getHistoryMessage', form)
+				if (data.status == 0) {
+					this.msg = data.body
+				} else {
+					// uni.$showMsg(data.message)
+					uni.$showMsg('获取历史消息失败！')
 				}
 			},
-			//获取项目列表
+			//获取驻场列表
 			async fetchResident() {
 				let form = {
 					estateType: 2,
-					estateId: this.columns[this.index].estateId
+					estateId: uni.getStorageSync('estateId')
 				}
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/getResidentInfoList', form)
-				let temp = []
 				if (data.status === 0) {
-					this.userList = data.body
+					//TODO获取驻场人员Id
+					if (data.body.length != 0) {
+						this.toId = data.body[0].userId
+						this.friendName = this.toId
+					} else {
+						uni.showModal({
+							title: '暂无在线驻场人员！',
+							content: ' 在线时间9:00~17:00',
+							confirmColor: '#0bc183',
+							confirmText: '知道了',
+							showCancel: false
+						})
+						// uni.$showMsg('暂无在线驻场人员！')
+						this.toId = ''
+					}
+				} else {
+					uni.$showMsg(data.message)
 				}
 			},
-			callPhone(p) {
-				let _phone = p.slice(0, 3) + '-' + p.slice(3, 7) + '-' + p.slice(7, p.length)
-				uni.showActionSheet({
-					itemList: [_phone, '呼叫'],
-					success: function(res) {
-						if (res.tapIndex === 1) {
-							uni.makePhoneCall({
-								phoneNumber: _phone
-							});
-							console.log(res);
+			initHistory() {
+				// 数组倒叙 主要是应对后端传过来的数据
+				for (var i = 0; i < this.msg.length; i++) {
+					//时间间隔处理
+					if (i < this.msg.length - 1) { //这里表示头部时间还是显示一下
+						let t = dateTime.spaceTime(this.oldTime, this.msg[i].date);
+						if (t) {
+							this.oldTime = t;
 						}
-
-					},
-					fail: function(res) {
-						console.log(res.errMsg);
+						this.msg[i].date = t;
 					}
+					// 获取图片，为下面的预览做准备
+					if (this.msg[i].messageType == 1) {
+						this.imgMsg.unshift(this.msg[i].messageData)
+					}
+					this.unshiftmsg.unshift(this.msg[i]);
+				}
+				// 跳转到最后一条数据 与前面的:id进行对照
+				this.$nextTick(function() {
+					this.scrollToView = 'msg' + (this.unshiftmsg.length - 1)
 				})
 			},
+			changeTime(date) {
+				return dateTime.dateTime1(date);
+			},
+			// 进行图片的预览
+			previewImg(e) {
+				let index = 0;
+				for (let i = 0; i < this.imgMsg.length; i++) {
+					if (this.imgMsg[i] == e) {
+						index = i;
+					}
+				}
+				console.log("index", index)
+				// 预览图片
+				uni.previewImage({
+					current: index,
+					urls: this.imgMsg,
+					longPressActions: {
+						itemList: ['保存图片'],
+						success: function(data) {
+							console.log('选中了第' + (data.tapIndex + 1) + '个按钮,第' + (data.index + 1) + '张图片');
+						},
+						fail: function(err) {
+							console.log(err.errMsg);
+						}
+					}
+				});
+			},
+			//接受输入内容
+			inputs(e) {
+				//时间间隔处理
+				let _userId = uni.getStorageSync("userId")
+				let _residentId = uni.getStorageSync('residentId')
+				//时间间隔处理
+				let data = {
+					"fromId": _userId,
+					"toId": this.toId,
+					"isCreateConnect": false,
+					"messageData": e.message,
+					"date": uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss'),
+					"messageType": e.type
+				};
+				// 发送给服务器消息
+				// onSendWS(JSON.stringify(data));
+				this.newWS.send(JSON.stringify(data));
+				this.unshiftmsg.push(data);
+				// 跳转到最后一条数据 与前面的:id进行对照
+				this.$nextTick(function() {
+					this.scrollToView = 'msg' + (this.unshiftmsg.length - 1)
+				})
+				if (e.type == 1) {
+					this.imgMsg.push(e.message);
+				}
+				console.log(e)
+			},
+			//输入框高度
+			heights(e) {
+				console.log("高度:", e)
+				this.inputh = e;
+				this.goBottom();
+			},
+			// 滚动到底部
+			goBottom() {
+				this.scrollToView = '';
+				this.$nextTick(function() {
+					this.scrollToView = 'msg' + (this.unshiftmsg.length - 1)
+				})
+			}
 		}
-
 	}
 </script>
 
 <style lang="scss" scoped>
-	.container {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		padding: 50rpx 30rpx 30rpx 30rpx;
+	page {
+		height: 100%;
+	}
 
-		.form-item {
-			display: flex;
-			flex-direction: row;
-			justify-content: center;
-			align-items: center;
-			text-align: center;
-			margin-bottom: 88rpx;
-			width: 500rpx;
-			height: 88rpx;
-			background: #FFFFFF;
-			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
-			border-radius: 44rpx;
-		}
+	.content {
+		height: 100%;
+		background-color: rgba(244, 244, 244, 1);
+	}
 
-		.form-card {
+	.chat {
+		// height: 100%;
+		height: 100vh;
+
+		.chat-main {
+			padding-left: 32rpx;
+			padding-right: 32rpx;
+			padding-top: 20rpx;
+			// padding-bottom: 120rpx;  //获取动态高度
 			display: flex;
 			flex-direction: column;
-			// align-items: center;
-			width: 560rpx;
-			height: 500rpx;
-			background: #FFFFFF;
-			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
-			border-radius: 44rpx;
-			margin-bottom: 20rpx;
+		}
 
-			.form-cell {
-				height: 176rpx;
-				margin-top: 30rpx;
-				margin-left: 30rpx;
+		.chat-ls {
+			.chat-time {
+				font-size: 24rpx;
+				color: rgba(39, 40, 50, 0.3);
+				line-height: 34rpx;
+				padding: 10rpx 0rpx;
+				text-align: center;
+			}
+
+			.msg-m {
 				display: flex;
-				flex-direction: column;
-				font-size: 32rpx;
-				color: #666666;
+				padding: 20rpx 0;
 
-				.title {
-					line-height: 88rpx;
+				.user-img {
+					flex: none;
+					width: 80rpx;
+					height: 80rpx;
+					border-radius: 50%;
 				}
 
-				.value {
-					line-height: 88rpx;
-					text-align: center;
+				.message {
+					flex: none;
+					max-width: 480rpx;
+				}
+
+				.msg-text {
+					font-size: 32rpx;
+					color: rgba(39, 40, 50, 1);
+					line-height: 44rpx;
+					padding: 18rpx 24rpx;
+					word-break: break-all;
+				}
+
+				.msg-img {
+					max-width: 400rpx;
+					border-radius: 20rpx;
+				}
+
+			}
+
+			.msg-left {
+				flex-direction: row;
+
+				.msg-text {
+					margin-top: 30rpx;
+					margin-left: 16rpx;
+					background-color: #fff;
+					border-radius: 0rpx 20rpx 20rpx 20rpx;
+					box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.18);
+					word-break: break-all;
+				}
+
+				.ms-img {
+					margin-left: 16rpx;
+				}
+			}
+
+			.msg-right {
+				flex-direction: row-reverse;
+
+				.msg-text {
+					margin-top: 30rpx;
+					margin-right: 16rpx;
+					background-color: rgba(238, 0, 19, 1);
+					border-radius: 20rpx 0rpx 20rpx 20rpx;
+					color: #fff;
+					// border-radius: 2rpx;
+					box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.18);
+					word-break: break-all;
+				}
+
+				.ms-img {
+					margin-right: 16rpx;
 				}
 			}
 		}
+	}
+	.user-name {
+		margin-top: 5rpx;
+		text-align: center;
+		font-size: 20rpx;
+		width: 60rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
+		/* #ifdef APP-NVUE */
+		lines: 1;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 </style>

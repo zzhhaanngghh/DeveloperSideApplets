@@ -133,6 +133,15 @@
                 }
                 
                 }
+                ,{
+                    "path" : "mine_service/mine_service",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "客服小芯",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
             ]
 	}],
 	"globalStyle": {

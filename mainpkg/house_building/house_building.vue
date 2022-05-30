@@ -10,13 +10,13 @@
 				<view class="houses-item-right">
 					<view class="top-title">
 						<text class="onsale">{{getStatus(houses.saleStatus)}}</text>
-						<text class="slogan">{{houses.projectName}}</text>
+						<text class="slogan">户型：{{houses.estateType}}</text>
 					</view>
-					<view class="houses-name">{{houses.estateType}}</view>
+					<view class="houses-name">{{houses.building}}栋{{houses.unit}}单元{{houses.num}}号</view>
 
-					<view class="houses-info">{{houses.estateType}}/{{houses.constructionArea}}m²/{{houses.address}}
+					<view class="houses-info">建筑面积{{houses.constructionArea}}m²
 					</view>
-					<view class="houses-price">{{houses.price}}万元/套</view>
+					<!-- <view class="houses-price"></view> -->
 				</view>
 			</view>
 		</view>

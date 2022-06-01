@@ -26,11 +26,14 @@
 				<view class="base-content">
 					<text>{{bottomTitle}}</text>
 					<view class="taglist">
-						<view class="tag" v-for="(item, index) in bottomRadiosClone" :key="index">
-							<view :class="item.checked?'checked':'tag-item'" @click.stop="bottomRadiosClick(item.text)">
-								<text>{{item.text}}</text>
+						<u-list height="300rpx">
+							<view class="tag" v-for="(item, index) in bottomRadiosClone" :key="index">
+								<view :class="item.checked?'checked':'tag-item'"
+									@click.stop="bottomRadiosClick(item.text)">
+									<text>{{item.text}}</text>
+								</view>
 							</view>
-						</view>
+						</u-list>
 					</view>
 				</view>
 				<view class="btns">
@@ -57,8 +60,8 @@
 			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
 		},
-		watch:{
-			bottomRadios(){
+		watch: {
+			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 				console.log(this.bottomRadios)
 				this.resetQuery()

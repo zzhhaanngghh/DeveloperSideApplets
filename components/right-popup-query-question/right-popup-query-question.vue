@@ -26,14 +26,11 @@
 				<view class="base-content">
 					<text>{{bottomTitle}}</text>
 					<view class="taglist">
-						<u-list height="300rpx">
-							<view class="tag" v-for="(item, index) in bottomRadiosClone" :key="index">
-								<view :class="item.checked?'checked':'tag-item'"
-									@click.stop="bottomRadiosClick(item.text)">
-									<text>{{item.text}}</text>
-								</view>
+						<view class="tag" v-for="(item, index) in bottomRadiosClone" :key="index">
+							<view :class="item.checked?'checked':'tag-item'" @click.stop="bottomRadiosClick(item.text)">
+								<text>{{item.text}}</text>
 							</view>
-						</u-list>
+						</view>
 					</view>
 				</view>
 				<view class="btns">

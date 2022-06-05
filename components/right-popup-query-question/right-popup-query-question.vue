@@ -203,6 +203,11 @@
 		color: #333333;
 		text-align: center;
 		font-size: 26rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 
 	.checked {

@@ -133,6 +133,16 @@
 						//自动登录
 						this.login(res.body)
 					}
+					// let les = {
+					// 	"userName": "开发商测试",
+					// 	"userId": "birindfpkrzzsmcgxcdocgofskwxfxdeeexsgzygwxmochangipvbrzghustboqu",
+					// 	"phone": "15581233117",
+					// 	"headerUrl": "mahztvsyxksmtnlcgzynkesggcclavocotoyyhrgxlldtiofcvclyigguhdpwdyk",
+					// 	"wxId": "ojzfk4lYQ9H_Exm32twjo-olLfuI",
+					// 	"password": "ojzfk4lYQ9H_Exm32twjo-olLfuI",
+					// 	"roleId": "3",
+					// }
+					// this.login(les)
 				} else {
 					uni.$showMsg(res.message)
 				}

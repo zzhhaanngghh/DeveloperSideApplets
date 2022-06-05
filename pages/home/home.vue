@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<u-navbar @leftClick='()=>show = true'>
+		<u-navbar @leftClick='leftClickShow()'>
 			<view slot="left">
 				<view class="nav-content">
 					<text class="selected-text">{{ building }}</text>
@@ -41,9 +41,6 @@
 		onLoad() {
 			this.getUserInfo()
 			// this.userId = uni.getStorageSync('userId')
-			// this.getColumns()
-		},
-		onShow() {
 			this.getEstate()
 		},
 		data() {
@@ -57,6 +54,29 @@
 			};
 		},
 		methods: {
+			leftClickShow() {
+				this.getEstateColums()
+				this.show = true
+			},
+			async getEstateColums() {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', {
+					estateType: 2,
+					roleId: "3",
+					userId: uni.getStorageSync('userId')
+				})
+				if (data.status == 0) {
+					let _t = []
+					for (let i = 0; i < data.body.length; i++) {
+						_t.push(data.body[i].businessRealEstateVO)
+					}
+					this.columns = [_t]
+				} else {
+					uni.$showMsg(data.message)
+				}
+
+			},
 			//获取绑定的楼盘信息
 			async getEstate() {
 				const {
@@ -66,26 +86,26 @@
 					roleId: "3",
 					userId: uni.getStorageSync('userId')
 				})
-				console.log(data)
-				if (data.body.length != 0) {
-					let _t = []
-					for (let i = 0; i < data.body.length; i++) {
-						_t.push(data.body[i].businessRealEstateVO)
+				if (data.status == 0) {
+					if (data.body.length != 0) {
+						let _t = []
+						for (let i = 0; i < data.body.length; i++) {
+							_t.push(data.body[i].businessRealEstateVO)
+						}
+						this.building = _t[0].floorName
+						uni.setStorageSync("selectedEstate", this.building)
+						this.publicArea = _t[0].sellInfo.constructionArea
+						this.privateArea = _t[0].sellInfo.floorSpace
+						uni.setStorageSync("estateId", _t[0].floorId)
+						this.columns = [_t]
+					} else {
+						this.building = '暂无数据'
 					}
-					// this.initData = _t[0]
-					this.building = _t[0].floorName
-					uni.setStorageSync("selectedEstate", this.building)
-					// uni.setStorageSync('area', _t[0].sellInfo.constructionArea)
-					this.publicArea = _t[0].sellInfo.constructionArea
-					this.privateArea = _t[0].sellInfo.floorSpace
-					uni.setStorageSync("estateId", _t[0].floorId)
-					// if (typeof uni.getStorageSync('selectedEstate') == undefined) {
-					// 	uni.setStorageSync("selectedEstate", '请选择')
-					// }
-					this.columns = [_t]
+
 				} else {
-					this.building = '暂无数据'
+					uni.$showMsg(data.message)
 				}
+
 			},
 			confirm(e) {
 				console.log('confirm', e);

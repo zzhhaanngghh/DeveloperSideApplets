@@ -12,8 +12,11 @@
 		<view class="base-card">
 			<advanced-lable :content="progress.partName" class="title"></advanced-lable>
 			<view v-if="showVideo">
-				<text>视频</text>
-				<video :src="getSrcVideo()" style="width: 600rpx; height: 300rpx;" autoplay="true"></video>
+				<!-- <video id="myVideo" :src="getSrc(this.videoId)" style="width: 600rpx; height: 300rpx;"
+					autoplay="true"></video> -->
+				<view class="video-container" @click="gotoVideo()">
+					<text class="title">点击查看视频</text>
+				</view>
 			</view>
 			<view class="pixs">
 				<view v-for="(img,index) in progress.pixs" :key="index">
@@ -82,11 +85,13 @@
 					return _src
 				}
 			},
-			getSrcVideo() {
+			gotoVideo() {
 				let id = this.videoId
 				if (id != '') {
-					let _src = uni.$http.baseURL + "/file/" + id + "/play.mp4"
-					return _src
+					let _src = uni.$http.baseURL + "/file/" + id + "/playHtml"
+					uni.navigateTo({
+						url: "/mainpkg/web_video/web_video?src=" + _src
+					})
 				}
 			},
 			async getSum() {
@@ -187,6 +192,18 @@
 					}
 				}
 			}
+		}
+	}
+
+	.video-container {
+		width: 100%;
+		height: 300rpx;
+		display: flex;
+		justify-content: center;
+
+		.title {
+			line-height: 300rpx;
+			text-align: center;
 		}
 	}
 </style>

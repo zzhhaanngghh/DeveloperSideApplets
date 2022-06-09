@@ -11,7 +11,8 @@
 		</view>
 		<view class="base-card">
 			<u-cell-group>
-				<u-cell size="normal" title="目标位置" :value="progressData.estateLocation">
+				<u-cell size="normal" title="目标位置" :value="progressData.estateLocation"
+					v-if="progressData.estateLocation != null">
 				</u-cell>
 				<u-cell size="normal" title="开工时间" :value="progressData.startTime">
 				</u-cell>
@@ -19,7 +20,8 @@
 				</u-cell>
 				<u-cell size="normal" title="反馈描述" :border="false"></u-cell>
 				<view class="pixs">
-					<textarea style="padding-left:30rpx ;" :value="progressData.feedBack" placeholder="请描述问题，最多输入200个字" disabled />
+					<textarea style="padding-left:30rpx ;" :value="progressData.feedBack" placeholder="请描述问题，最多输入200个字"
+						disabled />
 				</view>
 				<u-cell size="normal" title="现场情况" :border="false"></u-cell>
 				<view class="pixs">
@@ -72,7 +74,7 @@
 				if (this.progressData.estateLocation != null) {
 
 				} else {
-					this.progressData.estateLocation = this.progressData.partName
+					this.progressData.estateLocation = null
 
 				}
 				// this.getProgressDetails(temp.progressId)

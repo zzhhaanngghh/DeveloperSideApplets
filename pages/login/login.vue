@@ -10,8 +10,7 @@
 			</view>
 		</u-action-sheet>
 		<view class="form-item">
-			<button class="form-btn" @click="getUserInfo" open-type="getPhoneNumber"
-				@getphonenumber="decryptPhoneNumber"> 微信一键登录</button>
+			<button class="form-btn" open-type="getPhoneNumber" @getphonenumber="decryptPhoneNumber"> 微信一键登录</button>
 		</view>
 		<!-- <view class="confirm">
 			<checkbox-group>

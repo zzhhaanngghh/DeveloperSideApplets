@@ -102,7 +102,7 @@
 				if (this.node.type == 'public') {
 					_push_form.estateIds = [params.estateId]
 					_push_form.type = 1
-					_push_form.rootPartId = params.rootPartId
+					_push_form.partId = params.rootPartId
 				} else {
 					_push_form.estateIds = [params.estateId]
 					_push_form.type = 2

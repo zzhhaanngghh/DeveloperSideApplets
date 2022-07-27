@@ -76,11 +76,11 @@
 				middleName: '',
 				middleRadiosClone: [{
 					checked: true,
-					text: '整改前',
+					text: '待整改',
 					sort: 1
 				}, {
 					checked: false,
-					text: '整改后',
+					text: '已整改',
 					sort: 2
 				}, {
 					checked: false,

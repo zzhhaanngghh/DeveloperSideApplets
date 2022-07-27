@@ -11,11 +11,11 @@
 			</view>
 			<view class="item">
 				<text class="dot" style="background-color: #D57FF8;"></text>
-				<text>整改前：{{sumList.notPassCount}}</text>
+				<text>待整改：{{sumList.notPassCount}}</text>
 			</view>
 			<view class="item">
 				<text class="dot" style="background-color: #FFC107;"></text>
-				<text>整改后：{{sumList.passCount}}</text>
+				<text>已整改：{{sumList.passCount}}</text>
 			</view>
 		</view>
 		<question-echart :all="sumList.totalCount" :wip="sumList.notPassCount" :ip='sumList.passCount'
@@ -181,7 +181,7 @@
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
 				this.queryPoint = this.sortRadios[0].text
-				this.querySort = '整改前'
+				this.querySort = '待整改'
 				_params.statusList = [1, 2, 4, 11]
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime

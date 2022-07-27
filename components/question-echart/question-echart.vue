@@ -62,10 +62,10 @@
 					let data = {
 						categories: x,
 						series: [{
-							name: "整改前",
+							name: "待整改",
 							data: wip,
 						}, {
-							name: "整改后",
+							name: "已整改",
 							data: ip
 						}]
 					}

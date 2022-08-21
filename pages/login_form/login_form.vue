@@ -25,12 +25,12 @@
 					<!-- 	<button class="form-phone" open-type="getPhoneNumber"
 						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button> -->
 				</view>
-				<!-- <view class="form-item">
+				<view class="form-item">
 					<view class="label">
 						密码：
 					</view>
 					<input class="form-input" name="password" type="password" placeholder="请输入密码" />
-				</view> -->
+				</view>
 				<view class="form-item">
 					<view class="label">
 						地产名称：
@@ -132,12 +132,12 @@
 						checkRule: "1,100",
 						errorMsg: "项目名称不能为空"
 					},
-					// {
-					// 	name: "password",
-					// 	checkType: "string",
-					// 	checkRule: "1,100",
-					// 	errorMsg: "密码不能为空"
-					// },
+					{
+						name: "password",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "密码不能为空"
+					},
 				]
 				formData.phone = this.phone
 				// if (formData.phone == '' || formData.phone == '请授权手机号') {
@@ -152,7 +152,7 @@
 				// 	// formData.password = formData.wxId
 				// } else {
 				formData.wxId = uni.getStorageSync('openId')
-				formData.password = uni.getStorageSync('openId')
+				// formData.password = uni.getStorageSync('openId')
 
 				// }
 				//test

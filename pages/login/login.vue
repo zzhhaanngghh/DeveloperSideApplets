@@ -133,10 +133,8 @@
 						this.login(res.body)
 					}
 					// let les = {
-					// 	"userName": "开发商测试",
-					// 	"userId": "birindfpkrzzsmcgxcdocgofskwxfxdeeexsgzygwxmochangipvbrzghustboqu",
+					// 	// "userName": "测试",
 					// 	"phone": "15581233117",
-					// 	"headerUrl": "mahztvsyxksmtnlcgzynkesggcclavocotoyyhrgxlldtiofcvclyigguhdpwdyk",
 					// 	"wxId": "ojzfk4lYQ9H_Exm32twjo-olLfuI",
 					// 	"password": "ojzfk4lYQ9H_Exm32twjo-olLfuI",
 					// 	"roleId": "3",
@@ -151,8 +149,7 @@
 				_push_form.wxId = _para.wxId
 				_push_form.userType = '3'
 				_push_form.phone = _para.phone
-				_push_form.password = _para.wxId
-
+				_push_form.password = _para.password
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', _push_form)

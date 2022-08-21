@@ -84,16 +84,14 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "web_video/web_video",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "web_video/web_video",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}, {
 		"root": "minepkg",
 		"pages": [{
@@ -102,7 +100,7 @@
 				"navigationBarTitleText": "个人信息",
 				"enablePullDownRefresh": false,
 				"backgroundColor": "#efefef"
-				
+
 			}
 
 		}, {
@@ -122,8 +120,8 @@
 		}, {
 			"path": "customer_service/customer_service",
 			"style": {
-				"navigationBarTitleText": "客服小芯",
-				"enablePullDownRefresh": false
+				"navigationStyle": "custom", // 隐藏系统导航栏
+				"navigationBarTextStyle": "white" // 状态栏字体为白色，只能为 white-白色，black-黑色 二选一
 			}
 
 		}, {
@@ -133,25 +131,21 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "customer_service_submit/customer_service_submit",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "mine_service/mine_service",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "客服小芯",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "customer_service_submit/customer_service_submit",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "mine_service/mine_service",
+			"style": {
+				"navigationBarTitleText": "客服小芯",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

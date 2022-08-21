@@ -1,5 +1,34 @@
 <template>
 	<view class="content">
+		<view class="nav-container">
+			<u-navbar :fixed="false" color="#333333" background-color="#FFFFFF" :autoBack="true">
+				<block slot="center">
+					<picker @change="bindPickerChange" mode="selector" :range="columns" :value="index"
+						range-key="title">
+						<view class="form-item">
+							<view>{{getValue()}}</view>
+						</view>
+					</picker>
+				</block>
+			</u-navbar>
+		</view>
+		<!-- 确认驻场人员框 -->
+		<u-modal title="请选择驻场人员" :show="showModal" @confirm="confirmResident()">
+			<!-- <image style="width: 80px;height: 80px;" src="/static/uview/common/logo.png"></image> -->
+			<u-radio-group v-model="residentModal" placement="column" :size="32" shape="shape" activeColor="#f40016">
+				<u-radio :customStyle="{marginRight: '16rpx',marginTop:'16rpx'}" v-for="(item, index) in residentList"
+					:key="index" :label="item.userName" :name="JSON.stringify(item)" :labelSize="32">
+					<block slot="status">
+						<view v-if="item.isOnline">
+							<u-badge :isDot="true" type="success"></u-badge>
+						</view>
+						<view v-else>
+							<u-badge :isDot="true" type="error"></u-badge>
+						</view>
+					</block>
+				</u-radio>
+			</u-radio-group>
+		</u-modal>
 		<!-- 聊天内容 -->
 		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
 			<view class="chat-main" :style="{paddingBottom:inputh+'px'}">
@@ -48,6 +77,9 @@
 	export default {
 		data() {
 			return {
+				residentList: [],
+				residentModal: '',
+				showModal: false,
 				friendName: "",
 				msg: [],
 				// 反转数据接收
@@ -76,6 +108,9 @@
 			this.onMessage()
 		},
 		onLoad() {
+			this.estateId = uni.getStorageSync('estateId')
+			this.fetchProjectList()
+
 			this.fetchResident()
 			this.getHistory()
 			this.initHistory()
@@ -84,6 +119,50 @@
 			submit,
 		},
 		methods: {
+			bindPickerChange: function(e) {
+				this.notSelected = false
+				this.index = e.detail.value
+				this.estateId = this.columns[this.index].estateId
+				console.log(e.detail)
+				this.fetchResident()
+			},
+			getValue() {
+				let select = this.notSelected ? uni.getStorageSync('selectedEstate') : this.columns[this.index].title
+				return select
+			},
+			confirmResident() {
+				console.log(this.residentModal)
+				if (this.residentModal == '') {
+					uni.$showMsg("请选择驻场人员！")
+					return
+				} else {
+					let selectedResident = JSON.parse(this.residentModal)
+					if (!selectedResident.isOnline) {
+						let _this = this
+						uni.showModal({
+							title: '提示',
+							content: "当前选中人员为离线状态",
+							confirmText: "继续",
+							success: function(res) {
+								if (res.confirm) {
+									_this.toId = selectedResident.userId
+									_this.friendName = _this.toId
+									_this.showModal = false
+								} else if (res.cancel) {
+									_this.toId = selectedResident.userId
+									_this.friendName = _this.toId
+									_this.showModal = true
+								}
+							}
+						})
+					} else {
+						this.toId = selectedResident.userId
+						this.friendName = this.toId
+						this.showModal = false
+					}
+					this.residentModal = ''
+				}
+			},
 			onMessage() {
 				this.newWS.socketTask.onMessage((res) => {
 					if (res.data != null && res.data != '') {
@@ -104,11 +183,34 @@
 					uni.$showMsg('获取历史消息失败！')
 				}
 			},
+			//获取项目列表
+			async fetchProjectList() {
+				let form = {
+					estateType: 2,
+					roleId: "3",
+					userId: uni.getStorageSync('userId')
+				}
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
+				let temp = []
+				if (data.status === 0) {
+					for (let i = 0; i < data.body.length; i++) {
+						let item = data.body[i]
+						let _data = {}
+						_data.title = item.businessRealEstateVO.floorName
+						_data.estateId = item.businessRealEstateVO.floorId
+						temp.push(_data)
+					}
+					this.columns = temp
+					console.log(this.columns)
+				}
+			},
 			//获取驻场列表
 			async fetchResident() {
 				let form = {
 					estateType: 2,
-					estateId: uni.getStorageSync('estateId')
+					estateId: this.estateId
 				}
 				const {
 					data
@@ -116,8 +218,11 @@
 				if (data.status === 0) {
 					//TODO获取驻场人员Id
 					if (data.body.length != 0) {
-						this.toId = data.body[0].userId
-						this.friendName = this.toId
+						this.residentList = data.body
+						// this.toId = data.body[0].userId
+						// this.friendName = this.toId
+						this.showModal = true
+
 					} else {
 						uni.showModal({
 							title: '暂无在线驻场人员！',
@@ -326,6 +431,7 @@
 			}
 		}
 	}
+
 	.user-name {
 		margin-top: 5rpx;
 		text-align: center;

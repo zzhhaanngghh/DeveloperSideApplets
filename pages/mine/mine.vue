@@ -17,16 +17,16 @@
 				<text class="user-service-name">项目管理</text>
 				<image src="/static/mine_icons/left.png" class="left-icon"></image>
 			</view>
-			<!-- <view class="user-feature-list-item" @click="goto('/minepkg/customer_service/customer_service')">
-				<image src="/static/mine_icons/service.png" class="icon"></image>
-				<text class="user-service-name">客服中心</text>
-				<image src="/static/mine_icons/left.png" class="left-icon"></image>
-			</view> -->
-			<view class="user-feature-list-item" @click="goto('/minepkg/mine_service/mine_service')">
+			<view class="user-feature-list-item" @click="goto('/minepkg/customer_service/customer_service')">
 				<image src="/static/mine_icons/service.png" class="icon"></image>
 				<text class="user-service-name">客服中心</text>
 				<image src="/static/mine_icons/left.png" class="left-icon"></image>
 			</view>
+			<!-- <view class="user-feature-list-item" @click="goto('/minepkg/mine_service/mine_service')">
+				<image src="/static/mine_icons/service.png" class="icon"></image>
+				<text class="user-service-name">客服中心</text>
+				<image src="/static/mine_icons/left.png" class="left-icon"></image>
+			</view> -->
 		</view>
 		<view class="card">
 			<follow-me></follow-me>

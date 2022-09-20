@@ -134,9 +134,9 @@
 					}
 					// let les = {
 					// 	// "userName": "测试",
-					// 	"phone": "15581233117",
-					// 	"wxId": "ojzfk4lYQ9H_Exm32twjo-olLfuI",
-					// 	"password": "ojzfk4lYQ9H_Exm32twjo-olLfuI",
+					// 	"phone": "17261316469",
+					// 	"wxId": "o1YML5a0U7j_CTQPNoFnOoJxIeoM",
+					// 	"password": "123456",
 					// 	"roleId": "3",
 					// }
 					// this.login(les)

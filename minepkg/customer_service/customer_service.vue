@@ -110,7 +110,6 @@
 		onLoad() {
 			this.estateId = uni.getStorageSync('estateId')
 			this.fetchProjectList()
-
 			this.fetchResident()
 			this.getHistory()
 			this.initHistory()
@@ -218,10 +217,29 @@
 				if (data.status === 0) {
 					//TODO获取驻场人员Id
 					if (data.body.length != 0) {
-						this.residentList = data.body
-						// this.toId = data.body[0].userId
-						// this.friendName = this.toId
-						this.showModal = true
+						let _residentList = data.body
+						let temp = []
+						const _userId = uni.getStorageSync('userId')
+						for (let i = 0; i < _residentList.length; i++) {
+							if (_residentList[i].userId != _userId) {
+								temp.push(_residentList[i])
+							}
+						}
+						console.log(temp)
+						this.residentList = temp
+						if (this.residentList.length == 0) {
+							this.showModal = false
+							uni.showModal({
+								title: '当前项目无驻场人员',
+								content: ' 请重新选择项目！',
+								confirmColor: '#0bc183',
+								confirmText: '知道了',
+								showCancel: false
+							})
+						} else {
+							this.showModal = true
+
+						}
 
 					} else {
 						uni.showModal({

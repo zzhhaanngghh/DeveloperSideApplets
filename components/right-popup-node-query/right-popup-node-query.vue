@@ -69,7 +69,7 @@
 		},
 		mounted() {
 			this.topRadiosClick(this.topRadios[0].text)
-			this.bottomRadiosClick(this.bottomRadios[0].text)
+			this.bottomRadiosClick(this.bottomRadios[0])
 		},
 		watch: {
 			bottomRadios() {
@@ -77,7 +77,7 @@
 				console.log(this.bottomRadios)
 				// this.bottomName=this.bottomRadios[0].text
 				this.topRadiosClick(this.topRadiosClone[0].text)
-				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
+				this.bottomRadiosClick(this.bottomRadiosClone[0])
 			},
 		},
 		name: "right-popup-node-query",
@@ -90,14 +90,19 @@
 				bottomName: '',
 				topName: '',
 				childern: [],
-				childName: ''
+				childName: '',
+				partId: ''
 			};
 		},
 
 		methods: {
 			resetQuery() {
 				this.topRadiosClick(this.topRadiosClone[0].text)
-				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
+				// this.bottomRadiosClick(this.bottomRadiosClone[0].text)
+				this.bottomRadiosClone[0].checked = true
+				this.bottomName = this.bottomRadiosClone[0]
+				this.childern = []
+				this.childName = ''
 			},
 			async bottomRadiosClick(item) {
 				console.log(item)
@@ -107,12 +112,21 @@
 					if (this.bottomRadiosClone[i].text === item.text)
 						flag = i
 				}
-				this.bottomName = this.bottomRadiosClone[flag]
-				this.childName = this.bottomName.text
-				let child = await _public.getByParent(item.rootPartId)
-				this.childern = _utils.tranferNode(child)
-				if (this.childern.length != 0) {
-					this.childernClick(this.childern[0].text)
+
+				if (item.text != "全部") {
+					this.bottomName = this.bottomRadiosClone[flag]
+					this.childName = this.bottomName.text
+					let child = await _public.getByParent(item.rootPartId)
+					this.childern = _utils.tranferNode(child)
+					this.partId = item.rootPartId
+					if (this.childern.length != 0) {
+						this.childernClick(this.childern[0].text)
+					}
+				} else {
+					this.bottomRadiosClone[0].checked = true
+					this.bottomName = this.bottomRadiosClone[0]
+					this.childern = []
+					this.childName = ''
 				}
 			},
 			childernClick(name) {
@@ -123,6 +137,10 @@
 						flag = i
 				}
 				this.bottomName = this.childern[flag]
+				if (name == "全部") {
+					this.bottomName.rootPartId = this.partId
+					this.bottomName.partLevel = 2
+				}
 			},
 			topRadiosClick(name) {
 				let flag = 0

@@ -49,18 +49,24 @@ export default {
 	//节点筛选转换
 	tranferNode(array) {
 		let temp = []
+		let first = {
+			checked: true,
+			text: "全部",
+			rootPartId: "",
+			partLevel: ''
+		}
 		for (let i = 0; i < array.length; i++) {
 			let item = {}
-			if (i == 0) {
-				item.checked = true
-			} else {
-				item.checked = false
-			}
+			// if (i == 0) {
+			// 	item.checked = true
+			// } else {
+			item.checked = false
+			// }
 			item.text = array[i].partName
 			item.rootPartId = array[i].partId
 			item.partLevel = array[i].partLevel
 			temp.push(item)
 		}
-		return temp
+		return [first, ...temp]
 	}
 }

@@ -95,19 +95,17 @@
 			},
 			async fectchProgress(params) {
 				let _push_form = {}
-				// if (params.partLevel == 2) {
-				// } else if (params.partLevel == 3) {
-				// 	_push_form.partId = params.rootPartId
-				// }
+				if (params.partLevel == 2) {
+					_push_form.rootPartId = params.rootPartId
+				} else if (params.partLevel == 3) {
+					_push_form.partId = params.rootPartId
+				}
 				if (this.node.type == 'public') {
 					_push_form.estateIds = [params.estateId]
 					_push_form.type = 1
-					_push_form.partId = params.rootPartId
 				} else {
 					_push_form.estateIds = [params.estateId]
 					_push_form.type = 2
-					_push_form.partId = params.rootPartId
-					
 				}
 				// _push_form.startTime = params.startTime
 				_push_form.statusList = [3]

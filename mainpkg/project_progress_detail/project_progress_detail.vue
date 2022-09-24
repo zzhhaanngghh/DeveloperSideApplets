@@ -16,6 +16,8 @@
 					autoplay="true"></video> -->
 				<view class="video-container" @click="gotoVideo()">
 					<text class="title">点击查看视频</text>
+					<!-- <video id="myVideo" style="width: 600rpx; height: 300rpx;" :src="_vsrc" @error="videoErrorCallback" controls></video> -->
+				
 				</view>
 			</view>
 			<view class="pixs">
@@ -46,6 +48,7 @@
 			if ((typeof item.attributes != undefined) && (typeof item.attributes.video != undefined)) {
 				this.videoId = item.attributes.video
 				this.showVideo = true
+				this._vsrc = uni.$http.baseURL + "/file/" + this.videoId + "/play.mp4"
 			} else {
 				this.showVideo = false
 				this.videoId = ''
@@ -53,6 +56,7 @@
 		},
 		data() {
 			return {
+				_vsrc: '',
 				showVideo: false,
 				videoId: '',
 				title: '',
@@ -63,7 +67,16 @@
 				progress: {}
 			};
 		},
+		onReady() {
+			// this.videoContext = uni.createVideoContext('myVideo')
+		},
 		methods: {
+			videoErrorCallback: function(e) {
+				uni.showModal({
+					content: e.target.errMsg,
+					showCancel: false
+				})
+			},
 			//预览轮播图
 			previewImage: function(index) {
 				let pixSrcs = []

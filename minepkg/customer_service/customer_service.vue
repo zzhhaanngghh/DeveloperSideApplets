@@ -33,7 +33,7 @@
 		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
 			<view class="chat-main" :style="{paddingBottom:inputh+'px'}">
 				<view class="chat-ls" v-for="(item,index) in unshiftmsg" :key="index" :id="'msg'+ index">
-					<view class="chat-time" v-if="!item.inInterval">{{changeTime(item.date)}}</view>
+					<view class="chat-time" v-if="item.date!='' && !item.inInterval">{{changeTime(item.date)}}</view>
 					<view class="msg-m msg-left" v-if="item.fromId ==  friendName">
 						<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
@@ -107,12 +107,15 @@
 			this.newWS = new wsRequest(socketUrl, 5000)
 			this.onMessage()
 		},
+		watch: {
+			msg(val) {
+				this.initHistory()
+			}
+		},
 		onLoad() {
 			this.estateId = uni.getStorageSync('estateId')
 			this.fetchProjectList()
 			this.fetchResident()
-			this.getHistory()
-			this.initHistory()
 		},
 		components: {
 			submit,
@@ -152,6 +155,8 @@
 									_this.toId = selectedResident.userId
 									_this.friendName = _this.toId
 									_this.showModal = false
+									_this.getHistory()
+
 								} else if (res.cancel) {
 									_this.toId = selectedResident.userId
 									_this.friendName = _this.toId
@@ -163,6 +168,7 @@
 						this.toId = selectedResident.userId
 						this.friendName = this.toId
 						this.showModal = false
+						this.getHistory()
 					}
 					this.residentModal = ''
 				}
@@ -189,11 +195,14 @@
 			},
 			async getHistory() {
 				let form = _utils.backTime(30)
+				form.fromUserId = this.friendName
+				
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/webSocket/getHistoryMessage', form)
 				if (data.status == 0) {
-					this.msg = data.body
+					let _t =  data.body
+					this.msg = _t.reverse()
 				} else {
 					// uni.$showMsg(data.message)
 					uni.$showMsg('获取历史消息失败！')
@@ -274,6 +283,7 @@
 				}
 			},
 			initHistory() {
+				this.unshiftmsg = []
 				// 数组倒叙 主要是应对后端传过来的数据
 				for (var i = 0; i < this.msg.length; i++) {
 					//时间间隔处理
@@ -496,5 +506,10 @@
 		lines: 1;
 		text-overflow: ellipsis;
 		/* #endif */
+	}
+	.nav-container{
+		position: sticky;
+		z-index: 999;
+		height: 40rpx;
 	}
 </style>

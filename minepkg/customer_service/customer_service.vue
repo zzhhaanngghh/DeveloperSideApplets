@@ -98,13 +98,11 @@
 				phone: "13333333330",
 				userList: [],
 				newWS: {},
-				toId: ''
 			}
 		},
 		created() {
 			this.userName = uni.getStorageSync('userName')
-			let socketUrl = "wss://app.aixinfang.vip/message"
-			this.newWS = new wsRequest(socketUrl, 5000)
+			this.newWS = this.$store.getters('user/chat')
 			this.onMessage()
 		},
 		watch: {
@@ -152,21 +150,16 @@
 							confirmText: "继续",
 							success: function(res) {
 								if (res.confirm) {
-									_this.toId = selectedResident.userId
-									_this.friendName = _this.toId
+									_this.friendName = selectedResident.userId
 									_this.showModal = false
 									_this.getHistory()
-
 								} else if (res.cancel) {
-									_this.toId = selectedResident.userId
-									_this.friendName = _this.toId
 									_this.showModal = true
 								}
 							}
 						})
 					} else {
-						this.toId = selectedResident.userId
-						this.friendName = this.toId
+						this.friendName = selectedResident.userId
 						this.showModal = false
 						this.getHistory()
 					}
@@ -196,12 +189,12 @@
 			async getHistory() {
 				let form = _utils.backTime(30)
 				form.fromUserId = this.friendName
-				
+
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/webSocket/getHistoryMessage', form)
 				if (data.status == 0) {
-					let _t =  data.body
+					let _t = data.body
 					this.msg = _t.reverse()
 				} else {
 					// uni.$showMsg(data.message)
@@ -276,9 +269,10 @@
 							showCancel: false
 						})
 						// uni.$showMsg('暂无在线驻场人员！')
-						this.toId = ''
+						this.friendName = ''
 					}
 				} else {
+					this.showModal = false
 					uni.$showMsg(data.message)
 				}
 			},
@@ -343,7 +337,7 @@
 				//时间间隔处理
 				let data = {
 					"fromId": _userId,
-					"toId": this.toId,
+					"toId": this.friendName,
 					"isCreateConnect": false,
 					"headerUrl": _avator,
 					"messageData": e.message,
@@ -507,7 +501,8 @@
 		text-overflow: ellipsis;
 		/* #endif */
 	}
-	.nav-container{
+
+	.nav-container {
 		position: sticky;
 		z-index: 999;
 		height: 40rpx;

@@ -126,6 +126,7 @@
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
+					this.$store.dispatch('user/createWsSocket')
 					this.getEstate()
 					console.log("获取用户信息成功")
 				}

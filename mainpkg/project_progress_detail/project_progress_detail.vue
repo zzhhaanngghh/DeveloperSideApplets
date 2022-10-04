@@ -17,7 +17,7 @@
 				<view class="video-container" @click="gotoVideo()">
 					<text class="title">点击查看视频</text>
 					<!-- <video id="myVideo" style="width: 600rpx; height: 300rpx;" :src="_vsrc" @error="videoErrorCallback" controls></video> -->
-				
+
 				</view>
 			</view>
 			<view class="pixs">
@@ -98,13 +98,34 @@
 					return _src
 				}
 			},
-			gotoVideo() {
+			async gotoVideo() {
 				let id = this.videoId
 				if (id != '') {
-					let _src = uni.$http.baseURL + "/file/" + id + "/playHtml"
-					uni.navigateTo({
-						url: "/mainpkg/web_video/web_video?src=" + _src
+					// let src = uni.$http.baseURL + "/file/" + id + "/play.mp4"
+					// uni.navigateTo({
+					// 	url: "/minepkg/web_video/web_video?src=" + _src
+					// })
+					let title = this.progress.attributes.subproject
+					let info = {}
+					info.title = title
+					const {
+						data
+					} = await uni.$http.get(uni.$http.baseURL + '/file/getOssFileUrl', {
+						fileId: id
 					})
+					if (data.status === 0) {
+						info.src = data.body
+						let item = encodeURIComponent(JSON.stringify(info));
+						uni.navigateTo({
+							url: "/mainpkg/play_video/play_video?info=" + item
+						})
+					} else {
+						uni.showToast({
+							title: data.message,
+							icon: 'error'
+						})
+					}
+
 				}
 			},
 			async getSum() {

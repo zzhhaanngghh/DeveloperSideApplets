@@ -6,7 +6,7 @@
 					<picker @change="bindPickerChange" mode="selector" :range="columns" :value="index"
 						range-key="title">
 						<view class="form-item">
-							<view>{{getValue()}}</view>
+							<view>{{ getValue() }}</view>
 						</view>
 					</picker>
 				</block>
@@ -14,10 +14,10 @@
 		</view>
 		<!-- 确认驻场人员框 -->
 		<u-modal title="请选择驻场人员" :show="showModal" @confirm="confirmResident()">
-			<!-- <image style="width: 80px;height: 80px;" src="/static/uview/common/logo.png"></image> -->
 			<u-radio-group v-model="residentModal" placement="column" :size="32" shape="shape" activeColor="#f40016">
-				<u-radio :customStyle="{marginRight: '16rpx',marginTop:'16rpx'}" v-for="(item, index) in residentList"
-					:key="index" :label="item.userName" :name="JSON.stringify(item)" :labelSize="32">
+				<u-radio :customStyle="{ marginRight: '16rpx', marginTop: '16rpx' }"
+					v-for="(item, index) in residentList" :key="index" :label="item.userName"
+					:name="JSON.stringify(item)" :labelSize="32">
 					<block slot="status">
 						<view v-if="item.isOnline">
 							<u-badge :isDot="true" type="success"></u-badge>
@@ -31,17 +31,24 @@
 		</u-modal>
 		<!-- 聊天内容 -->
 		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
-			<view class="chat-main" :style="{paddingBottom:inputh+'px'}">
-				<view class="chat-ls" v-for="(item,index) in unshiftmsg" :key="index" :id="'msg'+ index">
-					<view class="chat-time" v-if="item.date!='' && !item.inInterval">{{changeTime(item.date)}}</view>
-					<view class="msg-m msg-left" v-if="item.fromId ==  friendName">
-						<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+			<view class="chat-main" :style="{ paddingBottom: inputh + 'px' }">
+				<view class="chat-ls" v-for="(item, index) in unshiftmsg" :key="index" :id="'msg' + index">
+					<view class="chat-time" v-if="item.date != '' && !item.inInterval">{{
+            changeTime(item.date)
+          }}</view>
+					<view class="msg-m msg-left" v-if="item.fromId == friendName">
+						<view style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              ">
 							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
-							<text class="user-name">{{item.fromName}}</text>
+							<text class="user-name">{{ item.fromName }}</text>
 						</view>
 						<view class="message" v-if="item.messageType == 0">
 							<!-- 文字 -->
-							<view class="msg-text">{{item.messageData}}</view>
+							<view class="msg-text">{{ item.messageData }}</view>
 						</view>
 						<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
 							<!-- 图像 -->
@@ -49,13 +56,17 @@
 						</view>
 					</view>
 					<view class="msg-m msg-right" v-if="item.fromId != friendName">
-						<view
-							style="display: flex;flex-direction: column;justify-content: center; align-items: center;">
+						<view style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              ">
 							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
-							<text class="user-name">{{userName}}</text>
+							<text class="user-name">{{ userName }}</text>
 						</view>
 						<view class="message" v-if="item.messageType == 0">
-							<view class="msg-text">{{item.messageData}}</view>
+							<view class="msg-text">{{ item.messageData }}</view>
 						</view>
 						<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
 							<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
@@ -69,136 +80,150 @@
 </template>
 
 <script>
-	import dateTime from '@/common/dataTime.js';
-	import submit from '@/minepkg/customer_service_submit/customer_service_submit.vue';
-	import _utils from "@/common/_utils.js"
-	import wsRequest from '@/common/websocket.js'
+	import dateTime from "@/common/dataTime.js";
+	import submit from "@/minepkg/customer_service_submit/customer_service_submit.vue";
+	import _utils from "@/common/_utils.js";
+	import wsRequest from "@/common/websocket.js";
+	import $C from '@/common/config.js';
 
 	export default {
 		data() {
 			return {
 				residentList: [],
-				residentModal: '',
+				residentModal: "",
 				showModal: false,
 				friendName: "",
 				msg: [],
 				// 反转数据接收
 				unshiftmsg: [],
 				imgMsg: [],
-				scrollToView: '',
-				oldTime: uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss'),
-				inputh: '60',
+				scrollToView: "",
+				oldTime: uni.$u.timeFormat(false, "yyyy-mm-dd hh:MM:ss"),
+				inputh: "60",
 				notSelected: true,
 				columns: [],
 				estateId: "",
 				estateType: 2,
-				project: '',
+				project: "",
 				index: 0,
 				userName: "测试",
 				phone: "13333333330",
 				userList: [],
 				newWS: {},
-			}
+			};
 		},
 		created() {
-			this.userName = uni.getStorageSync('userName')
-			this.newWS = this.$store.getters('user/chat')
-			this.onMessage()
+			this.userName = uni.getStorageSync("userName");
+			this.newWS = new wsRequest($C.socketUrl, 5000)
+			this.onMessage();
 		},
 		watch: {
 			msg(val) {
-				this.initHistory()
-			}
+				this.initHistory();
+			},
 		},
 		onLoad() {
-			this.estateId = uni.getStorageSync('estateId')
-			this.fetchProjectList()
-			this.fetchResident()
+			this.estateId = uni.getStorageSync("estateId");
+			this.fetchProjectList();
+			this.fetchResident();
+		},
+		onShow() {
+			this.getHistory()
+			this.initHistory()
 		},
 		components: {
 			submit,
 		},
 		methods: {
 			getAvatorSrc(src) {
-				let _url = src == '' ? '/static/defaultAvatar.png' : (uni.$http.baseURL + '/file/download?fileId=' +
-					src)
-				return _url
+				let _url =
+					src == "" ?
+					"/static/mine_icons/avator.png" :
+					uni.$http.baseURL + "/file/download?fileId=" + src;
+				return _url;
 			},
 			bindPickerChange: function(e) {
-				this.notSelected = false
-				this.index = e.detail.value
-				this.estateId = this.columns[this.index].estateId
-				console.log(e.detail)
-				this.fetchResident()
+				this.notSelected = false;
+				this.index = e.detail.value;
+				this.estateId = this.columns[this.index].estateId;
+				console.log(e.detail);
+				this.fetchResident();
 			},
 			getValue() {
-				let select = this.notSelected ? uni.getStorageSync('selectedEstate') : this.columns[this.index].title
-				return select
+				let select = this.notSelected ?
+					uni.getStorageSync("selectedEstate") :
+					this.columns[this.index].title;
+				return select;
 			},
 			confirmResident() {
-				console.log(this.residentModal)
-				if (this.residentModal == '') {
-					uni.$showMsg("请选择驻场人员！")
-					return
+				console.log(this.residentModal);
+				if (this.residentModal == "") {
+					uni.$showMsg("请选择驻场人员！");
+					return;
 				} else {
-					let selectedResident = JSON.parse(this.residentModal)
+					let selectedResident = JSON.parse(this.residentModal);
 					if (!selectedResident.isOnline) {
-						let _this = this
+						let _this = this;
 						uni.showModal({
-							title: '提示',
+							title: "提示",
 							content: "当前选中人员为离线状态",
 							confirmText: "继续",
 							success: function(res) {
 								if (res.confirm) {
-									_this.friendName = selectedResident.userId
-									_this.showModal = false
-									_this.getHistory()
+									_this.friendName = selectedResident.userId;
+									_this.showModal = false;
+									_this.getHistory();
 								} else if (res.cancel) {
-									_this.showModal = true
+									_this.showModal = true;
 								}
-							}
-						})
+							},
+						});
 					} else {
-						this.friendName = selectedResident.userId
-						this.showModal = false
-						this.getHistory()
+						this.friendName = selectedResident.userId;
+						this.showModal = false;
+						this.getHistory();
 					}
-					this.residentModal = ''
+					this.residentModal = "";
 				}
 			},
 			onMessage() {
 				this.newWS.socketTask.onMessage((res) => {
-					if (res.data != null && res.data != '') {
-						let _result = JSON.parse(res.data)
-						this.friendName = _result.fromId
-						let _len = this.unshiftmsg.length
+					if (res.data != null && res.data != "") {
+						let _result = JSON.parse(res.data);
+						this.friendName = _result.fromId;
+						let _len = this.unshiftmsg.length;
 						if (_len > 0) {
-							let x = new Date(_result.date) - new Date(this.unshiftmsg[_len - 1].date)
+							let x =
+								new Date(_result.date) - new Date(this.unshiftmsg[_len - 1].date);
 							if (x > 180000) {
-								_result.inInterval = false
+								_result.inInterval = false;
 							} else {
-								_result.inInterval = true
+								_result.inInterval = true;
 							}
 						} else {
-							_result.inInterval = false
+							_result.inInterval = false;
 						}
-						this.unshiftmsg.push(_result)
+						this.unshiftmsg.push(_result);
+						this.goBottom()
 					}
-				})
+				});
 			},
 			async getHistory() {
-				let form = _utils.backTime(30)
-				form.fromUserId = this.friendName
+				let form = _utils.backTime(30);
+				form.fromUserId = this.friendName;
 
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/webSocket/getHistoryMessage', form)
+				} = await uni.$http.post(
+					uni.$http.baseURL + "/webSocket/getHistoryMessage",
+					form
+				);
 				if (data.status == 0) {
-					let _t = data.body
-					this.msg = _t.reverse()
+					let _t = data.body;
+					this.msg = _t.reverse();
 				} else {
 					// uni.$showMsg(data.message)
-					uni.$showMsg('获取历史消息失败！')
+					uni.$showMsg("获取历史消息失败！");
 				}
 			},
 			//获取项目列表
@@ -206,82 +231,87 @@
 				let form = {
 					estateType: 2,
 					roleId: "3",
-					userId: uni.getStorageSync('userId')
-				}
+					userId: uni.getStorageSync("userId"),
+				};
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
-				let temp = []
+				} = await uni.$http.post(
+					uni.$http.baseURL + "/userEstateMap/getByQuery",
+					form
+				);
+				let temp = [];
 				if (data.status === 0) {
 					for (let i = 0; i < data.body.length; i++) {
-						let item = data.body[i]
-						let _data = {}
-						_data.title = item.businessRealEstateVO.floorName
-						_data.estateId = item.businessRealEstateVO.floorId
-						temp.push(_data)
+						let item = data.body[i];
+						let _data = {};
+						_data.title = item.businessRealEstateVO.floorName;
+						_data.estateId = item.businessRealEstateVO.floorId;
+						temp.push(_data);
 					}
-					this.columns = temp
-					console.log(this.columns)
+					this.columns = temp;
+					console.log(this.columns);
 				}
 			},
 			//获取驻场列表
 			async fetchResident() {
 				let form = {
 					estateType: 2,
-					estateId: this.estateId
-				}
+					estateId: this.estateId,
+				};
 				const {
 					data
-				} = await uni.$http.get(uni.$http.baseURL + '/getResidentInfoList', form)
+				} = await uni.$http.get(
+					uni.$http.baseURL + "/getResidentInfoList",
+					form
+				);
 				if (data.status === 0) {
 					//TODO获取驻场人员Id
 					if (data.body.length != 0) {
-						let _residentList = data.body
-						let temp = []
-						const _userId = uni.getStorageSync('userId')
+						let _residentList = data.body;
+						let temp = [];
+						const _userId = uni.getStorageSync("userId");
 						for (let i = 0; i < _residentList.length; i++) {
 							if (_residentList[i].userId != _userId) {
-								temp.push(_residentList[i])
+								temp.push(_residentList[i]);
 							}
 						}
-						console.log(temp)
-						this.residentList = temp
+						console.log(temp);
+						this.residentList = temp;
 						if (this.residentList.length == 0) {
-							this.showModal = false
+							this.showModal = false;
 							uni.showModal({
-								title: '当前项目无驻场人员',
-								content: ' 请重新选择项目！',
-								confirmColor: '#0bc183',
-								confirmText: '知道了',
-								showCancel: false
-							})
+								title: "当前项目无驻场人员",
+								content: " 请重新选择项目！",
+								confirmColor: "#0bc183",
+								confirmText: "知道了",
+								showCancel: false,
+							});
 						} else {
-							this.showModal = true
-
+							this.showModal = true;
 						}
-
 					} else {
 						uni.showModal({
-							title: '暂无在线驻场人员！',
-							content: ' 在线时间9:00~17:00',
-							confirmColor: '#0bc183',
-							confirmText: '知道了',
-							showCancel: false
-						})
+							title: "暂无在线驻场人员！",
+							content: " 在线时间9:00~17:00",
+							confirmColor: "#0bc183",
+							confirmText: "知道了",
+							showCancel: false,
+						});
 						// uni.$showMsg('暂无在线驻场人员！')
-						this.friendName = ''
+						this.friendName = "";
 					}
 				} else {
-					this.showModal = false
-					uni.$showMsg(data.message)
+					this.showModal = false;
+					uni.$showMsg(data.message);
 				}
 			},
 			initHistory() {
-				this.unshiftmsg = []
+				this.unshiftmsg = [];
 				// 数组倒叙 主要是应对后端传过来的数据
 				for (var i = 0; i < this.msg.length; i++) {
 					//时间间隔处理
-					if (i < this.msg.length - 1) { //这里表示头部时间还是显示一下
+					if (i < this.msg.length - 1) {
+						//这里表示头部时间还是显示一下
 						let t = dateTime.spaceTime(this.oldTime, this.msg[i].date);
 						if (t) {
 							this.oldTime = t;
@@ -290,14 +320,14 @@
 					}
 					// 获取图片，为下面的预览做准备
 					if (this.msg[i].messageType == 1) {
-						this.imgMsg.unshift(this.msg[i].messageData)
+						this.imgMsg.unshift(this.msg[i].messageData);
 					}
 					this.unshiftmsg.unshift(this.msg[i]);
 				}
 				// 跳转到最后一条数据 与前面的:id进行对照
 				this.$nextTick(function() {
-					this.scrollToView = 'msg' + (this.unshiftmsg.length - 1)
-				})
+					this.scrollToView = "msg" + (this.unshiftmsg.length - 1);
+				});
 			},
 			changeTime(date) {
 				return dateTime.dateTime1(date);
@@ -310,79 +340,83 @@
 						index = i;
 					}
 				}
-				console.log("index", index)
+				console.log("index", index);
 				// 预览图片
 				uni.previewImage({
 					current: index,
 					urls: this.imgMsg,
 					longPressActions: {
-						itemList: ['保存图片'],
+						itemList: ["保存图片"],
 						success: function(data) {
-							console.log('选中了第' + (data.tapIndex + 1) + '个按钮,第' + (data.index + 1) + '张图片');
+							console.log(
+								"选中了第" +
+								(data.tapIndex + 1) +
+								"个按钮,第" +
+								(data.index + 1) +
+								"张图片"
+							);
 						},
 						fail: function(err) {
 							console.log(err.errMsg);
-						}
-					}
+						},
+					},
 				});
 			},
 			//接受输入内容
 			inputs(e) {
 				//时间间隔处理
-				let _userId = uni.getStorageSync("userId")
-				let _residentId = uni.getStorageSync('residentId')
-				let _avator = uni.getStorageSync('avator')
-				// let _url = _avator == '' ? '/static/defaultAvatar.png' : (uni.$http.baseURL + '/file/download?fileId=' +
-				// 	_avator)
+				let _userId = uni.getStorageSync("userId");
+				let _residentId = uni.getStorageSync("residentId");
+				let _avator = uni.getStorageSync("avator");
 				//时间间隔处理
 				let data = {
-					"fromId": _userId,
-					"toId": this.friendName,
-					"isCreateConnect": false,
-					"headerUrl": _avator,
-					"messageData": e.message,
-					"date": uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss'),
-					"messageType": e.type
+					fromId: _userId,
+					toId: this.friendName,
+					isCreateConnect: false,
+					headerUrl: _avator,
+					messageData: e.message,
+					date: uni.$u.timeFormat(false, "yyyy-mm-dd hh:MM:ss"),
+					messageType: e.type,
 				};
 				// 发送给服务器消息
 				// onSendWS(JSON.stringify(data));
 				this.newWS.send(JSON.stringify(data));
-				let _len = this.unshiftmsg.length
+				let _len = this.unshiftmsg.length;
 				if (_len > 0) {
-					let x = new Date(data.date) - new Date(this.unshiftmsg[_len - 1].date)
+					let x = new Date(data.date) - new Date(this.unshiftmsg[_len - 1].date);
 					if (x > 180000) {
-						data.inInterval = false
+						data.inInterval = false;
 					} else {
-						data.inInterval = true
+						data.inInterval = true;
 					}
 				} else {
-					data.inInterval = false
+					data.inInterval = false;
 				}
 				this.unshiftmsg.push(data);
 				// 跳转到最后一条数据 与前面的:id进行对照
 				this.$nextTick(function() {
-					this.scrollToView = 'msg' + (this.unshiftmsg.length - 1)
-				})
+					this.scrollToView = "msg" + (this.unshiftmsg.length - 1);
+				});
 				if (e.type == 1) {
 					this.imgMsg.push(e.message);
 				}
-				console.log(e)
+				console.log(e);
 			},
 			//输入框高度
 			heights(e) {
-				console.log("高度:", e)
+				console.log("高度:", e);
 				this.inputh = e;
 				this.goBottom();
 			},
 			// 滚动到底部
 			goBottom() {
-				this.scrollToView = '';
+				this.scrollToView = "";
 				this.$nextTick(function() {
-					this.scrollToView = 'msg' + (this.unshiftmsg.length - 1)
-				})
-			}
-		}
-	}
+					this.scrollToView = "msg" + (this.unshiftmsg.length - 1);
+				});
+			},
+		},
+	};
 </script>
 
 <style lang="scss" scoped>
@@ -445,7 +479,6 @@
 					max-width: 400rpx;
 					border-radius: 20rpx;
 				}
-
 			}
 
 			.msg-left {

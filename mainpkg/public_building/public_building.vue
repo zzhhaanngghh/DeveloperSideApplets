@@ -6,7 +6,7 @@
 					<text class="title">{{project.projectName}}</text>
 					<text class="area">建筑面积：{{project.area}} m^2</text>
 				</view>
-				<image src="/static/one.png" class="pix"></image>
+				<image src="https://s1.328888.xyz/2022/09/26/sOMMn.png" class="pix"></image>
 			</view>
 		</view>
 	</view>

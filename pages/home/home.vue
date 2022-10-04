@@ -18,14 +18,14 @@
 						<text class="area">建筑面积：{{publicArea}} m&sup2</text>
 					</view>
 
-					<image src="/static/red.png" class="pix"></image>
+					<image src="https://s1.328888.xyz/2022/09/26/sOPXs.png" class="pix"></image>
 				</view>
 				<view class="pix-container" @click="goto('/mainpkg/house_building/house_building')">
 					<view class="tip">
 						<text class="title">房屋芯造</text>
 						<text class="area">建筑面积：{{privateArea}} m&sup2</text>
 					</view>
-					<image src="/static/blue.png" class="pix"></image>
+					<image src="https://s1.328888.xyz/2022/09/26/sOtaS.png" class="pix"></image>
 				</view>
 			</view>
 			<!-- 底部关注卡 -->

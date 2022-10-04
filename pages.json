@@ -85,9 +85,9 @@
 			}
 
 		}, {
-			"path": "web_video/web_video",
+			"path": "play_video/play_video",
 			"style": {
-				"navigationBarTitleText": "",
+				"navigationBarTitleText": "播放视频",
 				"enablePullDownRefresh": false
 			}
 

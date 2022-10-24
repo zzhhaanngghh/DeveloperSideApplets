@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<u-popup :show="show" mode="right">
+		<u-popup :show="show" mode="right" closeOnClickOverlay>
 			<view class="popup-content">
 				<view class="base-content">
 					<text>时间筛选</text>
@@ -61,11 +61,6 @@
 		},
 		beforeMount() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
-			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-			// this.resetQuery()
-			// this.resetQuery()
-			console.log('botteo')
-			console.log(this.bottomRadios)
 		},
 		mounted() {
 			this.topRadiosClick(this.topRadios[0].text)

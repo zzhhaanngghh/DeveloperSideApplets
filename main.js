@@ -7,6 +7,10 @@ import uView from '@/uni_modules/uview-ui'
 import {
 	$http
 } from '@escook/request-miniprogram'
+import $C from '@/common/config.js';
+import wsRequest from '@/common/websocket.js'
+let Socket = new wsRequest($C.socketUrl, 5000)
+Vue.prototype.$Socket = Socket
 Vue.use(uView)
 // 调用setConfig方法，方法内部会进行对象属性深度合并，可以放心嵌套配置
 // 需要在Vue.use(uView)之后执行

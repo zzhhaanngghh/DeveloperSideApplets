@@ -30,51 +30,54 @@
 			</u-radio-group>
 		</u-modal>
 		<!-- 聊天内容 -->
-		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
-			<view class="chat-main" :style="{ paddingBottom: inputh + 'px' }">
-				<view class="chat-ls" v-for="(item, index) in unshiftmsg" :key="index" :id="'msg' + index">
-					<view class="chat-time" v-if="item.date != '' && !item.inInterval">{{
+		<view class="scroll_container">
+
+			<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
+				<view class="chat-main" :style="{ paddingBottom: inputh + 'px' }">
+					<view class="chat-ls" v-for="(item, index) in unshiftmsg" :key="index" :id="'msg' + index">
+						<view class="chat-time" v-if="item.date != '' && !item.inInterval">{{
             changeTime(item.date)
           }}</view>
-					<view class="msg-m msg-left" v-if="item.fromId == friendName">
-						<view style="
+						<view class="msg-m msg-left" v-if="item.fromId == friendName">
+							<view style="
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
               ">
-							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
-							<text class="user-name">{{ item.fromName }}</text>
+								<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
+								<text class="user-name">{{ item.fromName }}</text>
+							</view>
+							<view class="message" v-if="item.messageType == 0">
+								<!-- 文字 -->
+								<view class="msg-text">{{ item.messageData }}</view>
+							</view>
+							<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
+								<!-- 图像 -->
+								<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
+							</view>
 						</view>
-						<view class="message" v-if="item.messageType == 0">
-							<!-- 文字 -->
-							<view class="msg-text">{{ item.messageData }}</view>
-						</view>
-						<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
-							<!-- 图像 -->
-							<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
-						</view>
-					</view>
-					<view class="msg-m msg-right" v-if="item.fromId != friendName">
-						<view style="
+						<view class="msg-m msg-right" v-if="item.fromId != friendName">
+							<view style="
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
               ">
-							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
-							<text class="user-name">{{ userName }}</text>
-						</view>
-						<view class="message" v-if="item.messageType == 0">
-							<view class="msg-text">{{ item.messageData }}</view>
-						</view>
-						<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
-							<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
+								<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
+								<text class="user-name">{{ userName }}</text>
+							</view>
+							<view class="message" v-if="item.messageType == 0">
+								<view class="msg-text">{{ item.messageData }}</view>
+							</view>
+							<view class="message" v-if="item.messageType == 1" @tap="previewImg(item.messageData)">
+								<image :src="item.messageData" class="msg-img" mode="widthFix"></image>
+							</view>
 						</view>
 					</view>
 				</view>
-			</view>
-		</scroll-view>
+			</scroll-view>
+		</view>
 		<submit @inputs="inputs" @heights="heights"></submit>
 	</view>
 </template>
@@ -114,7 +117,7 @@
 		},
 		created() {
 			this.userName = uni.getStorageSync("userName");
-			this.newWS = new wsRequest($C.socketUrl, 5000)
+			this.newWS = this.$Socket
 			this.onMessage();
 		},
 		watch: {
@@ -209,7 +212,7 @@
 				});
 			},
 			async getHistory() {
-				let form = _utils.backTime(30);
+				let form = _utils.backTime(3);
 				form.fromUserId = this.friendName;
 
 				const {
@@ -325,9 +328,7 @@
 					this.unshiftmsg.unshift(this.msg[i]);
 				}
 				// 跳转到最后一条数据 与前面的:id进行对照
-				this.$nextTick(function() {
-					this.scrollToView = "msg" + (this.unshiftmsg.length - 1);
-				});
+				this.goBottom()
 			},
 			changeTime(date) {
 				return dateTime.dateTime1(date);
@@ -422,6 +423,10 @@
 <style lang="scss" scoped>
 	page {
 		height: 100%;
+	}
+
+	.scroll_container {
+		margin-top: 20rpx;
 	}
 
 	.content {

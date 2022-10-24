@@ -32,11 +32,11 @@ class websocketUtil {
 			clearTimeout(this.reconnectTimeOut)
 			clearTimeout(this.heartbeatInterval)
 			this.is_open_socket = true;
-			let initData = {
-				fromId: uni.getStorageSync('userId'),
-				isCreateConnect: true
-			}
-			this.send(JSON.stringify(initData));
+			// let initData = {
+			// 	fromId: uni.getStorageSync('userId'),
+			// 	isCreateConnect: true
+			// }
+			// this.send(JSON.stringify(initData));
 			// this.start();
 			// 注：只有连接正常打开中 ，才能正常收到消息
 			this.socketTask.onMessage((res) => {

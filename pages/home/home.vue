@@ -18,14 +18,14 @@
 						<text class="area">建筑面积：{{publicArea}} m&sup2</text>
 					</view>
 
-					<image src="https://s1.328888.xyz/2022/09/26/sOPXs.png" class="pix"></image>
+					<image :src="getSrc('hnnzkwfopvdpqsnpegzixwppsiopdrpvmourssbiyynzxelodrxvsuiyzhtosafm')" class="pix"></image>
 				</view>
 				<view class="pix-container" @click="goto('/mainpkg/house_building/house_building')">
 					<view class="tip">
 						<text class="title">房屋芯造</text>
 						<text class="area">建筑面积：{{privateArea}} m&sup2</text>
 					</view>
-					<image src="https://s1.328888.xyz/2022/09/26/sOtaS.png" class="pix"></image>
+					<image :src="getSrc('uqezcgvwvoaiaxgldkxegbknufgqwqwperiqpkmvrqzhyvkgmsepxoqhgrxbayiw')" class="pix"></image>
 				</view>
 			</view>
 			<!-- 底部关注卡 -->
@@ -54,6 +54,12 @@
 			};
 		},
 		methods: {
+			getSrc(id) {
+				if ((typeof id) != undefined && id != null && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
 			leftClickShow() {
 				this.getEstateColums()
 				this.show = true
@@ -126,7 +132,11 @@
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
-					this.$store.dispatch('user/createWsSocket')
+					let initData = {
+						fromId: res.body.userId,
+						isCreateConnect: true
+					}
+					this.$Socket.send(JSON.stringify(initData));
 					this.getEstate()
 					console.log("获取用户信息成功")
 				}

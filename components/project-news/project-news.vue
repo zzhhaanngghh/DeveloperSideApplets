@@ -72,19 +72,19 @@
 				} else {
 					para.id = await _constant.getConstentPartId('房屋节点')
 				}
-				let temp = []
+				// let temp = []
 				let result = await _public.getByParent(para.id)
-				for (let i = 0; i < result.length; i++) {
-					let child = await _public.getByParent(result[i].partId)
-					temp = [...temp, ...child]
-				}
+				// for (let i = 0; i < result.length; i++) {
+				// 	let child = await _public.getByParent(result[i].partId)
+				// 	temp = [...temp, ...child]
+				// }
 				this.sortRadios = _utils.tranferNode(result);
 
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
-				this.queryPoint = this.temp[0].partName
+				this.queryPoint = '全部'
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
@@ -105,8 +105,10 @@
 					_push_form.type = 1
 				} else {
 					_push_form.estateIds = [params.estateId]
+					// _push_form.estateIds = []
 					_push_form.type = 2
 				}
+				// _push_form.partId = 1
 				// _push_form.startTime = params.startTime
 				_push_form.statusList = [3]
 				_push_form.queryEndTime = params.queryEndTime

@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<u-popup :show="show" mode="right">
+		<u-popup :show="show" mode="right" closeOnClickOverlay>
 			<view class="popup-content">
 				<view class="base-content">
 					<text>时间筛选</text>

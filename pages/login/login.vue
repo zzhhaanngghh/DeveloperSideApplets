@@ -134,9 +134,9 @@
 					}
 					// let les = {
 					// 	// "userName": "测试",
-					// 	"phone": "17261316469",
-					// 	"wxId": "o1YML5a0U7j_CTQPNoFnOoJxIeoM",
-					// 	"password": "123456",
+					// 	"phone": "15001988966",
+					// 	"wxId": "ojzfk4pS6IIQBKYR2SBEJzq0BZpY",
+					// 	"password": "15001988966",
 					// 	"roleId": "3",
 					// }
 					// this.login(les)
@@ -213,20 +213,19 @@
 				})
 			},
 			// 获取openID，验证账号是否存在
-			async tranferOpenId(code) {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
-					code: code
-				})
-				store.dispatch('user/setOpenID', res.body)
-				const {
-					data: res2
-				} = await uni.$http.get(uni.$http.baseURL + '/user/isExist', {
-					wxId: res.body
-				})
-				console.log(res2.body.exist)
-			},
+			// async tranferOpenId(code) {
+			// 	const {
+			// 		data: res
+			// 	} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
+			// 		code: code
+			// 	})
+			// 	store.dispatch('user/setOpenID', res.body)
+			// 	const {
+			// 		data: res2
+			// 	} = await uni.$http.get(uni.$http.baseURL + '/user/isExist', {
+			// 		wxId: res.body
+			// 	})
+			// },
 			close() {
 				this.isShow = false
 			}

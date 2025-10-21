@@ -4,7 +4,6 @@ import $C from '@/common/config.js';
 //存放数据
 const state = {
 	openId: '',
-	code: '',
 	// authCode: '',
 	userName: '',
 	phone: '',
@@ -17,7 +16,6 @@ const state = {
 //派生数据
 const getters = {
 	openId: (state) => state.openId,
-	code: (state) => state.code,
 	// authCode: (state) => state.authCode,
 	userName: (state) => state.userName,
 	phone: (state) => state.phone,
@@ -60,9 +58,6 @@ const mutations = {
 		state.userName = user
 		this.commit('user/saveUserNameToStorge')
 	},
-	setCode(state, code) {
-		state.code = code
-	},
 	saveToStorge(state) {
 		uni.setStorageSync('openId', state.openId)
 	},
@@ -93,11 +88,6 @@ const actions = {
 		commit
 	}, payload) {
 		commit('saveToStorge', payload)
-	},
-	setCODE({
-		commit
-	}, code) {
-		commit('setCode', code)
 	},
 	setAVATOR({
 		commit

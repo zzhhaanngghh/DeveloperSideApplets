@@ -22,7 +22,14 @@
 		},
 		methods: {
 			showDetails() {
-				uni.$showMsg(this.copyText)
+				// uni.$showMsg(this.copyText)
+				uni.showModal({
+					title: '公众号简介',
+					content: "爱芯房是采用O2O发展模式，整个系统包含小业主小程序，客户小程序和工程管理人员app，体现为通过助力整个产品营造链的品质提升，在工程营造的全过程中，实时可以让业主和客户真正参与其中，达到助力营销和提升业主参与度和满意度的效果",
+					confirmColor: '#0bc183',
+					confirmText: '知道了',
+					showCancel: false
+				})
 			},
 			followWechat() {
 				this.showFollowCard = false

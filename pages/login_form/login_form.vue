@@ -21,9 +21,9 @@
 					<view class="label">
 						手机号码：
 					</view>
-					<input class="form-input" v-model="phone" type="number" placeholder="请输入手机号码" disabled />
-					<!-- 	<button class="form-phone" open-type="getPhoneNumber"
-						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button> -->
+					<!-- <input class="form-input" v-model="phone" type="number" placeholder="请输入手机号码" disabled /> -->
+					<button class="form-phone" open-type="getPhoneNumber"
+						@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
 				</view>
 				<view class="form-item">
 					<view class="label">
@@ -58,16 +58,47 @@
 	export default {
 		data() {
 			return {
-				phone: uni.getStorageSync('phone'),
+				phone_num: '请选择手机号',
 				avator: '/static/avator_icons/avator-default.png',
 				ISMOD: false,
-				userInfoTemp:{}
+				userInfoTemp: {}
 			};
 		},
 		onLoad() {
 			this.getStatusByWxId()
 		},
 		methods: {
+			//获取手机号码
+			async decryptPhoneNumber(e) {
+				let sendData = {}
+				if (e.detail.errMsg == 'getPhoneNumber:ok') {
+					sendData.iv = e.detail.iv
+					sendData.encryptedData = e.detail.encryptedData
+				}
+				let _this = this
+				wx.login({
+					success(res) {
+						if (res.code) {
+							//发起网络请求
+							sendData.code = res.code
+							let _url = uni.$http.baseURL + '/user/getPhoneByCode3'
+							wx.request({
+								url: _url,
+								data: sendData,
+								success(res) {
+									_this.phone_num = res.data.body
+								},
+								fail(res) {
+									uni.$showMsg(res.data.message)
+								}
+							})
+						} else {
+							console.log('登录失败！' + res.errMsg)
+						}
+					}
+				})
+			},
+
 			async getStatusByWxId() {
 				const {
 					data: res
@@ -78,7 +109,7 @@
 					if (res.body == null) {
 						this.ISMOD = false
 					} else if (res.body.status != 2) {
-						this.userInfoTemp=res.body
+						this.userInfoTemp = res.body
 						//自动登录
 						this.ISMOD = true
 					}
@@ -139,25 +170,9 @@
 						errorMsg: "密码不能为空"
 					},
 				]
-				formData.phone = this.phone
-				// if (formData.phone == '' || formData.phone == '请授权手机号') {
-				// 	uni.$showMsg('手机号码不能为空')
-				// 	return
-				// }
+				formData.phone = this.phone_num
 				let checkRes = graceChecker.check(formData, loginRule)
-				// formData.userType = '3'
-				// if (!uni.getStorageSync('openId')) {
-				// 	// this.getCode();
-				// 	// formData.wxId = this.pathCode()
-				// 	// formData.password = formData.wxId
-				// } else {
 				formData.wxId = uni.getStorageSync('openId')
-				// formData.password = uni.getStorageSync('openId')
-
-				// }
-				//test
-				// formData.phone = '18094711342'
-				// formData.password = '123456'
 				formData.headerUrl = uni.getStorageSync('avator')
 				if (checkRes) {
 					this.fecthData(formData)
@@ -165,40 +180,13 @@
 					uni.$showMsg(graceChecker.error)
 				}
 			},
-			getCode() {
-				uni.login({
-					onlyAuthorize: true,
-					success(e) {
-						console.log('获取的code：' + e.code);
-						store.dispatch('user/setCODE', e.code)
-						// this.code = e.code
-					}
-				})
-			},
-			// pathCode() {
-			// 	const code = store.getters['user/code']
-			// 	return this.getOpenId(code)
-			// },
-			// async getOpenId(code) {
-			// 	const {
-			// 		data: res
-			// 	} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
-			// 		code: code
-			// 	})
-			// 	if (res.status === 0) {
-			// 		store.dispatch('user/setOpenID', res.body)
-			// 		return res.body
-			// 	} else {
-			// 		this.pathCode()
-			// 	}
-			// },
 			async fecthData(form) {
 				if (this.ISMOD) {
 					console.log(this.userInfoTemp)
-					let _push_form =form
-					_push_form.id=this.userInfoTemp.id
+					let _push_form = form
+					_push_form.id = this.userInfoTemp.id
 					// _push_form.updateTime=this.userInfoTemp.createTime
-					_push_form.status=1
+					_push_form.status = 1
 					const {
 						data
 					} = await uni.$http.post(uni.$http.baseURL + '/developer/updateDeveloperInfo', _push_form)

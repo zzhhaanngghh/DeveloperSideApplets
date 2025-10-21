@@ -1,28 +1,17 @@
 <template>
 	<view class="container">
 		<image src="/static/logo.png" class="logo"></image>
-		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement"
+		<u-action-sheet :show="isShow" @close="()=>isShow=false" title="隐私权限声明" :round="10" class="statement"
 			:closeOnClickOverlay="false">
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<navigator class="btn-exit" open-type="exit" target="miniProgram">不同意并退出</navigator>
-				<button class="btn" @click="agreeState()">同意并继续</button>
+				<button class="btn" @click="agreeBtn()">同意并继续</button>
 			</view>
 		</u-action-sheet>
 		<view class="form-item">
 			<button class="form-btn" open-type="getPhoneNumber" @getphonenumber="decryptPhoneNumber"> 微信一键登录</button>
 		</view>
-		<!-- <view class="confirm">
-			<checkbox-group>
-				<checkbox color="red" :checked="agree" @click="()=>agree=!agree">我已阅读并同意
-					<text @click.stop="showUserStatement()" class="font">{{getValue("用户协议")}}</text>和
-					<text @click.stop="showPrivacyPolicy()" class="font">{{getValue("隐私协议")}}</text>
-				</checkbox>
-			</checkbox-group>
-		</view> -->
-		<!-- <u-modal :title="title" :show="showModal" :zoom="false" @confirm="confirm">
-			<u-parse :content="statementData"></u-parse>
-		</u-modal> -->
 	</view>
 </template>
 
@@ -38,83 +27,131 @@
 				showModal: false,
 				title: '',
 				agree: false,
-				// userInfoTemp:{}
+				startTime: null,
+				code: null
 			};
 		},
 		onLoad() {
 			// 初始化声明协议
 			this.setStatementData(_constant.privacyTreatyId);
-			// this.getCode();
-			this.init()
 		},
 		onReady() {
 			this.isShow = true
 		},
+		onShow() {
+			if (!this.checkOpenId()) {
+				this.checkCode()
+			}
+			console.log('show')
+		},
 		methods: {
-			async init() {
-				await this.getCode()
-				await this.pathCode()
+			agreeBtn() {
+				this.checkCode()
+				this.isShow = false
 			},
 			//获取登录临时code
 			getCode() {
+				let _this = this
+				let time = new Date()
+				this.startTime = time.getTime()
+				console.log(this.startTime)
 				uni.login({
 					onlyAuthorize: true,
 					success(e) {
 						console.log('获取的code：' + e.code);
-						store.dispatch('user/setCODE', e.code)
-						// this.code = e.code
+						_this.code = e.code
+
 					}
 				})
 			},
-			//通过临时code兑换openID
-			pathCode() {
-				const code = store.getters['user/code']
-				return this.getOpenId(code)
+			//判断code是否过期
+			checkCode() {
+				let end = new Date()
+				let endms = end.getTime()
+				let result = endms - this.startTime
+				console.log('result:' + result)
+				//超时5分钟重新获取令牌
+				if (result > 300000) {
+					this.getCode()
+					let _this = this
+					uni.$u.sleep(1000).then(() => {
+						_this.setOpenId()
+					})
+				} else {
+					this.setOpenId()
+				}
 			},
-			async getOpenId(code) {
+			//判断OpenId是否存在
+			checkOpenId() {
+				let _openId = uni.getStorageSync('openId')
+				if (typeof _openId == 'string' && _openId != '') {
+					return true
+				} else {
+					return false
+				}
+			},
+			//获取并存储openId
+			async setOpenId() {
+				//判断是否存储openId
+				if (this.checkOpenId()) {
+					return
+				}
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
-					code: code
+					code: this.code
 				})
 				if (res.status === 0) {
-					store.dispatch('user/setOpenID', res.body)
-					return res.body
-				} else {
-					uni.$u.sleep(1500).then(() => {
-						this.init()
-					})
-
-				}
-			},
-			//获取手机号码
-			async decryptPhoneNumber(e) {
-				// if (!this.agree)
-				// 	return
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
-					code: e.detail.code
-				})
-				if (res.status == 0) {
-					console.log(res.body)
-					uni.setStorageSync('phone', res.body)
-					this.tryLogin()
+					// store.dispatch('user/setOpenID', res.body)
+					uni.setStorageSync('openId', res.body)
 				} else {
 					uni.$showMsg(res.message)
 				}
 			},
+			//获取手机号码
+			async decryptPhoneNumber(e) {
+				let sendData = {}
+				if (e.detail.errMsg == 'getPhoneNumber:ok') {
+					sendData.iv = e.detail.iv
+					sendData.encryptedData = e.detail.encryptedData
+				}
+				let _this = this
+				wx.login({
+					success(res) {
+						if (res.code) {
+							//发起网络请求
+							sendData.code = res.code
+							let _url = uni.$http.baseURL + '/user/getPhoneByCode3'
+							wx.request({
+								url: _url,
+								data: sendData,
+								success(res) {
+									console.log(res.data.body)
+									uni.setStorageSync('phone', res.data.body)
+									_this.tryLogin()
+								},
+								fail(res) {
+									uni.$showMsg(res.data.message)
+								}
+							})
+						} else {
+							console.log('登录失败！' + res.errMsg)
+						}
+					}
+				})
 
-			// 	getValue(value) {
-			// 		return "<<" + value + ">>"
-			// 	},
-			// loginClick() {
-			// 	// if (this.agree) {
-			// 	this.getUserInfo()
-			// 	// } else {
-			// 	// 	uni.$showMsg("请勾选同意协议")
-			// 	// }
-			// },
+				// const {
+				// 	data: res
+				// } = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode3', sendData)
+				// console.log(res.body)
+				// if (res.status == 0) {
+				// 	console.log(res.body)
+				// 	uni.setStorageSync('phone', res.body)
+				// 	this.tryLogin()
+				// } else {
+				// 	uni.$showMsg(res.message)
+				// }
+			},
 			//尝试登录获取状态
 			async tryLogin() {
 				const {
@@ -154,6 +191,10 @@
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/developer/login', _push_form)
 				if (res.status == 0) {
+					if (res.body == null) {
+						uni.$showMsg('获取authcode为null，登录失败！')
+						return false
+					}
 					uni.setStorageSync('authCode', res.body)
 					uni.switchTab({
 						url: "/pages/home/home"
@@ -162,42 +203,6 @@
 					uni.$showMsg(res.message)
 				}
 			},
-			// showUserStatement() {
-			// 	this.setStatementData('123123123124');
-			// 	this.title = '爱芯房用户协议'
-			// 	this.showModal = true
-			// },
-			// showPrivacyPolicy() {
-			// 	this.setStatementData('abhpfoxtvvpaweotxfbxhearnrykscuyfusbrlhebgvyfykmukqqcrsnrcozrbnu');
-			// 	this.title = '爱芯房隐私权限'
-			// 	this.showModal = true
-			// },
-			// confirm() {
-			// 	this.showModal = false
-			// 	this.agree = true
-			// },
-			//获取用户信息
-			getUserInfo() {
-				uni.getUserProfile({
-					desc: "获取用户信息",
-					complete: (res) => {
-						if (res.errMsg === "getUserProfile:fail auth deny") return uni.showToast({
-							title: "授权失败!",
-							duration: 1500,
-							icon: "error"
-						})
-						else {
-							store.dispatch('user/setUserName', res.userInfo.nickName)
-						}
-						console.log(res.userInfo)
-					}
-				})
-			},
-			agreeState() {
-				this.close()
-				// 点击确认后，获取用户信息
-				// this.getUserInfo()
-			},
 			//初始化声明协议
 			async setStatementData(id) {
 				const {
@@ -205,29 +210,17 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/user/userAgreement', {
 					agreeId: id
 				})
-				this.statementData = res.body.text
+				if (res.status == 0) {
+					this.statementData = res.body.text
+					console.log(res)
+				} else {
+					uni.$showMsg(res.message)
+				}
 			},
 			goto(url) {
 				uni.navigateTo({
 					url: url
 				})
-			},
-			// 获取openID，验证账号是否存在
-			// async tranferOpenId(code) {
-			// 	const {
-			// 		data: res
-			// 	} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
-			// 		code: code
-			// 	})
-			// 	store.dispatch('user/setOpenID', res.body)
-			// 	const {
-			// 		data: res2
-			// 	} = await uni.$http.get(uni.$http.baseURL + '/user/isExist', {
-			// 		wxId: res.body
-			// 	})
-			// },
-			close() {
-				this.isShow = false
 			}
 		}
 	}

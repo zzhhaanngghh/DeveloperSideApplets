@@ -9,7 +9,7 @@
 					<image :src="getSrc(progress.imgs)" class="pix"></image>
 					<view class="buttom">
 						<text class="photographer">拍摄者：{{progress.photographer}}</text>
-						<text class="date">{{progress.startTime}}</text>
+						<text class="date">{{progress.createTime}}</text>
 					</view>
 				</view>
 			</view>
@@ -111,8 +111,8 @@
 				// _push_form.partId = 1
 				// _push_form.startTime = params.startTime
 				_push_form.statusList = [3]
-				_push_form.queryEndTime = params.queryEndTime
-				_push_form.queryStartTime = params.queryStartTime
+				_push_form.queryCreateEndTime = params.queryEndTime
+				_push_form.queryCreateStartTime = params.queryStartTime
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)
